@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Merge rows and advanced selection — XLTab Documentation</title>
+<meta name="description" content="Merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/merge-advanced-selection.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Merge rows and advanced selection — XLTab Documentation" />
+<meta property="og:description" content="Merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/merge-advanced-selection.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="on" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Merge rows and advanced selection","item":"https://xltab.nimansoftware.com/docs/merge-advanced-selection.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Merge rows and advanced selection</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">10 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Merge rows and advanced selection</h1>
+        <p class="lead">Merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility.</p>
+      </header>
+      <p class="doc-intro">These tools solve the hardest spreadsheet-editing problem: changing only the right rows or cells while preserving enough evidence to trust the result.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-merge-combine.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Merge combine tool configured for advanced combine rows" /><figcaption>Combine-rows configuration makes keys, aggregation defaults, overrides, delimiter, and header handling explicit.</figcaption></figure>
+<h2 id="merge-cells">Merge cells without losing text</h2>
+<p>Normal spreadsheet merge behavior often keeps only one value. XLTab's merge/combine rows tools can concatenate cell text using a delimiter so content is preserved. Use this for notes, address fragments, multi-part names, or audit comments.</p>
+<table class="doc-table"><thead><tr><th>Option</th><th>Choices</th></tr></thead><tbody>
+<tr><td>Merge direction</td><td>Merge columns within each row, merge rows within each column, or merge the entire rectangular range.</td></tr>
+<tr><td>Delimiter</td><td>Text inserted between preserved values.</td></tr>
+<tr><td>Values to keep</td><td>All values, unique values only, or first nonblank value.</td></tr>
+<tr><td>Blank cells</td><td>Skip blank cells or include blank positions.</td></tr>
+</tbody></table>
+<p>Existing merged regions, formulas, and rich text are skipped. Formatting is kept from the top-left or first formatted nonblank cell. Merging cells is a destructive edit to the selected range even though text is preserved in the merged output.</p>
+<h2 id="group-rows">Group rows by keys</h2>
+<p><b>Use it when:</b> several rows represent the same entity and should become one consolidated row.</p>
+<ol class="steps">
+<li>Choose one or more key columns as letters, such as <code>A</code> or <code>A,B</code>.</li>
+<li>Choose the default aggregation for non-key columns; use column overrides such as <code>B=sum, C=max</code> for exceptions.</li>
+<li>Set the concat delimiter and whether the first row is a header.</li>
+<li>Preview groups, aggregate counts, and conflicts.</li>
+<li>Apply only after confirming that the key really identifies the same entity.</li>
+</ol>
+<table class="doc-table"><thead><tr><th>Aggregation</th><th>Meaning</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>Concatenate</td><td>Joins text using the selected delimiter.</td><td>Notes, labels, categories.</td></tr>
+<tr><td>First</td><td>Keeps the first encountered value.</td><td>Stable descriptive fields.</td></tr>
+<tr><td>Last</td><td>Keeps the last encountered value.</td><td>Latest status or updated field.</td></tr>
+<tr><td>Count</td><td>Counts values/rows as configured.</td><td>Frequency or evidence counts.</td></tr>
+<tr><td>Sum</td><td>Adds numeric values.</td><td>Amounts, quantities.</td></tr>
+<tr><td>Min / Max</td><td>Keeps smallest/largest value.</td><td>Dates, thresholds, ranges.</td></tr>
+</tbody></table>
+<p>Combine rows writes a new sheet; source rows are not modified. Key columns are output first, followed by source column order. This makes the operation safer than in-place row reduction, but the output still requires review.</p>
+<div class="callout warning"><b>Key choice is a business decision.</b> A wrong key can merge distinct customers, invoices, or projects. Validate with a small sample before broad application.</div>
+<h2 id="advanced-selection">Advanced selection/filter</h2>
+<figure class="doc-media frame"><img src="../assets/p/tools-advanced-selection.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Advanced selection tool configured to isolate matching rows" /><figcaption>Isolation uses explicit row hiding and exposes visibility/header controls before preview.</figcaption></figure>
+<p>Advanced selection is a targeting tool. It can select cells or rows by content and characteristics rather than requiring manual filtering and visual scanning.</p>
+<table class="doc-table"><thead><tr><th>Action label</th><th>Behavior</th></tr></thead><tbody>
+<tr><td><b>Select matching cells</b></td><td>Selects cells matching criteria such as blank/nonblank, formula, error, merged, max/min, every Nth row/column, font/background color, bold, italic, or strikethrough.</td></tr>
+<tr><td><b>Select matching rows</b></td><td>Selects rows matching value/formula/error, direct formatting, text-length, weekday/weekend, or specific-date criteria.</td></tr>
+<tr><td><b>Isolate matching rows by hiding others</b></td><td>Uses explicit row hiding, not native AutoFilter. Existing AutoFilter state is left unchanged; already hidden rows remain hidden. Optional header row stays visible.</td></tr>
+<tr><td><b>Copy visible cells only</b></td><td>Copies visible rows and columns to the clipboard as tab-separated text; formatting and formulas are not copied.</td></tr>
+<tr><td><b>Unhide rows in range</b></td><td>Reveals every hidden row in the input range, including rows hidden before this tool was used.</td></tr>
+</tbody></table>
+<p>For matching actions, <b>Restrict matching to visible rows/columns</b> prevents hidden structure from being selected unintentionally. Formatting criteria use direct cell formatting only, not conditional-formatting results.</p>
+<table class="doc-table"><thead><tr><th>Targeting dimension</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Content</td><td>Contains text, exact match, blank/non-blank, regex-style matching where supported.</td></tr>
+<tr><td>Type</td><td>Text, numeric, date, formula, error-like values.</td></tr>
+<tr><td>Dates</td><td>Before/after or date-range-oriented conditions.</td></tr>
+<tr><td>Formatting</td><td>Cell formatting characteristics where exposed by the workbook model.</td></tr>
+<tr><td>Visibility</td><td>Visible cells only or row isolation behavior.</td></tr>
+</tbody></table>
+<h2 id="isolate">Isolate rows and copy visible cells</h2>
+<p>Row isolation narrows the worksheet view to matching rows so you can inspect a subset in context. Copy-visible-cells behavior avoids carrying hidden rows into downstream paste/export workflows. This is especially useful after filters or advanced selection operations.</p>
+<h2 id="cleanup-integration">Use selection as input to cleanup</h2>
+<p>The “Last advanced selection” scope in Data cleanup is the key integration. It lets you target a cleanup transformation to the subset you just selected instead of broad sheet-wide application.</p>
+<ol class="steps">
+<li>Run advanced selection using the business rule that defines the target rows.</li>
+<li>Inspect the selected/isolated result.</li>
+<li>Open Data cleanup and choose the last advanced selection scope.</li>
+<li>Preview and apply the transformation.</li>
+</ol>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="data-cleanup.html"><b>Data cleanup</b><span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="data-cleanup.html">← Data cleanup</a>
+        <a href="formula-tools.html">Formula productivity →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#merge-cells">Merge cells without losing text</a><a href="#group-rows">Group rows by keys</a><a href="#advanced-selection">Advanced selection/filter</a><a href="#isolate">Isolate rows and copy visible cells</a><a href="#cleanup-integration">Use selection as input to cleanup</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

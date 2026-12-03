@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Keyboard access, safety, and troubleshooting — XLTab Documentation</title>
+<meta name="description" content="Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/reference-troubleshooting.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Keyboard access, safety, and troubleshooting — XLTab Documentation" />
+<meta property="og:description" content="Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/reference-troubleshooting.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="on" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Reference and troubleshooting","item":"https://xltab.nimansoftware.com/docs.html#reference"},{"@type":"ListItem","position":3,"name":"Keyboard access, safety, and troubleshooting","item":"https://xltab.nimansoftware.com/docs/reference-troubleshooting.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#reference">Reference and troubleshooting</a><span>/</span><b>Keyboard access, safety, and troubleshooting</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Reference</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Keyboard access, safety, and troubleshooting</h1>
+        <p class="lead">Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected.</p>
+      </header>
+      <p class="doc-intro">Use this reference when you need exact safety behavior, accessibility expectations, or a practical troubleshooting path.</p>
+<h2 id="keyboard">Keyboard and accessibility</h2>
+<table class="doc-table"><thead><tr><th>Area</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Workbook tabs</td><td>Tab controls expose accessible names. Overflow filtering supports keyboard focus and Enter activation for the first match.</td></tr>
+<tr><td>Collapse strips</td><td>Sidebar collapse/expand strips are real keyboard-focusable controls, not decorative hit areas.</td></tr>
+<tr><td>Dialogs and menus</td><td>Escape closes transient UI where appropriate. Menus preserve keyboard navigation and visible focus.</td></tr>
+<tr><td>Search results</td><td>Rows are actionable controls; file groups expose expanded/collapsed state through accessible attributes.</td></tr>
+<tr><td>Tooltips</td><td>XLTab shows rich tooltips quickly and avoids duplicate tooltips on controls that already provide one.</td></tr>
+</tbody></table>
+<h2 id="safety-matrix">Safety matrix</h2>
+<table class="doc-table"><thead><tr><th>Feature</th><th>Writes to source?</th><th>Safety behavior</th></tr></thead><tbody>
+<tr><td>Workspace search</td><td>No</td><td>Opens read-only evidence views; source scan is read-only.</td></tr>
+<tr><td>Open-workbook search</td><td>No for search; yes only for explicit replace</td><td>Replace is explicit and scoped to open-workbook matches.</td></tr>
+<tr><td>Workbook diff</td><td>No</td><td>Dedicated inspection workspace.</td></tr>
+<tr><td>Compare columns</td><td>No</td><td>Non-destructive report workbook; source data is rechecked before the report opens.</td></tr>
+<tr><td>Batch conversion / combine / split</td><td>No source overwrite</td><td>New output files are created.</td></tr>
+<tr><td>Data cleanup</td><td>Yes, in the selected scope</td><td>Configure → preview → apply; narrowest scope recommended.</td></tr>
+<tr><td>Sheet deletion</td><td>Yes</td><td>Destructive confirmation; preview carefully and keep backups.</td></tr>
+</tbody></table>
+<h2 id="formats">Format boundary</h2>
+<p>XLTab's dependable editing target is modern spreadsheet content, especially <code>.xlsx</code>/<code>.xlsm</code> data work. CSV is flat values. Legacy binary <code>.xls</code> can be useful for search, but conversion is recommended before editing. Macros/VBA are not executed. Pivot tables, charts, Power Query, printing, and specialized Excel behaviors are not claimed as perfect parity.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3>Search finds nothing</h3>
+<ol class="steps">
+<li>Check whether you are using open-workbook search or workspace search. Open-workbook search only scans open tabs.</li>
+<li>Disable Match case temporarily.</li>
+<li>If regex is enabled, test a simple literal query or correct the regex.</li>
+<li>For workspace search, verify the root path and file patterns.</li>
+<li>Remember that hidden, protected, or unsupported file structures may limit interpretation.</li>
+</ol>
+<h3>A jump does not reveal the expected cell</h3>
+<p>The row may be hidden by filtering, the file may have changed since the scan, or the evidence tab may be read-only. Re-run or refine the search and use an editable workbook when you intentionally need to change worksheet state.</p>
+<h3>A cloud-backed workbook stays waiting or fails to open</h3>
+<p>Files stored in OneDrive, iCloud, Dropbox, or similar providers may need to be downloaded before any spreadsheet app can read them. XLTab shows when it is waiting for file data. If the file does not become available within a reasonable waiting period, XLTab fails that file with an actionable error instead of stalling the batch forever. Make the file available offline in the cloud provider, or restore sync/sign-in, then retry. You can cancel a waiting file without blocking other files.</p>
+<h3>A power tool refuses to preview</h3>
+<p>Read the validation message literally. Common causes are missing selections, wrong scope, unavailable folder workspace, incompatible files, invalid regex/pattern input, or output conflicts. Preview refusal is a protective behavior.</p>
+<h3>A conversion or export looks incomplete</h3>
+<p>Check whether the target format can represent the missing feature. CSV cannot represent multiple sheets, formatting, comments, images, merged structure, or formulas as workbook objects. Use xlsx output where structure matters.</p>
+<h2 id="support">Support and feedback</h2>
+<p>Use the <a href="https://github.com/XLTab/XLTab.github.io/issues">XLTab support issue tracker</a> for defects and feature requests. Include the XLTab version, workbook type, exact operation, expected/actual behavior, and whether the file contains sensitive data. Do not attach confidential workbooks unless you are authorized to share them.</p>
+<div class="callout success"><b>Documentation freshness.</b> This documentation was updated for XLTab 1.14.9. Feature pages are aligned with hierarchical workspace-search results, automatic background-workbook comparison loading, conditional search-result file filtering, folder/results sidebar switching, per-context clock-triggered search recents, user-controlled diff header-row mode, cancellable open-workbook replacement, bounded broad-search evidence, responsive large power-tool changes, remembered Tools sheet selections, per-sheet diff place keeping, rich Compare columns previews, cross-workbook Navigator column targeting, workflow-ordered power tools, resizable sidebars, focus mode, direct folder batch opening, aggregated open progress, and explicit search-results close behavior.</div>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="getting-started.html"><b>Get started with XLTab</b><span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span></a><a href="workspace-search.html"><b>Search across files and folders</b><span>Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</span></a><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <span></span>
+        <span></span>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#keyboard">Keyboard and accessibility</a><a href="#safety-matrix">Safety matrix</a><a href="#formats">Format boundary</a><a href="#troubleshooting">Troubleshooting</a><a href="#support">Support and feedback</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

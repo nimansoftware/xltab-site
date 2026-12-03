@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>XLTab Release Notes — customer-facing changelog</title>
+<meta name="description" content="A scannable XLTab changelog grouped by release series, covering shipped usability, search, diff, power-tool, and fidelity improvements." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/release-notes.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:title" content="XLTab release notes" />
+<meta property="og:description" content="What’s new in XLTab — a customer-facing changelog grouped by release series." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/release-notes.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="docs.html">Documentation</a>
+    <a href="blog.html">Blog</a>
+    <a href="release-notes.html" class="on" aria-current="page">Release notes</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="wrap">
+
+<header class="release-hero">
+  <div class="release-hero-copy">
+    <p class="eyebrow">Release notes</p>
+    <h1>What’s new in <span class="grad">XLTab.</span></h1>
+    <p class="lead">Customer-facing changes grouped by release series, so small patch updates do not fragment the story. Everything below reflects work that shipped in the Microsoft Store build — no roadmap items. Feature guides live in the <a href="docs.html">documentation</a>.</p>
+  </div>
+  <a class="release-current-card" href="#v1-14" aria-label="Jump to the current 1.14 series release notes">
+    <span>Current release</span>
+    <strong>1.14 series</strong>
+    <em>Current through 1.14.9</em>
+    <span class="release-card-link">View latest changes →</span>
+  </a>
+</header>
+
+<div class="release-layout">
+  <aside class="release-nav" aria-label="Release series navigation">
+    <span class="release-nav-title">Release series</span>
+    <a href="#v1-14" class="current" aria-current="true"><strong>1.14</strong><span>Current</span></a>
+    <a href="#v1-13"><strong>1.13</strong><span>December 2026</span></a>
+    <a href="#v1-12"><strong>1.12</strong><span>December 2026</span></a>
+    <a href="#v1-11"><strong>1.11</strong><span>December 2026</span></a>
+    <a href="#v1-10"><strong>1.10</strong><span>December 2026</span></a>
+    <a href="#v1-9"><strong>1.9</strong><span>November 2026</span></a>
+    <a href="#v1-8"><strong>1.8</strong><span>November 2026</span></a>
+    <a href="#v1-7"><strong>1.7</strong><span>November 2026</span></a>
+    <a href="#v1-6"><strong>1.6</strong><span>November 2026</span></a>
+    <a href="#v1-5"><strong>1.5</strong><span>November 2026</span></a>
+    <a href="#v1-4"><strong>1.4</strong><span>November 2026</span></a>
+    <a href="#v1-3"><strong>1.3</strong><span>November 2026</span></a>
+    <a href="#v1-2"><strong>1.2</strong><span>November 2026</span></a>
+    <a href="#v1-1"><strong>1.1</strong><span>November 2026</span></a>
+    <a href="#v1-0"><strong>1.0</strong><span>November 2026</span></a>
+  </aside>
+  <div class="release-stream">
+    <article class="release-entry release-entry-current" id="v1-14">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.14 series</span>
+          <time datetime="2026-12">December 2026</time>
+          <span class="release-current-pill">Current through 1.14.9</span>
+        </div>
+        <h2>A smoother workspace for large searches, comparisons, and batch changes</h2>
+      </header>
+      <div class="release-entry-body">
+        <div class="release-group">
+          <h3>Latest in 1.14.8–1.14.9</h3>
+          <div class="release-feature-grid">
+            <div class="release-feature">
+              <h4>Search results follow your folder hierarchy</h4>
+              <p>Workspace-search matches are now grouped under the actual folders beneath the scanned root. Collapsible folder rows carry aggregate context, duplicate filenames become easier to place, filtering preserves ancestor folders, and file rows no longer waste space repeating the same path subtitles.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Diff loads background workbooks for you</h4>
+              <p>Choose a workbook open in a background tab and XLTab loads its comparison data automatically — no manual detour to activate the tab first. Files that are still opening are prioritized where possible, loading progress stays visible, and unavailable files are explained instead of silently clearing the comparison.</p>
+            </div>
+          </div>
+        </div>
+        <div class="release-group">
+          <h3>In 1.14.7</h3>
+          <div class="release-feature-grid">
+            <div class="release-feature">
+              <h4>Find the file you meant in large results</h4>
+              <p>When search results span many files, a filter bar appears right where you need it — narrow the list by filename or folder path, watch the count admit both numbers, and clear it with a keystroke. It appears only when results are large enough to need it, and resets with every new search.</p>
+            </div>
+            <div class="release-feature">
+              <h4>One sidebar, both views</h4>
+              <p>Searching a folder workspace no longer means losing the folder. Flip between the folder tree and search results in the same sidebar space — the workspace stays one click away while your evidence stays open.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Search history on your terms</h4>
+              <p>Recent keywords wait quietly behind the clock icon until you ask for them — never popping up while you type. Recents are remembered separately for each kind of search, so folder audits and open-workbook searches keep their own history instead of mixing.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Diff reads headers your way</h4>
+              <p>Choose how comparisons treat header rows — automatic detection, always the first row, or no header — so key alignment and change detection match the files you actually have. Comparison controls were also reorganized to stay readable even in dense, narrow-column sheets.</p>
+            </div>
+          </div>
+        </div>
+        <div class="release-group">
+          <h3>Earlier in the 1.14 series</h3>
+          <ul class="release-points">
+            <li><b>Replace with confidence</b> — replacements across open workbooks show progress and can be cancelled; very broad searches still count every match, and XLTab asks you to narrow before replacing when there are too many matches to inspect safely.</li>
+            <li><b>Keep working during large changes</b> — cleanup, merge, formula, and row-visibility tools apply in cancellable batches while typing, scrolling, and tab switching stay responsive.</li>
+            <li><b>Pick up where you left off</b> — Tools remembers your selected sheets within the session, and diff remembers scroll position independently for each compared sheet.</li>
+            <li><b>Clearer everyday controls</b> — checked boxes stay visibly checked on hover, search panels start fresh per search, and Navigator column controls stay reliable while large workbooks finish opening.</li>
+            <li><b>Compare columns upgrade</b> — real header-based column pickers, a wider comparison layout, overlap/extras previews with sample values, and clearer row and blank counts plus a simple breakdown of value types.</li>
+            <li><b>Cross-workbook column control</b> — Navigator can hide or show matching columns across open workbooks with explicit targets and clear warnings before anything changes.</li>
+            <li><b>Large batches stay usable</b> — opening many workbooks shows progress sooner, keeps cancellation available, avoids doing work for tabs you only pass through, and keeps typing and tab switching responsive while files finish opening.</li>
+            <li><b>Cross-workbook tools are easier to trust</b> — Compare columns and other read-only cross-workbook tools work with workbooks opened in the background, and actions that can change data explain clearly when a workbook tab must be activated first.</li>
+            <li><b>Search large folders incrementally</b> — cancellation is responsive without losing matches already found, and you can open a promising hit while the rest of the scan continues.</li>
+            <li><b>Diff search behaves like search</b> — explicit diff searches highlight matches, jump to the first hit, show your position such as “3 of 42”, and restore search-filtered rows when you switch away and back.</li>
+            <li><b>Folder workspaces explain themselves</b> — large folder scans show immediate progress, filtered Open all actions act on the files you actually see, and the 1,000-file batch limit is explained before anything opens.</li>
+            <li><b>More dependable comparisons</b> — diff treats numbers and numeric-looking text as different values, avoiding false “no change” results and incorrect row alignment.</li>
+            <li><b>Calmer workspace polish</b> — workflow-ordered power tools, resizable sidebars, focus mode, pinned favorites, one-click auto-fit columns, easier-to-read diff numbers, clearer highlighting, and cohesive custom radio/checkbox controls.</li>
+            <li><b>Safer search input</b> — dangerous regular-expression patterns are rejected with clear validation before they can stall a search.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-13">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.13 series</span>
+          <time datetime="2026-12">December 2026</time>
+        </div>
+        <h2>Multi-workbook column visibility</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Navigator column hide/show learned to fan out across open workbooks when sheets have exactly compatible row-1 headers.</li>
+          <li>Target selection became explicit, session-only, and workbook-aware rather than a hidden global side effect.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-12">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.12 series</span>
+          <time datetime="2026-12">December 2026</time>
+        </div>
+        <h2>Diff filtering and column visibility controls</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Manual per-column visibility controls in the diff workspace, with click-outside dismissal and session restoration.</li>
+          <li>Per-column value filter dropdowns for diff sheets, hardened for edge cases and remembered separately for each comparison pair.</li>
+          <li>Duplicate workbook names are disambiguated consistently, and picker label activation no longer reopens closed dropdowns.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-11">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.11 series</span>
+          <time datetime="2026-12">December 2026</time>
+        </div>
+        <h2>Searchable pickers, stronger diff inspection, and more faithful files</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Workbook pickers became searchable, and duplicate filenames gained shortest-folder context so the right file is easier to choose.</li>
+          <li>Diff workspace gained column focus, in-diff search, a row inspector, reliable scroll restoration, and intentional cell-copy actions.</li>
+          <li>View-only changes no longer restart open-workbook searches.</li>
+          <li>Files save, reopen, and compare more faithfully across formula followers, error cells, formatting-only cells, legacy notes, boolean values, CSV numbers, and modern Excel functions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-10">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.10 series</span>
+          <time datetime="2026-12">December 2026</time>
+        </div>
+        <h2>Compare columns across sheets and workbooks</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li><b>Compare columns</b> — a new non-destructive power tool compares one column against another in the same workbook or across two open workbooks, then groups values into Matches, Left only, and Right only.</li>
+          <li><b>Spreadsheet-aware matching</b> — optional first-row headers, whitespace trimming, case-sensitive comparison, type-aware values, occurrence counts, row references, and warnings for formulas without cached results.</li>
+          <li><b>Report workbook output</b> — opening the result creates a manageable Summary/Matches/Left only/Right only report without modifying either source workbook or marking it as changed.</li>
+          <li><b>Direct batch opening</b> — Open all as tabs and folder subtree Open actions start immediately; no hidden second-click confirmation state.</li>
+          <li><b>Aggregated open progress</b> — simultaneous file-opening batches now use one combined progress row with Cancel all or Dismiss all, and successful batches auto-dismiss.</li>
+          <li><b>Search results close control</b> — the open-workbook results sidebar now has an explicit ✕ control that clears the active search immediately.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-9">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.9 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Always-responsive batch work and faster recalculation</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li><b>Responsive batch opening</b> — opening many files now shows tabs and progress immediately, keeps a consistent tab order, and supports cancellation without blocking typing, filtering, search, or tab switching.</li>
+          <li><b>Faster heavy work</b> — large file opening, saving, and recalculation now keep the app window responsive so work can continue while they finish.</li>
+          <li><b>Progressive search</b> — open-workbook search returns partial results as they are found, with progress and cancellation instead of waiting for a full scan.</li>
+          <li><b>Large workspaces stay manageable</b> — huge folder trees load progressively, the tab strip stays responsive with many files open, previews remain capped, and repeated open/close cycles are handled safely.</li>
+          <li><b>Cloud-file stall protection</b> — OneDrive/iCloud/Dropbox files that never produce data now show a waiting state, fail with actionable guidance instead of stalling forever, and can be cancelled without blocking other files.</li>
+          <li><b>Memory and stress hardening</b> — repeated large-batch open-close cycles, rapid typing/pasting, cancellation, scrolling, and tab switching were hardened for long sessions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-8">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.8 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Favorites bar, Navigator columns, and sharper search highlighting</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li><b>Favorites bar</b> — a customizable strip of your most-used actions above the workbook. Curated defaults (bold/italic/underline, filter, sort, freeze first row, save, power tools), a ✎ Customize catalog, drag-to-reorder, and persistence across sessions.</li>
+          <li><b>Colors and borders</b> — fill and font palettes with a native custom-color picker and last-used memory; a borders menu with position presets plus Thin/Medium/Thick thickness and line-color options.</li>
+          <li><b>Navigator</b> — Ctrl+G splits into Structure and Columns tabs. Jump to <code>Sales!B25</code> or browse sheets, Excel tables, and populated sections.</li>
+          <li><b>Column management</b> — the Columns tab lists every column with its header and hidden badge; search, check several, then Hide selected, Show all, or Show selected (show only these) — and land back on the sheet.</li>
+          <li><b>Exact search highlighting</b> — matches are now decorated inside cells, including wrapped text, in a high-contrast color that stays visible on pre-filled cells.</li>
+          <li><b>New power tools</b> — validation inspection, duplicate detection/removal, and table finishing tools.</li>
+          <li><b>Fidelity</b> — hyperlinks, Excel tables, and embedded objects preserved in cross-workbook sheet copies.</li>
+          <li><b>Performance</b> — open-workbook search freeze fix; responsiveness formalized as a product invariant.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-7">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.7 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Close protection and accessibility hardening</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Unsaved workbooks are protected when closing the window or quitting the app.</li>
+          <li>Accessibility pass: keyboard focus ownership across tabs and menus, readable muted text, forced-colors support.</li>
+          <li>Replace respects the search case options; power tools exclude read-only evidence and diff tabs.</li>
+          <li>UI polish: compact wordmark, unified hover feedback and long-name handling.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-6">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.6 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Collapsible search panel and ribbon restyle</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Open-workbook search results collapse to an edge handle and restore without losing results.</li>
+          <li>Ribbon card container with a brand-green active tab indicator.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-5">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.5 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Search and ribbon refinement</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Unified search capsule with a replace toggle and wider drag region.</li>
+          <li>Search sidebar: auto-opens on completion, footer actions, keyboard submission, guidance from read-only hits to the editable workbook.</li>
+          <li>Diff stays reachable through a file picker even without two open tabs.</li>
+          <li>Ribbon polish: Home rename, group captions, deduplicated freeze control.</li>
+          <li>Windows tray shows the running version; freeze menu visibility fix.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-4">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.4 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Windows tray and Store presence</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Windows system-tray controls for the running app.</li>
+          <li>Microsoft Store listing assets refreshed.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-3">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.3 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Workspace search, comments, and blank workbooks</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li><b>Workspace search</b> — scan a root folder without opening files: progressive grouped results, a results dock, open-and-jump to exact hits, and evidence export.</li>
+          <li>Modern threaded comments and embedded worksheet images display correctly and are preserved when saving.</li>
+          <li>Blank workbook creation and Save As; tab context menu with close right/others/all.</li>
+          <li>Persistent dirty-tab indicator; search hits hidden by saved Excel filters are revealed on jump.</li>
+          <li>Diff workspace redesign with reliable sheet pairing and row alignment.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-2">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.2 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Excel-like filtering, tab overflow, and clearer folder context</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Excel-like filter range detection and Number Format on the right-click context menu.</li>
+          <li>Browser-style tab strip overflow menu for large working sets.</li>
+          <li>Fast hierarchical path tooltips on tabs and folder-tree rows.</li>
+          <li>Clearer folder provenance for duplicate filenames, batch opening, and tree synchronization.</li>
+          <li>Large batch opens stay responsive while tabs are prepared.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-1">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.1 series</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Power tools and the liquid-glass workspace</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li><b>Power tools</b> — import/export and conversion, combine and split workbooks, batch sheet manager, data cleanup, merge/combine rows, advanced selection, and formula productivity.</li>
+          <li>Freeze panes for rows, columns, and selections.</li>
+          <li>Frameless liquid-glass UI with a light theme and fast tooltips.</li>
+          <li>Cell-level workbook diff and folder workspaces.</li>
+          <li>Microsoft Store install with Windows file associations; Excel feature preservation when saving xlsx files.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-0">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.0</span>
+          <time datetime="2026-11">November 2026</time>
+        </div>
+        <h2>Initial release</h2>
+      </header>
+      <div class="release-entry-body">
+        <ul class="release-points">
+          <li>Tabbed spreadsheet workspace: open, edit, and save .xlsx, .xlsm, and .csv workbooks.</li>
+          <li>Microsoft Store availability for Windows x64 and ARM64.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</div>
+
+<section class="release-cta">
+  <div>
+    <p class="eyebrow">Ready to try it?</p>
+    <h2>Free. Offline. Two minutes to install.</h2>
+  </div>
+  <a class="cta-win" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV"><img class="badge-store" src="assets/ms-badge.svg" alt="Get it from Microsoft" width="190" height="52" /></a>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="index.html">Home</a> · <a href="features.html">Features</a> · <a href="docs.html">Documentation</a> · <a href="blog.html">Blog</a> · <a href="release-notes.html">Release notes</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="assets/site.js?v=20261130-1"></script>
+</body>
+</html>

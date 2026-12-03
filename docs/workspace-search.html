@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Search across files and folders — XLTab Documentation</title>
+<meta name="description" content="Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/workspace-search.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Search across files and folders — XLTab Documentation" />
+<meta property="og:description" content="Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/workspace-search.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="on" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Search and diff","item":"https://xltab.nimansoftware.com/docs.html#search-diff"},{"@type":"ListItem","position":3,"name":"Search across files and folders","item":"https://xltab.nimansoftware.com/docs/workspace-search.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#search-diff">Search and diff</a><span>/</span><b>Search across files and folders</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Deep dive</span><span class="doc-minutes">9 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Search across files and folders</h1>
+        <p class="lead">Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</p>
+      </header>
+      <p class="doc-intro">Workspace search is XLTab's signature workflow: search spreadsheet contents under a root folder before opening any workbook. It is built for audits, migrations, operations folders, downloads directories, and project archives.</p>
+<figure class="doc-media frame"><img src="../assets/p/workspace-search.png" width="1400" height="900" loading="lazy" decoding="async" alt="Workspace search results grouped by file with inline previews" /><figcaption>Workspace search shows grouped results as they are found, supports inline previews, and opens only the selected hit.</figcaption></figure>
+<h2 id="start">Start a root-folder search</h2>
+<figure class="doc-media frame"><img src="../assets/p/workspace-search-setup.png" width="1400" height="900" loading="lazy" decoding="async" alt="Search across files dialog with root path, query, file pattern, and matching options" /><figcaption>The search dialog keeps root selection, query, file pattern, and matching options together before scanning.</figcaption></figure>
+<ol class="steps">
+<li>Open <b>Tools</b> and choose <b>Search across files…</b>.</li>
+<li>Type or choose a root path. You can search a folder or a supported spreadsheet file path.</li>
+<li>Enter text, a value, or a formula fragment. Regex and case options control matching.</li>
+<li>Optionally narrow file patterns before starting.</li>
+<li>Start the search and watch progress appear in the dialog.</li>
+</ol>
+<h2 id="formats">Searchable formats</h2>
+<p>Workspace search can scan <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> content. Legacy binary <code>.xls</code> scanning is useful for discovery even though dependable editing of that format is not claimed.</p>
+<h2 id="results">Understand progressive results</h2>
+<figure class="doc-media frame"><img src="../assets/p/workspace-search-results.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Workspace search sidebar with collapsible file results, highlighted hits, and an inline row preview" /><figcaption>Grouped results support file collapse, sheet expansion, highlighted hits, and inline row previews.</figcaption></figure>
+<p>Results appear as the scan progresses and are grouped by the folder hierarchy beneath the scanned root, then by file and sheet. The sidebar preserves provenance structurally without forcing every file open:</p>
+<ul class="check-list">
+<li>Folder rows are collapsible, show aggregate descendant context, and keep deep results anchored in the scanned tree.</li>
+<li>File groups are collapsible and sticky while scrolling.</li>
+<li>Sheet rows show hit counts and can jump directly to that sheet.</li>
+<li>Cell-level rows are compact single-line hits with highlighted matching text.</li>
+<li>Results can be opened while the scan is still running, so a promising hit does not have to wait for the rest of the folder.</li>
+<li>Inline previews show surrounding rows with the hit cell highlighted.</li>
+<li>Multiple previews can coexist while comparing candidate hits.</li>
+<li>File rows rely on their position in the folder tree rather than repeating path subtitles; full path context remains discoverable.</li>
+<li>When results span many files, a result-file filter bar appears — narrow groups by filename or folder path with a live matching/total count; Escape clears it, and it resets with every new search.</li>
+</ul>
+<p>When a folder workspace is open, the same sidebar can hold either view: use the <b>Folder / Results</b> switch at the top of the panel to flip between the folder tree and search results without losing either one.</p>
+<h2 id="open-hit">Open a hit safely</h2>
+<p>Choosing a hit opens a separate read-only search evidence view at the exact sheet and cell. This avoids hijacking a workbook you already have open for editing. If the same file is already open independently, XLTab keeps the contexts explicit instead of silently replacing your editable tab. You can choose <b>Open editable workbook</b> when you intentionally want a normal editable tab.</p>
+<h2 id="cache">Refine faster</h2>
+<p>Completed scans can reuse unchanged workbook contents for fast refinement. Narrowing or changing the query may avoid restarting the entire scan, while file changes and missing paths are surfaced rather than hidden.</p>
+<h2 id="export">Export evidence</h2>
+<p>Use export in the workspace search results to write an <code>.xlsx</code> evidence file with match and context columns. This is useful for audit notes, review handoff, or preserving a search result set outside XLTab.</p>
+<h2 id="errors">Errors, cancellation, and stale files</h2>
+<table class="doc-table"><thead><tr><th>Situation</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Invalid regex</td><td>Understandable validation is shown before or during search.</td></tr>
+<tr><td>Missing root path</td><td>The dialog reports a local validation error.</td></tr>
+<tr><td>Cancel while running</td><td>The scan stops promptly, matches already found remain available, and partial results do not claim to be complete.</td></tr>
+<tr><td>Deleted or stale file</td><td>Jumping reports a non-destructive error instead of guessing.</td></tr>
+<tr><td>Clearing results</td><td>Read-only result tabs are closed while independent editing tabs are preserved.</td></tr>
+</tbody></table>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="search-open-workbooks.html"><b>Search open workbooks</b><span>Search every open workbook with literal or regex matching, case control, formula inclusion, cancellable replace, highlighting, per-file collapse, and fast jump behavior.</span></a><a href="workbook-workspace.html"><b>Workbook tabs and folder workspaces</b><span>Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</span></a><a href="reference-troubleshooting.html"><b>Keyboard access, safety, and troubleshooting</b><span>Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="search-open-workbooks.html">← Search open workbooks</a>
+        <a href="workbook-diff.html">Compare workbooks with Diff →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#start">Start a root-folder search</a><a href="#formats">Searchable formats</a><a href="#results">Understand progressive results</a><a href="#open-hit">Open a hit safely</a><a href="#cache">Refine faster</a><a href="#export">Export evidence</a><a href="#errors">Errors, cancellation, and stale files</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

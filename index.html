@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>XLTab — Search Excel files across folders before opening them</title>
+<meta name="description" content="Search xlsx, xlsm, xls and csv files under any root folder without opening workbook tabs. Preview matches, jump to exact cells, edit in tabs. Free, offline." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:title" content="XLTab — search every spreadsheet before you open it" />
+<meta property="og:description" content="Scan a root folder across xlsx, xlsm, xls and csv files, preview grouped matches, and jump straight to the exact sheet and cell. Free, offline, no account." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="XLTab — search every spreadsheet before you open it" />
+<meta name="twitter:description" content="Root-folder spreadsheet search, tabbed editing, workbook diff and power tools. Free and offline." />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="assets/site.css?v=20261203-1" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "XLTab",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "ProductivityApplication",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "installUrl": "https://apps.microsoft.com/detail/9N1TDMMXJTDV",
+  "publisher": { "@type": "Organization", "name": "XLTab", "url": "https://xltab.nimansoftware.com/" },
+  "featureList": [
+    "Search spreadsheets throughout a selected folder and its subfolders without opening workbook tabs",
+    "Search across all open workbooks and sheets",
+    "Tabbed spreadsheet editing with formulas, filters and styles",
+    "A dedicated synchronized workbook diff workspace",
+    "Compare columns across sheets and open workbooks",
+    "Embedded worksheet images and threaded comments with authors and timestamps",
+    "Folder workspaces and batch spreadsheet power tools",
+    "Aggregated cancellable progress for large file-opening batches",
+    "Offline operation with no account or telemetry",
+    "Responsive design with progressive results, cancellation, and smooth large-workbook handling"
+  ]
+}
+</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can XLTab search files without opening them?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tools \u2192 Search across files scans a folder or spreadsheet file, including subfolders, without opening workbook tabs. Progress and grouped results appear as matches are found, and unchanged files can be reused for fast refinement. It scans xlsx, xlsm, xls and csv files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is XLTab really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All features, no subscription, no account, no trial period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it replace Excel?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No \u2014 it is a companion workspace for working across many files. It covers creating blank workbooks, editing, formulas, filtering, sorting, merged cells, styles, number formats, conditional formatting and data validation. It does not do pivot tables, charts, macros/VBA or Power Query. Saved files stay standard .xlsx."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will my formulas survive saving and reopening?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Formulas are preserved as formulas \u2014 including modern functions like XLOOKUP \u2014 and recalculate in Excel exactly as before."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need internet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. XLTab is fully offline; every feature works without a connection and the app makes no network calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which files can it open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": ".xlsx, .xlsm (content, not macros) and .csv. Workspace search can also scan legacy .xls files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who makes XLTab?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "XLTab is an independent software product \u2014 no investors, no account system, and no data monetization."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I learn the power tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Documentation center includes task-based guides for search, diff, folder workspaces, data cleanup, combine/split, sheet management, advanced selection, and formula productivity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I report a bug or request a feature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue in the XLTab support issue tracker on GitHub."
+      }
+    }
+  ]
+}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="index.html" class="on" aria-current="page">Home</a>
+    <a href="features.html">Features</a>
+    <a href="docs.html">Documentation</a>
+    <a href="blog.html">Blog</a>
+    <a href="release-notes.html">Release notes</a>
+    <a href="#faq">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="wrap">
+
+<header class="hero">
+  <div class="row">
+    <div>
+      <p class="eyebrow">Free &middot; Offline &middot; Windows</p>
+      <h1>One file is never <span class="grad">the whole story.</span></h1>
+      <p class="lead">Spreadsheet work happens between files — versions, exports, monthly fleets. XLTab is the workspace built for it: search entire folders before opening anything, compare two versions down to the exact characters that changed, jump anywhere inside wide workbooks, and reshape whole fleets with power tools that preview before they write.</p>
+      <div class="hero-cta">
+        <a class="cta-win" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV"><img class="badge-store" src="assets/ms-badge.svg" alt="Get it from Microsoft" width="190" height="52" /></a>
+        <a class="more" href="blog/why-xltab.html">Why XLTab exists →</a>
+        <a class="more" href="docs/getting-started.html">Read the quick start →</a>
+      </div>
+      <p class="ver-note"><a href="release-notes.html#v1-14">New in 1.14.9 — workspace-search results now follow the folder hierarchy, and diff loads background workbook tabs for comparison automatically →</a></p>
+      <div class="facts">
+        <span class="fact"><b>✓</b> 100% free</span>
+        <span class="fact"><b>✓</b> Fully offline</span>
+        <span class="fact"><b>✓</b> No account</span>
+        <span class="fact"><b>✓</b> x64 &amp; ARM64</span>
+      </div>
+    </div>
+    <figure class="frame glow">
+      <img src="assets/p/capstone-cover.webp" width="2296" height="1256" fetchpriority="high" decoding="async" alt="The XLTab workspace layer: comparison with key-aligned rows, search across files before opening, structure-aware navigation, and power tools that preview before they write" />
+    </figure>
+  </div>
+</header>
+
+<section class="center">
+  <p class="eyebrow">Why</p>
+  <h2>Built for people who live in many spreadsheets at once</h2>
+  <p class="lead">Excel is one window per workbook, and its search stops at the file you're in. If the answer is somewhere in a project folder, the hunt becomes alt-tab chaos. XLTab treats many workbooks as one searchable workspace — even before you open them.</p>
+  <div class="wrap" style="max-width:980px;margin-top:36px">
+    <div class="cmp">
+      <div class="cmp-head"></div>
+      <div class="cmp-head us">XLTab</div>
+      <div class="cmp-head">Excel</div>
+      <div class="lbl">Search unopened files under a root folder</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Search across open workbooks</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Inline row context before opening</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Workbooks in tabs</div><div class="us good">✓ Built in</div><div class="them">Separate windows</div>
+      <div class="lbl">Open a folder as a workspace</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Compare workbook versions in a dedicated diff workspace</div><div class="us good">✓ Built in</div><div class="them">Separate / edition-dependent</div>
+      <div class="lbl">Cross-workbook find &amp; replace</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Price</div><div class="us good">Free</div><div class="them">Subscription or licence</div>
+    </div>
+    <p class="cmp-note">Excel comparison refers to multi-workbook capabilities, November 2026. XLTab is a companion workspace, not a full Excel replacement — see the <a href="features.html#honest-limits">honest limits</a>.</p>
+  </div>
+  <div class="wrap" style="max-width:980px;margin-top:52px">
+    <h2 style="font-size:1.5rem">And versus tab add-ins</h2>
+    <p class="lead" style="margin-bottom:24px">Products like <b>Office Tab</b> add tab strips inside Word, Excel and PowerPoint — useful, but they stop at tabs, run only inside Microsoft Office, and are paid add-ins. XLTab is a standalone workspace: no Office required, and the tabs are where the work starts, not where it ends.</p>
+    <div class="cmp">
+      <div class="cmp-head"></div>
+      <div class="cmp-head us">XLTab</div>
+      <div class="cmp-head">Tab add-ins</div>
+      <div class="lbl">Where it runs</div><div class="us good">Standalone app — no Office needed</div><div class="them">Add-in inside Word/Excel/PowerPoint</div>
+      <div class="lbl">Workbook tabs</div><div class="us good">✓ Built in</div><div class="them">✓</div>
+      <div class="lbl">Search unopened files under a root folder</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Workbook diff workspace</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Batch power tools (combine, split, cleanup, validation)</div><div class="us good">✓ Built in</div><div class="them">—</div>
+      <div class="lbl">Price</div><div class="us good">Free</div><div class="them">Paid licence</div>
+    </div>
+    <p class="cmp-note">Tab add-ins such as Office Tab focus on adding a tab strip inside Office applications; capabilities compared November 2026.</p>
+  </div>
+</section>
+
+<section id="see-it-happen">
+  <div class="sec-head center">
+    <p class="eyebrow">The workspace</p>
+    <h2>See it happen</h2>
+    <p class="lead">Seven silent loops captured from the shipping app — real files, real scans, real diffs, real previews. <a href="features.html">Explore the feature tour</a> or open the <a href="docs.html">full documentation</a>.</p>
+  </div>
+  <div class="bento">
+    <a class="tile wide" href="features.html#workspace-search">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/workspace-search-poster.png" aria-label="XLTab workspace search loop: enter a root folder and query, grouped results stream in, and a read-only evidence view opens at the exact matching cell">
+      <source src="assets/v/workspace-search-loop.webm" type="video/webm" />
+      <source src="assets/v/workspace-search-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Search a root folder before opening files</b><span class="go">workspace search →</span></div>
+    </a>
+    <a class="tile" href="features.html#open-search">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/open-workbook-search-poster.png" aria-label="XLTab open-workbook search loop: type an exact query, review grouped hits, and jump to the highlighted matching cell">
+      <source src="assets/v/open-workbook-search-loop.webm" type="video/webm" />
+      <source src="assets/v/open-workbook-search-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Search open workbooks</b><span class="go">open search →</span></div>
+    </a>
+    <a class="tile" href="features.html#diff">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/workbook-diff-poster.png" aria-label="XLTab workbook diff loop: inspect aligned differences, filter to changed rows, search within the comparison, and inspect a cell-level change">
+      <source src="assets/v/workbook-diff-loop.webm" type="video/webm" />
+      <source src="assets/v/workbook-diff-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Workbook diff</b><span class="go">diff →</span></div>
+    </a>
+    <a class="tile wide" href="features.html#folder">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/folder-workspace-poster.png" aria-label="XLTab folder workspace loop: browse a nested spreadsheet tree, filter files, and open the selected workbook as a tab">
+      <source src="assets/v/folder-workspace-loop.webm" type="video/webm" />
+      <source src="assets/v/folder-workspace-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Folder workspaces</b><span class="go">folder →</span></div>
+    </a>
+    <a class="tile" href="features.html#productivity">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/navigator-columns-poster.png" aria-label="XLTab Navigator columns loop: inspect wide-workbook columns, search them, select targets, and hide matching columns across compatible sheets">
+      <source src="assets/v/navigator-columns-loop.webm" type="video/webm" />
+      <source src="assets/v/navigator-columns-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Navigator columns</b><span class="go">navigator →</span></div>
+    </a>
+    <a class="tile" href="features.html#power-tools">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/power-tools-preview-poster.png" aria-label="XLTab power tools loop: configure data cleanup, inspect representative before-and-after preview rows, and apply safely">
+      <source src="assets/v/power-tools-preview-loop.webm" type="video/webm" />
+      <source src="assets/v/power-tools-preview-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Preview before applying</b><span class="go">power tools →</span></div>
+    </a>
+    <a class="tile" href="features.html#power-tools">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/batch-combine-poster.png" aria-label="XLTab batch combine loop: select regional order workbooks, preview the append plan with provenance, and open the combined workbook">
+      <source src="assets/v/batch-combine-loop.webm" type="video/webm" />
+      <source src="assets/v/batch-combine-loop.mp4" type="video/mp4" />
+    </video>
+      <div class="cap"><b>Combine workbook fleets</b><span class="go">combine →</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="center" id="responsive">
+  <div class="band">
+    <p class="eyebrow">Performance</p>
+    <h2>Built to never hang or freeze</h2>
+    <p class="lead" style="margin:12px auto 24px">Responsiveness is a product requirement, not a hope. Folder searches show partial results as they are found, large batch opens stay cancellable with visible progress, and large replacements or power-tool changes show progress instead of taking over the app window. Very large previews and result lists are deliberately capped, so a 500-file folder or a 90-column sheet stays fluid — typing, scrolling and tab switching remain responsive while work continues.</p>
+    <div class="facts">
+      <span class="fact"><b>✓</b> Progressive, cancellable scans and changes</span>
+      <span class="fact"><b>✓</b> Results appear as they are found</span>
+      <span class="fact"><b>✓</b> Large previews stay manageable</span>
+      <span class="fact"><b>✓</b> Fast refinement for unchanged files</span>
+      <span class="fact"><b>✓</b> Recalculation that stays out of your way</span>
+    </div>
+  </div>
+</section>
+
+<section class="center" id="trust">
+  <div class="band">
+    <p class="eyebrow">Private by design</p>
+    <h2>Your files stay on your machine</h2>
+    <p class="lead" style="margin:12px auto 24px">Workspace search runs on demand, locally, only against the root you choose. There is no background index, cloud sync, account, analytics or telemetry. Saved workbooks remain standard .xlsx files you can open in Excel.</p>
+    <div class="facts">
+      <span class="fact"><b>✓</b> No network calls</span>
+      <span class="fact"><b>✓</b> No background scanning</span>
+      <span class="fact"><b>✓</b> Standard .xlsx output</span>
+      <span class="fact"><b>✓</b> No sign-in</span>
+    </div>
+  </div>
+</section>
+
+<section class="center" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions, answered</h2>
+  <div class="faq wrap" style="max-width:980px;text-align:left">
+    <details><summary>Can XLTab search files without opening them?</summary><p>Yes. Choose <b>Tools → Search across files…</b>, paste or browse to any root folder or spreadsheet file, and start a search. XLTab scans the selected folder and its subfolders without opening workbook tabs, shows progress and grouped results as matches are found, and can reuse unchanged files for fast refinement. It scans xlsx, xlsm, xls and csv files; convert legacy .xls files to .xlsx when you need dependable editing.</p></details>
+    <details><summary>Is XLTab really free?</summary><p>Yes. All features, no subscription, no account, no trial period.</p></details>
+    <details><summary>Does it replace Excel?</summary><p>No — it's a companion workspace for working across many files. It covers the everyday essentials: creating blank workbooks, editing, formulas, filtering, sorting, merged cells, styles, number formats, conditional formatting and data validation. It does not do pivot tables, charts, macros/VBA or Power Query. Files you save stay standard .xlsx and open fine in Excel.</p></details>
+    <details><summary>Will my formulas survive saving and reopening?</summary><p>Yes. Formulas are preserved as formulas in the file — including modern functions like XLOOKUP — and recalculate in Excel exactly as before.</p></details>
+    <details><summary>Does it need internet?</summary><p>No. XLTab is fully offline — every feature works without a connection, and the app makes no network calls. Your files never leave your machine.</p></details>
+    <details><summary>Which files can it open?</summary><p>.xlsx, .xlsm (content, not macros) and .csv. Workspace search can also scan legacy .xls files. For editing and saving, standard .xlsx is the dependable format.</p></details>
+    <details><summary>Does it slow down with many files or large sheets?</summary><p>No — staying responsive is a core design requirement. Folder searches show results as they are found, long operations can be cancelled, batch opens show progress without interrupting your work, large replacements and power-tool changes keep XLTab usable while they run, and very large previews and result lists are capped so big workspaces remain manageable. Rapid typing, scrolling, tab switching and cancelling all stay fluid even across hundreds of files.</p></details>
+    <details><summary>Who makes XLTab?</summary><p>XLTab is an independent software product — no investors, no account system, and no data monetization.</p></details>
+    <details><summary>Where can I learn the power tools?</summary><p>Open the <a href="docs.html">Documentation center</a>. It includes task-based guides for search, diff, folder workspaces, data cleanup, combine/split, sheet management, advanced selection, and formula productivity.</p></details>
+    <details><summary>Where can I report a bug or request a feature?</summary><p>Open an issue in the <a href="https://github.com/XLTab/XLTab.github.io/issues">XLTab support issue tracker</a>.</p></details>
+  </div>
+</section>
+
+<section class="center">
+  <div class="band">
+    <h2>Find the right workbook in seconds.</h2>
+    <p class="lead" style="margin:12px auto 24px">Free. No account. Two-minute install from the Microsoft Store. New here? <a href="docs/getting-started.html">Start with the quick-start guide</a>.</p>
+    <a class="cta-win" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV"><img class="badge-store" src="assets/ms-badge.svg" alt="Get it from Microsoft" width="190" height="52" /></a>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="features.html">Features</a> · <a href="docs.html">Documentation</a> · <a href="blog.html">Blog</a> · <a href="release-notes.html">Release notes</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a> · <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Microsoft Store</a></span>
+</div></footer>
+
+<script src="assets/site.js?v=20261130-1"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Workbook tabs and folder workspaces — XLTab Documentation</title>
+<meta name="description" content="Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/workbook-workspace.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Workbook tabs and folder workspaces — XLTab Documentation" />
+<meta property="og:description" content="Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/workbook-workspace.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="on" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://xltab.nimansoftware.com/docs.html#getting-started"},{"@type":"ListItem","position":3,"name":"Workbook tabs and folder workspaces","item":"https://xltab.nimansoftware.com/docs/workbook-workspace.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#getting-started">Getting started</a><span>/</span><b>Workbook tabs and folder workspaces</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">7 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Workbook tabs and folder workspaces</h1>
+        <p class="lead">Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</p>
+      </header>
+      <p class="doc-intro">XLTab is designed for people who work across many spreadsheets at once. Tabs keep open files in one window; folder workspaces keep a larger file set visible without opening every workbook.</p>
+<h2 id="tabs">Workbook tabs</h2>
+<p>Every opened workbook gets a tab. The tab strip scrolls when space runs out and exposes an overflow menu when not all tabs fit. The overflow menu lists every tab, including those scrolled out of view, and includes a quick filter when many tabs are open.</p>
+<ol class="steps">
+<li>Open the overflow menu from the tab-strip arrow.</li>
+<li>Type part of a workbook name to narrow the list.</li>
+<li>Press <b>Enter</b> to activate the first match, or use the menu keyboard navigation.</li>
+<li>Press <b>Escape</b> to clear or dismiss the filter/menu.</li>
+</ol>
+<p>Duplicate filenames receive folder context so similarly named workbooks remain distinguishable. Long filenames also expose the full path through the fast tooltip.</p>
+<h2 id="close-actions">Close actions and dirty-tab protection</h2>
+<p>The tab context menu supports closing the selected tab, tabs to the right, other tabs, or all tabs. If a workbook has unsaved changes, XLTab shows a dirty indicator and protects it behind an explicit close confirmation. Read-only search evidence tabs are treated separately from normal editable tabs.</p>
+<h2 id="folder-workspace">Folder workspaces</h2>
+<p>Choose <b>Open Folder</b> to browse a folder as a spreadsheet workspace. The left sidebar shows the file tree and lets you open selected files without leaving the current window. <b>Open all as tabs</b> and folder subtree <b>Open</b> actions start immediately; files appear as placeholders in a stable order and finish opening while you continue working. When a workspace search has results, a <b>Folder / Results</b> switch at the top of the same sidebar lets you flip between the file tree and the search results without losing either view.</p>
+<p>If several open operations run close together, XLTab aggregates them into one progress row instead of stacking one row per batch. The row shows combined file/byte progress, offers <b>Cancel all</b> while opening, and offers <b>Dismiss all</b> when attention is needed. Fully successful batches dismiss themselves after a few seconds; failures and cancellations remain visible.</p>
+<figure class="doc-media frame"><img src="../assets/p/folder.png" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab folder workspace sidebar with a spreadsheet file tree" /><figcaption>A folder workspace keeps many files available without opening every workbook.</figcaption></figure>
+<h3>Filter files in a folder workspace</h3>
+<ol class="steps">
+<li>Use the filter input in the folder panel header.</li>
+<li>Matching files remain in the folder tree with their parent context preserved, so deeply nested files stay easy to distinguish.</li>
+<li>Press <b>Escape</b> to clear the filter. A no-match state is shown when nothing matches.</li>
+</ol>
+<div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">workspace search</a> for content search.</div>
+<h2 id="collapse-rails">Collapse and restore sidebars</h2>
+<p>Both workspace and search sidebars can collapse to slim rails. The seam strip preserves the current state: collapsing a search sidebar hides the panel but does not discard results. Use the same strip or rail again to restore the panel. Sidebar width can also be adjusted by dragging the resize handle, and focus mode maximizes the workbook or comparison content area when you need fewer panels on screen. These controls are keyboard-focusable and expose their action through accessible names and fast tooltips.</p>
+<h2 id="good-workflow">Recommended working-set workflow</h2>
+<ol class="steps">
+<li>Open a folder that represents a project or audit area.</li>
+<li>Use filename filtering to narrow obvious candidates.</li>
+<li>Use workspace search when you need cell contents rather than filenames.</li>
+<li>Open only the files you need as tabs.</li>
+<li>Use tab overflow filtering when the working set grows.</li>
+</ol>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="getting-started.html"><b>Get started with XLTab</b><span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a><a href="workspace-search.html"><b>Search across files and folders</b><span>Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="getting-started.html">← Get started with XLTab</a>
+        <a href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#tabs">Workbook tabs</a><a href="#close-actions">Close actions and dirty-tab protection</a><a href="#folder-workspace">Folder workspaces</a><a href="#collapse-rails">Collapse and restore sidebars</a><a href="#good-workflow">Recommended working-set workflow</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Get started with XLTab — XLTab Documentation</title>
+<meta name="description" content="Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/getting-started.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Get started with XLTab — XLTab Documentation" />
+<meta property="og:description" content="Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/getting-started.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="on" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://xltab.nimansoftware.com/docs.html#getting-started"},{"@type":"ListItem","position":3,"name":"Get started with XLTab","item":"https://xltab.nimansoftware.com/docs/getting-started.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#getting-started">Getting started</a><span>/</span><b>Get started with XLTab</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Start here</span><span class="doc-minutes">6 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Get started with XLTab</h1>
+        <p class="lead">Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</p>
+      </header>
+      <p class="doc-intro">XLTab is a tabbed spreadsheet workspace for Windows. It opens standard workbook files locally, lets you search across many files, and adds batch tools that Excel does not provide in one place. It is free, offline, and does not require an account.</p>
+<figure class="doc-media frame"><img src="../assets/p/hero.png" width="1920" height="1080" loading="lazy" decoding="async" alt="XLTab main window with workbook tabs, ribbon controls, formula bar and spreadsheet data" /><figcaption>The main workspace: file commands on the left, analysis tools in the middle, and open-workbook search on the right.</figcaption></figure>
+<h2 id="install">1. Install XLTab</h2>
+<ol class="steps">
+<li>Open the <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Microsoft Store listing</a> and install XLTab.</li>
+<li>Launch XLTab from Start. The app runs locally; no sign-in is required.</li>
+<li>Optional: use Windows file associations to open supported spreadsheet files directly in XLTab.</li>
+</ol>
+<div class="callout"><b>Platform.</b> XLTab is distributed for Windows on x64 and ARM64. Windows can open <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> files directly in XLTab.</div>
+<h2 id="first-workbook">2. Open or create your first workbook</h2>
+<ol class="steps">
+<li>Choose <b>Open</b> for one or more existing files, or <b>New</b> for a blank workbook.</li>
+<li>Each workbook appears as a tab. The active tab is the workbook currently being viewed or edited.</li>
+<li>Edit cells normally. XLTab displays formulas, formatting, merged cells, filters, embedded images, and threaded comments where supported.</li>
+<li>Use <b>Ctrl+S</b> or the <b>Save</b> command to save the active workbook.</li>
+</ol>
+<h2 id="workspace-model">3. Understand the workspace model</h2>
+<p>XLTab separates two ideas that are easy to confuse:</p>
+<table class="doc-table"><thead><tr><th>Concept</th><th>What it means</th><th>Best use</th></tr></thead><tbody>
+<tr><td>Open workbook tabs</td><td>Files currently loaded in the center workspace.</td><td>Editing, comparing, searching across a small working set.</td></tr>
+<tr><td>Folder workspace</td><td>A browsable folder of spreadsheet files in the left sidebar.</td><td>Organizing many files and running supported batch operations.</td></tr>
+<tr><td>Workspace search</td><td>A scan of unopened files under a root path.</td><td>Finding the right file before opening anything.</td></tr>
+</tbody></table>
+<h2 id="saving">4. Save and close safely</h2>
+<p>Modified workbooks show a dirty indicator on their tab. Closing a dirty tab or the window triggers a close guard so unsaved work is not silently discarded. Use the tab context menu for targeted close actions such as closing tabs to the right, other tabs, or all tabs.</p>
+<h2 id="offline">5. Offline and file-format expectations</h2>
+<p>XLTab is fully offline: files stay on your machine, and there is no account, sync service, or telemetry pipeline. It is best for workbooks built from data, formulas, formatting, comments, images, filters, and merged cells. Pivot tables, charts, macros/VBA, Power Query, printing, and dependable legacy binary <code>.xls</code> editing are explicit limits. Workspace search can scan legacy content, but convert old files to <code>.xlsx</code> when you need to edit them.</p>
+<div class="callout success"><b>Recommended first workflow.</b> Open a folder workspace, run a root-folder search for a customer or project name, preview the hits, and open only the workbook that matters. Continue with <a href="workspace-search.html">Search across files</a>.</div>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="workbook-workspace.html"><b>Workbook tabs and folder workspaces</b><span>Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a><a href="reference-troubleshooting.html"><b>Keyboard access, safety, and troubleshooting</b><span>Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <span></span>
+        <a href="workbook-workspace.html">Workbook tabs and folder workspaces →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#install">1. Install XLTab</a><a href="#first-workbook">2. Open or create your first workbook</a><a href="#workspace-model">3. Understand the workspace model</a><a href="#saving">4. Save and close safely</a><a href="#offline">5. Offline and file-format expectations</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

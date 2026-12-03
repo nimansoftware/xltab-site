@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Formula productivity — XLTab Documentation</title>
+<meta name="description" content="Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/formula-tools.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Formula productivity — XLTab Documentation" />
+<meta property="og:description" content="Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/formula-tools.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="on" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Formula productivity","item":"https://xltab.nimansoftware.com/docs/formula-tools.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Formula productivity</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">9 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Formula productivity</h1>
+        <p class="lead">Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only.</p>
+      </header>
+      <p class="doc-intro">Formula productivity tools help you understand and manipulate formula-heavy workbooks without pretending that every spreadsheet structure is simple.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-formula.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Formula productivity tool configured to scan formulas across open workbooks" /><figcaption>Formula scan can cover the explicit open-workbook batch and produces a copyable evidence report.</figcaption></figure>
+<h2 id="scan-errors">Scan errors and broken references</h2>
+<p><b>Use it when:</b> a workbook shows inconsistent results, broken links, or formulas that may reference moved/deleted cells.</p>
+<ol class="steps">
+<li>Open <b>Tools → Formula productivity</b>.</li>
+<li>Choose the scan action and scope.</li>
+<li>Preview errors, broken references, and formula locations.</li>
+<li>Navigate to relevant cells and correct them deliberately.</li>
+</ol>
+<p>The scan is non-destructive. Preview entries jump to the problem cell, and <b>Copy result</b> writes a tab-separated report to the clipboard. It reports evidence; it does not guess business-correct replacement formulas.</p>
+<h2 id="dependencies">Inspect dependencies</h2>
+<p>Dependency inspection helps answer “what does this formula use?” and “where is this value feeding into?” Select exactly one formula cell. XLTab shows direct precedents/dependents and a readable multi-line formula; unsupported constructs are reported, not guessed. Use it before deleting sheets, renaming ranges, or restructuring data. Complex workbook features can limit perfect dependency inference, so treat the result as a powerful navigation aid rather than a formal proof.</p>
+<h2 id="exact-copy">Exact-copy formulas</h2>
+<p>Normal relative copy behavior adjusts references. Exact-copy preserves formula text when that is what you need — for example, when moving a formula template or comparing formulas across sheets. Configure the target start cell and, only when necessary, enable <b>Allow overwriting populated target cells after preview</b>. Only formula text is copied exactly; target formatting is preserved, and source/target ranges may not overlap. Use it deliberately; preserving exact references can be wrong if you intended normal relative adjustment.</p>
+<h2 id="convert">Convert formulas and text</h2>
+<table class="doc-table"><thead><tr><th>Conversion</th><th>Use case</th><th>Risk</th></tr></thead><tbody>
+<tr><td>Formula → text</td><td>Document formulas as literal text or freeze evidence of formula structure.</td><td>Cells stop calculating as formulas.</td></tr>
+<tr><td>Text → formula</td><td>Turn formula-like text into live formulas.</td><td>Invalid or unintended text can produce errors.</td></tr>
+</tbody></table>
+<div class="callout warning"><b>Conversion is structural.</b> Converting formulas to text or text to formulas changes workbook behavior. Preview and test on a narrow range before applying broadly.</div>
+<h2 id="visible-only">Calculate visible cells only</h2>
+<p>Visible-only calculations use cached formula results and exclude hidden rows/columns. This is useful after filtering or hiding rows, when a normal whole-column subtotal would include rows you intentionally excluded. <b>Copy result</b> writes the calculation summary to the clipboard for paste into notes, review documentation, or another workbook.</p>
+<div class="callout"><b>Mixed safety labels.</b> Formula productivity is marked destructive because exact-copy and conversion actions can mutate cells. Scan errors, inspect dependencies, and visible-only calculation are non-destructive actions that use the Copy result workflow.</div>
+<h2 id="limitations">Practical limits</h2>
+<ul class="check-list">
+<li>XLTab does not execute macros/VBA.</li>
+<li>External links and volatile or unsupported formula behavior can limit interpretation.</li>
+<li>Power Query results, pivot-table behavior, and chart behavior are not represented as ordinary formula dependencies.</li>
+<li>Use Excel for final validation when a workbook depends on highly specialized calculation features.</li>
+</ul>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a><a href="data-cleanup.html"><b>Data cleanup</b><span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="merge-advanced-selection.html">← Merge rows and advanced selection</a>
+        <span></span>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#scan-errors">Scan errors and broken references</a><a href="#dependencies">Inspect dependencies</a><a href="#exact-copy">Exact-copy formulas</a><a href="#convert">Convert formulas and text</a><a href="#visible-only">Calculate visible cells only</a><a href="#limitations">Practical limits</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

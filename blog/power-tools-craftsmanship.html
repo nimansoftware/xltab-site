@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>The export is always dirty — XLTab Blog</title>
+<meta name="description" content="A feature story about the craftsmanship power tools — data cleanup, merge and advanced selection, formula productivity — and the configure → preview → apply contract behind them." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/power-tools-craftsmanship.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="The export is always dirty" />
+<meta property="og:description" content="Trailing spaces, shouting caps, numbers stored as text — the mess arrives with the territory. XLTab's power tools fix it the way power should work: preview first, apply when it matches your intent." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/power-tools-craftsmanship.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/tools-preview.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The export is always dirty",
+  "description": "Trailing spaces, shouting caps, numbers stored as text — the mess arrives with the territory. XLTab's power tools fix it the way power should work: preview first, apply when it matches your intent.",
+  "image": "https://xltab.nimansoftware.com/assets/p/tools-preview.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/power-tools-craftsmanship.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+<a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Power tools</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Power tools</p>
+      <h1>The export is always dirty</h1>
+      <p class="post-dek">Trailing spaces, shouting caps, numbers stored as text. The mess is not an accident — it is the territory. The question is what kind of tools you bring to it.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>10 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/power-tools-preview-poster.png" aria-label="XLTab power tools loop: configure cleanup, inspect the representative preview, and apply">
+      <source src="../assets/v/power-tools-preview-loop.webm" type="video/webm" />
+      <source src="../assets/v/power-tools-preview-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>The contract is printed at the top: configure → preview → apply. Below it, the scopes confess their own risk — <i>Selected range · default and safest</i> — before you have touched anything.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">The CRM export lands in your inbox the way CRM exports always do: technically complete, spiritually filthy. You know the inventory before you open it, because it is the same inventory every time, from every system, everywhere. Leading spaces invisibly glued to half the names. <code>nancy whitfield</code> in lowercase next to <code>SARAH KIM</code> in shouting caps next to <code>MARCUS&nbsp;&nbsp;LEE</code> with a double space hiding in the middle like a tripwire. A revenue column that is numbers except where it is text, except for the cell that literally contains the words <i>not provided</i>. Dates in three formats sharing one column like feuding tenants.</p>
+
+      <p>The data is all there. That is the insult of it. Everything you need is present — it just arrives in a state that makes every lookup, every pivot, every mail merge quietly wrong in ways you will discover one at a time, in meetings, over the next month. Unless you clean it first. And cleaning it is where the afternoon goes.</p>
+
+      <h2 id="the-old-way">The old way: a hundred small humiliations</h2>
+
+      <p>Everyone knows the two traditional options. Option one: manual labor — clicking into cells, retyping, fixing, one humiliation at a time, four hundred rows of it. Option two: the formula contraption — a helper column of <code>TRIM</code>, another of <code>PROPER</code>, a third with some nested <code>IF</code> monstrosity you copied from a forum in 2019, then copy, paste-values, delete the originals, and pray you didn't just paste over something that mattered. It works. It also takes an hour, scaffolds your workbook in scaffolding, and cannot be trusted with the columns you didn't think about — because the contraption only does what you remembered to build.</p>
+
+      <p>Neither option is a tool. Both are penance. And the interesting question — the one XLTab's power tools are the answer to — is what a real tool would have to promise before you'd let it loose on your data.</p>
+
+      <h2 id="the-contract">The contract, printed at the top</h2>
+
+      <p>Open the Tools dialog and the answer is printed right under the title, in the plainest possible words: <b>configure → preview → apply. Batch outputs never overwrite source files.</b></p>
+
+      <p>Read it as a contract, because that is what it is. You choose a tool. You choose a scope. You configure exactly one operation. Then — before anything is written anywhere — you press <b>Preview</b>, and the tool calculates the entire plan and shows it to you: what will change, where, how many cells, and representative examples of the actual before and after. You apply only when the preview matches your intent. If the plan can't be meaningfully calculated, you get an honest error instead of a partial guess.</p>
+
+      <p>And one more piece of the contract is visible before you have clicked anything at all: every tool in the list carries its own label — <i>non-destructive</i> or <i>destructive</i> — right beneath its description. Not buried in documentation. Not discovered after the fact. Declared in the interface, at the moment of decision, because you deserve to know what kind of power you are picking up.</p>
+
+      <h2 id="the-scope">The scope confesses its own risk</h2>
+
+      <p>Look at how the cleanup tool asks where to operate. Not a bare list of options — a confession, each scope captioned with its own consequence. <i>Selected range · default and safest cleanup scope.</i> <i>Current sheet · uses the populated range of the active sheet.</i> And the most interesting one: <i>Last advanced selection · exact matched cells are preserved for cleanup</i> — about which, more in a moment, because it is the answer to a harder problem than it first appears.</p>
+
+      <p>The safest option is the default. The wider scopes exist but make you choose them with open eyes. This is not a dialog designed to get out of your way — it is designed to make the powerful thing the deliberate thing, which is a completely different philosophy from the one that gave us the formula contraption.</p>
+
+      <h2 id="the-preview">Preview is not a decoration</h2>
+
+      <p>So you configure the first fix — trim whitespace, current sheet — and press Preview. This is what power looks like when it respects you:</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/tools-preview.png" width="2280" height="1200" loading="lazy" decoding="async" alt="The data cleanup preview showing the affected counts, three honest warnings, and a representative before-and-after table listing exact cells with their trimmed values" />
+        <figcaption>The preview before the write: exact counts, three honest warnings, and a representative table — <i>CRM Export!A2</i> before and after — so you inspect the actual change, not a promise about it. 69 unchanged cells counted honestly, because sameness is not change.</figcaption>
+      </figure>
+
+      <p>Three warnings, in plain language, before a single cell is written: formula cells are skipped unless you explicitly enable otherwise — and if you do, they are replaced by their cached values, never silently overwritten as text. Merged and rich-text cells are skipped conservatively. And the edits themselves run as undoable spreadsheet commands, batched by sheet — because even after all this care, undo is the final safety net, and the tool knows it.</p>
+
+      <p>Then the representative preview: exact cells, before and after. <code>CRM Export!A2: " nancy whitfield"</code> — the leading space you could not see in the grid, visible at last in the diff-like listing — becoming <code>nancy whitfield</code>. And underneath, the count that proves the honesty: <i>69 unchanged</i>. Cells that were already clean are counted as unchanged, not lumped into a flattering total. The tool tells you what it will do, what it will not do, and what does not need doing — three different numbers, because they are three different truths.</p>
+
+      <h2 id="refuses-to-guess">Where it refuses to guess</h2>
+
+      <p>The cleanup actions themselves read like the mess inventory — trim, case conversion in four exact modes, prefix and suffix, remove characters by type or position or regex, extract the first number or email, fill blanks from above or below, split delimited text, round numbers, change signs. But the interesting part is not what they do. It is what they <i>won't</i> do.</p>
+
+      <p>Convert text to numbers, and leading-zero identifiers are left alone — because <code>00142</code> is not a failed number, it is an account code, and converting it is destruction wearing the mask of cleanup. Convert text to dates, and ambiguous dates are <i>skipped rather than guessed</i>: is <code>01/02/2026</code> January second or February first? The tool does not know, knows it does not know, and says so in the skip summary — unless you explicitly choose the interpretation, at which point the choice is yours, documented, deliberate. Split delimited text, and it will not overwrite the occupied cells next door unless you have explicitly confirmed the overwrite after seeing exactly which cells are in the way. Rounding modifies stored values, not display formatting — the dialog says so, because a tool that pretties the display while leaving the data dirty would be lying to you twice.</p>
+
+      <blockquote>
+        <p>The measure of a power tool is not what it can do to your data. It is what it refuses to do without asking.</p>
+      </blockquote>
+
+      <h2 id="the-targeting">Changing only the right rows</h2>
+
+      <p>But sometimes the problem is not the transformation — it is the target. Trim the customer names, yes — but only the active accounts, not the archived ones. Fix the revenue column, but only where the cells are actually text. This, the documentation admits, is the hardest problem in spreadsheet editing: <i>changing only the right rows or cells while preserving enough evidence to trust the result.</i></p>
+
+      <p>It gets its own tool: advanced selection. Select matching cells — blanks, formulas, errors, bold, strikethrough, every Nth row, font color — or matching rows, by content, formatting, even weekday. Isolate the matching rows by hiding the others: not with a filter you will forget is on, but with explicit row hiding, your existing AutoFilter state untouched, the header row kept visible so you never lose your bearings. And then the loop closes: run cleanup scoped to the <i>last advanced selection</i>, and the transformation lands exactly on the isolated cells and nowhere else. Targeting and transformation as two deliberate, separate acts — because combining them into one black box is how wrong rows get fixed forever.</p>
+
+      <h2 id="the-merge">The merge that keeps the evidence</h2>
+
+      <p>Every spreadsheet person knows the other small cruelty: merging cells in a traditional spreadsheet keeps one value and discards the rest. Three rows of order notes — <i>customer called about delivery</i>, <i>updated address on file</i>, <i>confirmed for Friday</i> — become whichever fragment happened to sit on top, the rest silently gone. XLTab's merge concatenates with a delimiter you choose: all values, or only the unique ones, blanks skipped or included, the formatting kept from the first meaningful cell. The fragments become one cell with all three sentences intact. Nothing the customer said is lost — because notes are evidence, and evidence does not get discarded for a layout.</p>
+
+      <p>And when whole rows need consolidating — several rows per order that should become one — the combine-rows tool groups by key columns you choose, aggregates the rest exactly as you specify: concatenate the notes, sum the amounts, keep the latest status, count the evidence. The crucial part: <b>it writes a new sheet</b>. The source rows are never modified — the consolidated output lands beside the original, reviewable, reversible, honest. Because the choice of key is a business decision, not a technical one — merge on the wrong key and you have fused two different customers into a chimera — and a tool that respects business decisions keeps the original evidence alive until you have checked its work.</p>
+
+      <h2 id="the-formulas">Before you touch the formulas</h2>
+
+      <p>The last craftsmanship family works one layer deeper: the formulas themselves. Before the close, scan the workbook for errors and broken references — a non-destructive pass that produces a copyable evidence report and jumps you to each problem cell, reporting what it finds and never guessing at what the correct formula should have been. Before deleting a sheet or restructuring a table, inspect a formula's dependencies — what it uses, what feeds on it — with constructs the tool cannot parse <i>reported as unsupported rather than guessed</i>. Copy a formula template exactly when exactness is what you need, references preserved character for character instead of relatively adjusted. And after filtering or hiding rows, calculate visible cells only — because a subtotal that secretly includes the rows you deliberately excluded is not a subtotal, it is a trap.</p>
+
+      <p>Notice the pattern across all of it: the evidence is the deliverable. Scans produce reports you can copy out. Merges preserve every fragment. Combined rows leave the source intact. These are not tools that do things <i>to</i> your data so much as tools that do things <i>with</i> it, in front of you, leaving the proof behind.</p>
+
+      <aside class="post-factbox" aria-label="Power tools behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Every power tool follows one contract: configure → preview → apply, with batch outputs that never overwrite source files.</li>
+          <li>Tools declare themselves destructive or non-destructive in the list, before you choose. Deletion-style operations carry stronger confirmations.</li>
+          <li>Scopes confess their risk — selected range is the default and safest; current sheet, workbook, all open workbooks, and the last advanced selection each explain themselves.</li>
+          <li>Previews show exact counts, representative before/after cells, warnings, skips, and unchanged totals — three separate truths, never one flattering number.</li>
+          <li>Cleanup is conservative where guessing would be destruction: leading-zero identifiers protected, ambiguous dates skipped not guessed, formula cells never silently overwritten, splits blocked by occupied cells until explicitly confirmed.</li>
+          <li>Advanced selection targets by content, type, formatting, or visibility — isolating rows with explicit hiding that never touches your AutoFilter state.</li>
+          <li>Merging concatenates with a chosen delimiter so no text is lost; combining rows by key writes a new sheet and never modifies the source.</li>
+          <li>Formula scans and dependency inspection are non-destructive evidence tools; unsupported constructs are reported, never guessed.</li>
+        </ul>
+      </aside>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>The spreadsheet world has never lacked powerful operations. What it has lacked is powerful operations you can trust. The traditional choice has always been between weak-and-safe — do it by hand, cell by cell — and strong-and-blind: the macro, the script, the forum snippet that reshapes ten thousand cells in a blink and cannot tell you what it is about to do. Power without visibility is not a tool; it is a wager.</p>
+
+      <p>So XLTab's power tools are built on the opposite bet: that the preview <i>is</i> the product. The cleanup actions are almost boring in their familiarity — trim, case, fill, round. What is not boring is being shown exactly what they will do before they do it, in counts and warnings and representative cells, with the conservative refusals engineered in at the edges where guessing becomes destruction. That is the whole philosophy, and it is why the contract is printed at the top of the dialog instead of buried in a manual: power you can inspect is power you can actually use.</p>
+
+      <p>It is the same honesty that runs through everything else in this series — the filter counts that admit both numbers, the diff that warns you about hidden differences, the search that caps detail rather than flattering you. And it scales beyond the single workbook: when thirty files arrive at once and the operations stop being craftsmanship and start being logistics, the same contract — configure, preview, apply, never overwrite — is what makes batch work survivable. But that is a story of its own.</p>
+
+      <h2 id="back-to-the-export">Back to the export</h2>
+
+      <p>The CRM export took about twenty minutes. Trim first — preview, verify, apply. Case conversion next, one action at a time the way the documentation insists, because repeated operations are not automatically reversible and patience is cheaper than repair. The revenue column converted, the text-values skipped and honestly reported rather than guessed. The order notes merged, every fragment intact. Nancy, Sarah, and Marcus — properly spaced, properly cased, properly themselves at last.</p>
+
+      <p>The mess will be back next month, because the export is always dirty. But now the afternoon is yours again — and the tool did the penance.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/power-tools.html">Power tools overview</a>
+          <a href="../docs/data-cleanup.html">Data cleanup guide</a>
+          <a href="../docs/merge-advanced-selection.html">Merge and selection guide</a>
+          <a href="../docs/formula-tools.html">Formula productivity guide</a>
+          <a href="navigate-workbook.html">Read the Navigator story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

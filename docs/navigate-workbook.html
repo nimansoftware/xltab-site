@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Navigate workbooks and manage columns — XLTab Documentation</title>
+<meta name="description" content="Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/navigate-workbook.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Navigate workbooks and manage columns — XLTab Documentation" />
+<meta property="og:description" content="Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/navigate-workbook.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="on" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Productivity surfaces","item":"https://xltab.nimansoftware.com/docs.html#productivity"},{"@type":"ListItem","position":3,"name":"Navigate workbooks and manage columns","item":"https://xltab.nimansoftware.com/docs/navigate-workbook.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#productivity">Productivity surfaces</a><span>/</span><b>Navigate workbooks and manage columns</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Navigate workbooks and manage columns</h1>
+        <p class="lead">Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks.</p>
+      </header>
+      <p class="doc-intro">Navigator is the fastest way to move around a workbook: press <b>Ctrl+G</b> (or choose <b>Navigate</b>) and jump to a sheet, cell, or range by name, browse the workbook's structure, or manage column visibility on sheets with too many columns to scroll.</p>
+<h2 id="goto">Go to a sheet, cell, or range</h2>
+<ol class="steps">
+<li>Press <b>Ctrl+G</b> and type in the <b>Go to sheet, cell, or range</b> field.</li>
+<li>Use any of these forms: a sheet name (<code>Sales</code>), a sheet-qualified cell (<code>Sales!B25</code>), or a range (<code>C5:C10</code>).</li>
+<li>Press <b>Enter</b>. XLTab activates the target sheet, selects the range, and scrolls it into view.</li>
+</ol>
+<p>Invalid input — such as a sheet name that does not exist — reports a clear message listing what is available instead of closing the dialog.</p>
+<h2 id="structure">Structure tab: sheets, tables, sections</h2>
+<p>The <b>Structure</b> tab lists the workbook's geography in three groups:</p>
+<table class="doc-table"><thead><tr><th>Group</th><th>Contents</th></tr></thead><tbody>
+<tr><td>Sheets</td><td>Every worksheet; choosing one activates it.</td></tr>
+<tr><td>Excel tables</td><td>Named tables with their ranges (for example <code>Orders!A1:C3</code>).</td></tr>
+<tr><td>Populated sections</td><td>Distinct used regions detected on each sheet — useful for workbooks that hold several tables per sheet.</td></tr>
+</tbody></table>
+<p>The <b>Filter workbook structure</b> field narrows all three groups at once by name or location.</p>
+<figure class="doc-media frame"><img src="../assets/p/navigator-structure.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="Navigator dialog structure tab listing sheets Excel tables and populated sections with a filter field" /><figcaption>The Structure tab groups sheets, Excel tables, and populated sections, with one filter field for all three.</figcaption></figure>
+<h2 id="columns">Columns tab: hide and show columns</h2>
+<p>The <b>Columns</b> tab lists every used column on the active sheet — its letter (A … Z … AA … BF), the row-1 header label when one exists, and a <b>HIDDEN</b> badge for hidden columns. Sheets with hundreds of columns stay responsive: the list scrolls inside the dialog and remains manageable.</p>
+<figure class="doc-media frame"><img src="../assets/p/navigator-columns.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="Navigator columns tab showing column letters header labels hidden badges checkboxes eye toggles bulk actions and the search columns field" /><figcaption>The Columns tab: per-column eye toggles, checkbox bulk actions, a dedicated column search, and a list that scrolls inside the dialog.</figcaption></figure>
+<ul class="check-list">
+<li><b>Jump to a column</b> — click a row to activate that column on the sheet.</li>
+<li><b>Toggle one column</b> — the eye button hides or shows that column and keeps the dialog open for more changes.</li>
+<li><b>Select several</b> — checkboxes mark columns for a bulk action; filtered results stay selectable.</li>
+<li><b>Search columns</b> — the field beside the actions matches column letters and header names.</li>
+<li>Names that fit display in full; an unusually long header scrolls horizontally within its own row.</li>
+</ul>
+<h2 id="bulk">Bulk actions and what they mean</h2>
+<table class="doc-table"><thead><tr><th>Action</th><th>Behavior</th></tr></thead><tbody>
+<tr><td><b>Show all</b></td><td>Unhides every hidden column on the sheet.</td></tr>
+<tr><td><b>Hide selected</b></td><td>Hides exactly the checked columns.</td></tr>
+<tr><td><b>Show selected</b></td><td>Shows the checked columns <em>and hides everything else</em> — “show only these.”</td></tr>
+</tbody></table>
+<p>By default each action applies to the active sheet, closes the dialog, and returns you to the workbook — so a bulk change is a single deliberate step, not a mode you have to exit. Both selected-column actions enable whenever at least one column is checked; hiding an already-hidden column is a safe no-op.</p>
+<h2 id="cross-workbook">Cross-workbook targeting</h2>
+<p>When other workbooks are open, the Columns tab can also target their sheets. Sheets with exactly compatible row-1 headers are normally selectable, even when their sheet names differ. Sheets with incompatible headers remain visible but are flagged with the first exact mismatch — for example a case difference or an extra non-empty header — instead of silently disappearing.</p>
+<p>Before any cross-workbook change is applied, XLTab blocks selected incompatible targets and shows a warning naming the first mismatch. You can cancel everything or dismiss the warning and apply only to the current sheet plus compatible targets. Target selections are remembered only for the app session and are never written to disk.</p>
+<div class="callout warning"><b>Hidden columns are not deleted.</b> Hiding changes visibility only — formulas, values, and references keep working. There is deliberately no “hide every column” button; hiding a whole sheet's columns leaves a blank grid and is almost never the intent.</div>
+<h2 id="read-only">Read-only safety</h2>
+<p>Navigator is hidden for diff/no-workbook states, and read-only search-evidence tabs show the Columns list without editing controls — you can still see the structure, but the eye toggles, checkboxes, and bulk buttons do not appear.</p>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="favorites.html"><b>Favorites bar and customization</b><span>Keep your most-used actions one click away: a persistent Favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full Customize dialog.</span></a><a href="workbook-workspace.html"><b>Workbook tabs and folder workspaces</b><span>Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="favorites.html">← Favorites bar and customization</a>
+        <span></span>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#goto">Go to a sheet, cell, or range</a><a href="#structure">Structure tab: sheets, tables, sections</a><a href="#columns">Columns tab: hide and show columns</a><a href="#bulk">Bulk actions and what they mean</a><a href="#cross-workbook">Cross-workbook targeting</a><a href="#read-only">Read-only safety</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

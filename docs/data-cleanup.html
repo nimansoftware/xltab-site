@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Data cleanup — XLTab Documentation</title>
+<meta name="description" content="Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/data-cleanup.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Data cleanup — XLTab Documentation" />
+<meta property="og:description" content="Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/data-cleanup.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="on" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Data cleanup","item":"https://xltab.nimansoftware.com/docs/data-cleanup.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Data cleanup</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">10 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Data cleanup</h1>
+        <p class="lead">Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</p>
+      </header>
+      <p class="doc-intro">Data cleanup applies controlled transformations to a selected range, current sheet, workbook scope, or the last advanced selection. It is designed for practical normalization work that normally takes dozens of repetitive spreadsheet steps.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-data-cleanup.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Data cleanup tool configured for remove characters with current-sheet scope" /><figcaption>The cleanup form exposes exact action-specific controls and conservative formula handling before preview.</figcaption></figure>
+<h2 id="scope">Choose scope deliberately</h2>
+<p>The safest default is usually <b>Selected range</b>. Current-sheet and workbook scopes are powerful but broader. The “Last advanced selection” scope can reuse the exact cells/rows isolated by the advanced selection tool; use it when cleanup should apply only to a filtered subset.</p>
+<h2 id="actions">Cleanup action matrix</h2>
+<table class="doc-table"><thead><tr><th>Action label</th><th>Exact options</th><th>Important behavior</th></tr></thead><tbody>
+<tr><td><b>Trim whitespace</b></td><td>No additional options.</td><td>Trims leading/trailing whitespace and collapses repeated internal whitespace, including common non-breaking Unicode spaces.</td></tr>
+<tr><td><b>Change case</b></td><td>UPPERCASE, lowercase, Proper/Title Case, Sentence case.</td><td>Applies to text values; choose the exact case mode before preview.</td></tr>
+<tr><td><b>Add prefix/suffix</b></td><td>Prefix and suffix text fields.</td><td>Test on a sample range; repeated application can duplicate affixes.</td></tr>
+<tr><td><b>Remove characters</b></td><td>By character type (whitespace, letters, numbers, symbols/punctuation), by position (count from start/end), or by regex pattern.</td><td>Invalid regex and unexpected skip counts are surfaced in preview.</td></tr>
+<tr><td><b>Extract text</b></td><td>First number, email address, or regex match/capture.</td><td>Regex capture is precise but unforgiving; validate examples before broad application.</td></tr>
+<tr><td><b>Convert text to numbers</b></td><td>No additional options.</td><td>Conversion handles ordinary numeric text, grouping, and currency/percent forms where recognized; leading-zero identifiers are not converted.</td></tr>
+<tr><td><b>Convert text to dates</b></td><td>ISO + unambiguous dates only, slash/dot dates as month/day/year, or slash/dot dates as day/month/year.</td><td>Ambiguous dates are skipped rather than guessed unless you explicitly choose MDY or DMY interpretation.</td></tr>
+<tr><td><b>Fill blank cells</b></td><td>Fill from above, fill from below, or a fixed value.</td><td>Direction/source semantics matter; preview before applying.</td></tr>
+<tr><td><b>Split delimited text</b></td><td>Delimiter (use <code>\t</code> for tab), split into columns or rows, and an explicit checkbox to allow overwrite of previewed nonblank adjacent cells.</td><td>Can overwrite adjacent output cells only after explicit confirmation; otherwise conflicts are skipped/reported.</td></tr>
+<tr><td><b>Remove leading zeros</b></td><td>No additional options.</td><td>Dangerous for IDs where leading zeros are meaningful.</td></tr>
+<tr><td><b>Change numeric sign</b></td><td>No additional options.</td><td>Applies only to numeric cells in the intended scope.</td></tr>
+<tr><td><b>Round numbers</b></td><td>Decimal places.</td><td>Rounding modifies stored values, not just display formatting.</td></tr>
+</tbody></table>
+<h3>Formula cells, merged cells, and rich text</h3>
+<p>By default, formula cells are not simply overwritten as text. Enable <b>Replace formula cells with cached results before transforming</b> only when converting formula output into static values is intended. Merged and rich-text cells are skipped. Type conversion is conservative; ambiguous values appear in the preview skip summary rather than being guessed.</p>
+<h2 id="workflow">Recommended procedure</h2>
+<ol class="steps">
+<li>Make a backup copy for high-value or irreversible cleanup work.</li>
+<li>Use advanced selection first if only a subset should be transformed.</li>
+<li>Open <b>Tools → Data cleanup</b>.</li>
+<li>Select the narrowest correct scope.</li>
+<li>Configure one cleanup action at a time.</li>
+<li>Preview and inspect the affected-cell count plus examples.</li>
+<li>Apply, spot-check the workbook, then save deliberately.</li>
+</ol>
+<h2 id="edge-cases">Edge cases and judgment calls</h2>
+<div class="callout warning"><b>Identifiers are not always numbers.</b> Removing leading zeros can destroy account numbers, SKUs, postal codes, and employee IDs. If an identifier is text by business meaning, do not normalize it as a number.</div>
+<ul class="check-list">
+<li>Whitespace cleanup can alter values that look identical but are not byte-identical.</li>
+<li>Date conversion is risky with ambiguous formats such as 01/02/2026.</li>
+<li>Rounding and sign changes affect stored values and downstream formulas.</li>
+<li>Split operations need enough empty adjacent space in the output area.</li>
+<li>Repeated cleanup is not automatically idempotent; prefixes/suffixes are a common example.</li>
+</ul>
+<h2 id="advanced-selection">Use advanced selection as a targeting step</h2>
+<p>For subset cleanup — for example, trim only text cells in rows where status is “active” — run <a href="merge-advanced-selection.html">Advanced selection/filter</a> first. Then choose the cleanup scope tied to the last advanced selection. This is safer than applying cleanup to the entire sheet and trying to reverse unrelated changes later.</p>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="merge-advanced-selection.html"><b>Merge rows and advanced selection</b><span>Merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility.</span></a><a href="formula-tools.html"><b>Formula productivity</b><span>Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="sheet-manager.html">← Sheet manager</a>
+        <a href="merge-advanced-selection.html">Merge rows and advanced selection →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#scope">Choose scope deliberately</a><a href="#actions">Cleanup action matrix</a><a href="#workflow">Recommended procedure</a><a href="#edge-cases">Edge cases and judgment calls</a><a href="#advanced-selection">Use advanced selection as a targeting step</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

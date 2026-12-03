@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Compare columns across sheets and workbooks — XLTab Documentation</title>
+<meta name="description" content="Find overlap and extra values between two columns using real header dropdowns, rich preview statistics, sample values, and a non-destructive report workbook." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/compare-columns.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Compare columns across sheets and workbooks — XLTab Documentation" />
+<meta property="og:description" content="Find overlap and extra values between two columns using real header dropdowns, rich preview statistics, sample values, and a non-destructive report workbook." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/compare-columns.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="on" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Compare columns across sheets and workbooks","item":"https://xltab.nimansoftware.com/docs/compare-columns.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Compare columns across sheets and workbooks</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">7 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Compare columns across sheets and workbooks</h1>
+        <p class="lead">Find overlap and extra values between two columns using real header dropdowns, rich preview statistics, sample values, and a non-destructive report workbook.</p>
+      </header>
+      <p class="doc-intro">Compare columns answers the common spreadsheet question normally handled with XLOOKUP, MATCH, or COUNTIF: which values exist in both columns, which exist only on the left, and which exist only on the right?</p>
+<h2 id="when">When to use it</h2>
+<ul class="check-list">
+<li>Compare customer, employee, invoice, SKU, or email lists across two exports.</li>
+<li>Check whether records in one sheet are present in another sheet.</li>
+<li>Identify missing or extra values before migration, reconciliation, or audit review.</li>
+<li>Compare two sheets in one workbook or sheets in two different open workbooks.</li>
+</ul>
+<h2 id="configure">Configure the comparison</h2>
+<ol class="steps">
+<li>Open the workbook or workbooks containing the columns.</li>
+<li>Open <b>Tools → Compare columns</b>.</li>
+<li>Choose the left workbook and sheet, then pick the column from a dropdown populated with the sheet's real used columns and row-1 headers.</li>
+<li>Choose the right workbook, sheet, and column the same way. They may point to the same workbook but not to the exact same sheet and column.</li>
+<li>Review the matching rules, then choose <b>Preview</b>.</li>
+</ol>
+<h2 id="matching">Matching rules</h2>
+<table class="doc-table"><thead><tr><th>Rule</th><th>Default</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>Treat first row as headers</td><td>On</td><td>Row 1 is skipped on both sides. Turn it off when row 1 is real data.</td></tr>
+<tr><td>Trim leading/trailing whitespace</td><td>On</td><td>Leading and trailing whitespace does not prevent otherwise equal text from matching.</td></tr>
+<tr><td>Case-sensitive comparison</td><td>Off</td><td>Text matching is case-insensitive unless you enable this option.</td></tr>
+<tr><td>Type-aware values</td><td>Always</td><td>Text, numbers, and booleans remain distinct types; text <code>001</code> is not automatically equal to number <code>1</code>.</td></tr>
+<tr><td>Blank cells</td><td>Ignored</td><td>Blanks are counted in the summary but never match each other as values.</td></tr>
+<tr><td>Formula cells</td><td>Cached values</td><td>Cached/displayed results are compared where available. Formula cells without cached results are counted and disclosed rather than silently treated as blank matches.</td></tr>
+</tbody></table>
+<h2 id="preview">Preview overlap, extras, and column quality</h2>
+<p>Preview analyzes each selected column once and summarizes overlap size, distinct extra values in the left column, and distinct extra values in the right column, with sample values for both extra groups. Per-side cards report rows examined, distinct values, single-occurrence values, blanks ignored, uncached formula cells, and text/number/boolean composition. Repeated occurrences are grouped rather than expanded into pairwise output. Changing either side or a matching option requires a fresh preview.</p>
+<h2 id="report">Open the report</h2>
+<p><b>Open report</b> creates a new unsaved report workbook with four sheets:</p>
+<table class="doc-table"><thead><tr><th>Sheet</th><th>Contents</th></tr></thead><tbody>
+<tr><td><b>Summary</b></td><td>Compared columns, rows examined, blanks ignored, headers skipped, occurrence and distinct-value counts, duplicate occurrence counts, matching rules, warnings, and truncation state.</td></tr>
+<tr><td><b>Matches</b></td><td>Distinct values present on both sides, with left/right counts and row references.</td></tr>
+<tr><td><b>Left only</b></td><td>Distinct values present only in the left column.</td></tr>
+<tr><td><b>Right only</b></td><td>Distinct values present only in the right column.</td></tr>
+</tbody></table>
+<p>Report detail is limited to 10,000 distinct values per category so very large comparisons remain readable and responsive. Summary counts remain exact even when detail rows are truncated. Row references are compacted when a value occurs many times.</p>
+<h2 id="safety">Safety and freshness</h2>
+<ul class="check-list">
+<li>The operation is non-destructive. It does not edit or mark either source workbook dirty.</li>
+<li>Before opening the report, XLTab verifies that the exact compared column data still matches the preview. If either compared column changed, closed, or became unavailable, XLTab asks for a fresh preview instead of opening stale results.</li>
+<li>Hidden rows and columns are included in comparison data; the MVP report does not annotate hiddenness per matched value.</li>
+</ul>
+<h2 id="limitations">Current limitations</h2>
+<p>The first version intentionally does not provide fuzzy matching, multi-column composite keys, loose numeric-text coercion, closed-file folder comparison, or source-row highlighting. Those are possible follow-up workflows, but the current tool prioritizes accurate matching, manageable output, and responsive cancellation.</p>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="workbook-diff.html"><b>Compare workbooks with Diff</b><span>Compare workbook versions in a dedicated diff workspace with key alignment, column visibility/value filters, in-diff search, persistent view state, and safe copy actions.</span></a><a href="data-cleanup.html"><b>Data cleanup</b><span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="workbook-inventory-export.html">← Inventory, export, and batch conversion</a>
+        <a href="combine-split.html">Combine and split workbooks →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#when">When to use it</a><a href="#configure">Configure the comparison</a><a href="#matching">Matching rules</a><a href="#preview">Preview overlap, extras, and column quality</a><a href="#report">Open the report</a><a href="#safety">Safety and freshness</a><a href="#limitations">Current limitations</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

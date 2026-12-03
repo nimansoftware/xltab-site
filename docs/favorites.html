@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Favorites bar and customization — XLTab Documentation</title>
+<meta name="description" content="Keep your most-used actions one click away: a persistent Favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full Customize dialog." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/favorites.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Favorites bar and customization — XLTab Documentation" />
+<meta property="og:description" content="Keep your most-used actions one click away: a persistent Favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full Customize dialog." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/favorites.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="on" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Productivity surfaces","item":"https://xltab.nimansoftware.com/docs.html#productivity"},{"@type":"ListItem","position":3,"name":"Favorites bar and customization","item":"https://xltab.nimansoftware.com/docs/favorites.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#productivity">Productivity surfaces</a><span>/</span><b>Favorites bar and customization</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Favorites bar and customization</h1>
+        <p class="lead">Keep your most-used actions one click away: a persistent Favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full Customize dialog.</p>
+      </header>
+      <p class="doc-intro">Frequent spreadsheet actions normally live scattered across ribbon tabs — Home for formatting, Insert for rows, Data for sort and filter, View for freeze. The Favorites bar collects the actions you actually use into one persistent strip at the top of the workbook area, so everyday edits stay one click away regardless of which ribbon tab is showing.</p>
+<figure class="doc-media frame"><img src="../assets/p/favorites-bar.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab favorites bar below the tab strip showing bold italic filter sort freeze save and power tools actions plus Customize" /><figcaption>The Favorites bar sits under the tab strip — curated defaults on the left, Customize at the right.</figcaption></figure>
+<h2 id="defaults">What the bar contains</h2>
+<p>The bar ships with a curated default set — bold, italic, underline, filter, sort, freeze first row, save, power tools — plus a <b>✎ Customize</b> button at the end. Fresh installs always start with a useful set; you can remove items until the bar is intentionally empty, and add them back at any time.</p>
+<ul class="check-list">
+<li>Toggle-style actions such as bold show a pressed state when the current selection is already formatted.</li>
+<li>The bar persists your arrangement across sessions and survives restarts.</li>
+<li>Actions always apply to the active workbook tab — a favorite never reaches into a background tab.</li>
+<li>Read-only evidence tabs do not expose mutating favorites.</li>
+</ul>
+<h2 id="customize">Add, remove, and reorder favorites</h2>
+<ol class="steps">
+<li>Choose <b>✎ Customize</b> at the end of the bar.</li>
+<li>Browse the curated catalog — formatting, fill and font colors, borders, sort, filter, freeze, and XLTab-specific tools.</li>
+<li>Add or remove items; the bar updates immediately.</li>
+<li>Reorder at any time by dragging favorites along the bar itself.</li>
+</ol>
+<figure class="doc-media frame"><img src="../assets/p/favorites-customize.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="Customize favorites dialog with your favorites list on the left and the available actions catalog on the right" /><figcaption>The Customize dialog shows your current favorites beside the full action catalog with add, remove, and reorder controls.</figcaption></figure>
+<h2 id="colors">Fill and font colors</h2>
+<p>Fill and font color favorites open a palette menu rather than applying a fixed color:</p>
+<ul class="check-list">
+<li>A curated color ramp covers the common cases.</li>
+<li><b>Custom color…</b> opens the native color picker for any exact hex color.</li>
+<li>The last-used color is remembered and shown on the favorite, so one click re-applies it.</li>
+</ul>
+<figure class="doc-media frame"><img src="../assets/p/favorites-palette.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="Fill color palette menu open from the favorites bar showing the curated color swatches and a custom color option" /><figcaption>Color favorites open a palette with a curated ramp plus <b>Custom color…</b> for any exact color.</figcaption></figure>
+<div class="callout"><b>Conditional formatting wins.</b> If a cell carries the file's own conditional-format or data-validation styling, that fill draws on top of your manual fill — the same precedence Excel uses. The color is applied; the file's rule simply paints over it.</div>
+<h2 id="borders">Borders</h2>
+<p>The Borders favorite opens a quick menu instead of a single preset:</p>
+<table class="doc-table"><thead><tr><th>Option group</th><th>Choices</th></tr></thead><tbody>
+<tr><td>Position</td><td>Outline, all borders, and the other standard presets.</td></tr>
+<tr><td>Thickness</td><td>Thin, Medium, Thick.</td></tr>
+<tr><td>Line color</td><td>Black, Gray, Red, Blue — shown as swatches.</td></tr>
+</tbody></table>
+<p>Thickness and color apply immediately and remain the default for the next border you draw, so “pick Thick, then Outline” produces a thick outline in two clicks.</p>
+<figure class="doc-media frame"><img src="../assets/p/favorites-borders.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="Borders menu open from the favorites bar showing border position presets a thickness group and a line color group" /><figcaption>The Borders menu groups position presets, thickness, and line color — each pick applies immediately.</figcaption></figure>
+<h2 id="behavior">Behavior notes</h2>
+<ul class="check-list">
+<li>Favorites act on the current selection in the active sheet.</li>
+<li>Palette and menu favorites close after applying; the bar itself stays visible.</li>
+<li>The strip is hidden in comparison/diff views where workbook editing does not apply.</li>
+</ul>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="navigate-workbook.html"><b>Navigate workbooks and manage columns</b><span>Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks.</span></a><a href="spreadsheet-editing.html"><b>Spreadsheet editing and workbook fidelity</b><span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span></a><a href="getting-started.html"><b>Get started with XLTab</b><span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <span></span>
+        <a href="navigate-workbook.html">Navigate workbooks and manage columns →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#defaults">What the bar contains</a><a href="#customize">Add, remove, and reorder favorites</a><a href="#colors">Fill and font colors</a><a href="#borders">Borders</a><a href="#behavior">Behavior notes</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

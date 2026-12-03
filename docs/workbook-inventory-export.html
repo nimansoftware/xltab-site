@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Inventory, export, and batch conversion — XLTab Documentation</title>
+<meta name="description" content="Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/workbook-inventory-export.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Inventory, export, and batch conversion — XLTab Documentation" />
+<meta property="og:description" content="Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/workbook-inventory-export.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="on" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Inventory, export, and batch conversion","item":"https://xltab.nimansoftware.com/docs/workbook-inventory-export.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Inventory, export, and batch conversion</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Inventory, export, and batch conversion</h1>
+        <p class="lead">Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources.</p>
+      </header>
+      <p class="doc-intro">Inventory and export tools answer two common needs: “what is inside these files?” and “how do I get a safe, focused copy of the data out?”</p>
+<h2 id="inventory">Workbook inventory</h2>
+<p><b>Use it when:</b> you need a read-only report of workbook structure before cleanup, migration, combining, or review.</p>
+<ol class="steps">
+<li>Open <b>Tools → Workbook inventory</b>.</li>
+<li>Choose <b>Active workbook</b> or <b>Folder workspace</b> scope.</li>
+<li>Preview the report. For an active workbook, applying opens the inventory report in a new tab. For a folder workspace, closed files remain read-only and inventory workbooks are written to the selected output folder.</li>
+</ol>
+<p>The inventory summarizes sheets, usage, formulas, merges, and hidden state in a purpose-built inventory workbook. It is non-destructive and does not modify source workbooks. Folder-scope output filenames are disambiguated when duplicate workbook basenames would collide.</p>
+<h2 id="selected-range">Export selected range</h2>
+<p><b>Use it when:</b> a small table or region needs to leave the workbook without copying an entire sheet manually.</p>
+<table class="doc-table"><thead><tr><th>Option</th><th>Behavior</th></tr></thead><tbody>
+<tr><td>CSV values</td><td>Writes plain values suitable for exchange with other tools. Formatting and workbook-only metadata are intentionally not represented.</td></tr>
+<tr><td>New xlsx</td><td>Creates a workbook containing the selected range, preserving more workbook structure where possible.</td></tr>
+</tbody></table>
+<div class="callout"><b>Prerequisite.</b> Make a real cell/range selection before preview. If the selection is missing or unusable, validation explains that instead of exporting the wrong region.</div>
+<h2 id="csv-sheets">Export sheets as CSV</h2>
+<p><b>Use it when:</b> downstream systems need one flat file per worksheet. XLTab writes each worksheet in the active workbook to a separate CSV output. Hidden rows and columns are included. CSV contains no formatting; use the <b>Formula export</b> choice to write cached/display values or literal formula text such as <code>=SUM(A1:A3)</code>.</p>
+<h2 id="batch-convert">Batch convert files</h2>
+<p><b>Use it when:</b> a folder workspace contains files that need standardized <code>.xlsx</code> or CSV outputs.</p>
+<ol class="steps">
+<li>Open the folder workspace containing the input files.</li>
+<li>Open <b>Tools → Batch convert files</b>.</li>
+<li>Choose <b>CSV</b> or <b>XLSX</b>, plus whether formula export uses values or formula text.</li>
+<li>Choose the required output folder. Existing output files are skipped unless you explicitly enable output overwrite.</li>
+<li>Preview the file list, conflicts, and conversion capability.</li>
+<li>Apply and monitor progress. Source files are never overwritten.</li>
+</ol>
+<h2 id="edge-cases">Edge cases</h2>
+<ul class="check-list">
+<li>CSV is a flat value format; multiple sheets cannot be represented in one CSV.</li>
+<li>Legacy or unsupported workbook structures may be skipped or reported rather than guessed.</li>
+<li>Output filename collisions are handled conservatively rather than silently replacing existing files.</li>
+<li>Use <a href="workspace-search.html">workspace search</a> first when you do not yet know which files in a large folder matter.</li>
+</ul>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="combine-split.html"><b>Combine and split workbooks</b><span>Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs.</span></a><a href="workspace-search.html"><b>Search across files and folders</b><span>Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="power-tools.html">← Power tools overview</a>
+        <a href="compare-columns.html">Compare columns across sheets and workbooks →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#inventory">Workbook inventory</a><a href="#selected-range">Export selected range</a><a href="#csv-sheets">Export sheets as CSV</a><a href="#batch-convert">Batch convert files</a><a href="#edge-cases">Edge cases</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

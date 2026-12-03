@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Sheet manager — XLTab Documentation</title>
+<meta name="description" content="Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/sheet-manager.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Sheet manager — XLTab Documentation" />
+<meta property="og:description" content="Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/sheet-manager.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="on" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Sheet manager","item":"https://xltab.nimansoftware.com/docs/sheet-manager.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Sheet manager</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Sheet manager</h1>
+        <p class="lead">Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index.</p>
+      </header>
+      <p class="doc-intro">Sheet manager is the control center for workbooks with too many worksheets. It combines inventory with batch sheet operations so structural cleanup does not require repetitive manual work.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-sheet-manager.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Sheet manager tool configured for batch rename with sheets in scope" /><figcaption>Batch rename exposes prefix, suffix, find/replace, numbering, and the exact sheets in scope.</figcaption></figure>
+<h2 id="inventory">Start with inventory</h2>
+<ol class="steps">
+<li>Open <b>Tools → Sheet manager</b>.</li>
+<li>Review the sheet inventory for the selected workbook scope.</li>
+<li>Use visible metadata — usage, hidden state, blank state, formulas, merges — to decide which operation is appropriate.</li>
+</ol>
+<h2 id="operations">Available operations</h2>
+<table class="doc-table"><thead><tr><th>Operation label</th><th>What it does</th><th>Safety note</th></tr></thead><tbody>
+<tr><td><b>Inspect sheet inventory</b></td><td>Builds the structural inventory used to choose follow-up actions.</td><td>Non-destructive.</td></tr>
+<tr><td><b>Sort sheets A→Z / Z→A</b></td><td>Orders all sheets in each workbook in scope; individual sheet checkboxes are disabled for sorting.</td><td>Changes workbook order; preview first.</td></tr>
+<tr><td><b>Batch rename sheets</b></td><td>Applies prefix, suffix, find/replace, and optional numbering starting at a chosen number.</td><td>Invalid characters, length, and duplicate outcomes must be resolved in the plan.</td></tr>
+<tr><td><b>Copy sheets within workbook</b></td><td>Copies selected sheets inside their source workbook.</td><td>Creates copies rather than moving silently.</td></tr>
+<tr><td><b>Copy sheets to another open workbook</b></td><td>Copies selected sheets into a chosen target workbook.</td><td>Use All open workbooks scope so source and target are explicit.</td></tr>
+<tr><td><b>Hide / Unhide selected sheets</b></td><td>Changes worksheet visibility in batch.</td><td>Hidden sheets still exist; hiding is not deletion.</td></tr>
+<tr><td><b>Delete blank sheets</b></td><td>Removes sheets determined to be blank.</td><td>Destructive; requires the explicit deletion acknowledgement after preview.</td></tr>
+<tr><td><b>Delete hidden sheets</b></td><td>Removes hidden sheets.</td><td>Strongly destructive; requires the explicit deletion acknowledgement after preview.</td></tr>
+<tr><td><b>Freeze panes</b></td><td>Applies a configurable number of frozen rows and columns.</td><td>Non-destructive to data but changes worksheet viewing structure.</td></tr>
+<tr><td><b>Unfreeze panes</b></td><td>Removes freeze state in selected sheets.</td><td>Non-destructive to data.</td></tr>
+<tr><td><b>Create index sheet</b></td><td>Adds a worksheet index/navigation sheet.</td><td>Adds a sheet; inspect naming conflicts in preview.</td></tr>
+</tbody></table>
+<h2 id="delete">Destructive operations</h2>
+<p>Deleting worksheets can remove information that is hard to recover. For both deletion actions, the UI requires the acknowledgement <b>“I understand matching sheets will be deleted after preview”</b>. The tool still cannot know business meaning. Before applying:</p>
+<ul class="check-list">
+<li>Use workbook inventory to understand formulas and usage.</li>
+<li>Save a backup copy of important workbooks outside the operation.</li>
+<li>Confirm blank sheets are truly blank, including hidden content or formulas that produce empty displayed values.</li>
+<li>Prefer hide/unhide for reversible organization when you are unsure.</li>
+</ul>
+<h2 id="index">Create a useful index</h2>
+<p>The index operation is useful for large workbooks because it creates a stable entry point for navigation. Run it after sorting/renaming so the index reflects final sheet names. If a sheet named like the intended index already exists, resolve the conflict before applying.</p>
+<h2 id="workflow">Recommended sheet-cleanup workflow</h2>
+<ol class="steps">
+<li>Run Workbook inventory or Sheet manager inventory.</li>
+<li>Rename sheets into a consistent naming scheme.</li>
+<li>Sort sheets into review order.</li>
+<li>Create an index sheet.</li>
+<li>Only then consider blank/hidden sheet deletion.</li>
+</ol>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="combine-split.html"><b>Combine and split workbooks</b><span>Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs.</span></a><a href="data-cleanup.html"><b>Data cleanup</b><span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="combine-split.html">← Combine and split workbooks</a>
+        <a href="data-cleanup.html">Data cleanup →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#inventory">Start with inventory</a><a href="#operations">Available operations</a><a href="#delete">Destructive operations</a><a href="#index">Create a useful index</a><a href="#workflow">Recommended sheet-cleanup workflow</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

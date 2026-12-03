@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Thirty files arrive at once — XLTab Blog</title>
+<meta name="description" content="A feature story about operations at scale — workbook inventory, batch conversion, combine and split, sheet manager, compare columns — and the contract that makes batch work survivable." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/power-tools-batch.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Thirty files arrive at once" />
+<meta property="og:description" content="Month-end means logistics, not craftsmanship. XLTab's batch power tools consolidate, convert, split, and verify entire fleets of files — with the same contract: preview first, never overwrite." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/power-tools-batch.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/batch-combine-preview.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Thirty files arrive at once",
+  "description": "Month-end means logistics, not craftsmanship. XLTab's batch power tools consolidate, convert, split, and verify entire fleets of files — with the same contract: preview first, never overwrite.",
+  "image": "https://xltab.nimansoftware.com/assets/p/batch-combine-preview.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/power-tools-batch.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+<a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Power tools at scale</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Power tools at scale</p>
+      <h1>Thirty files arrive at once</h1>
+      <p class="post-dek">Craftsmanship is for the file in front of you. But month-end is not a file — it is a fleet. This is the story of the tools built for logistics.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>10 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/batch-combine-poster.png" aria-label="XLTab batch combine loop: preview an append plan with provenance and open the combined workbook">
+      <source src="../assets/v/batch-combine-loop.webm" type="video/webm" />
+      <source src="../assets/v/batch-combine-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>Three regional files, six sheets, seventy-eight populated cells — the entire plan laid out before a single byte is written, including the warnings most tools would rather you not read.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">It is the last Friday of the month, and the files arrive the way they always do: not one at a time, but in a flock. <code>sales-north.xlsx</code>. <code>sales-south.xlsx</code>. <code>sales-west.xlsx</code>. The regional exports, same shape, different contents, and the implicit question that comes with them every month: <i>consolidate these, standardize them, verify nothing is missing — and have it done before the close.</i></p>
+
+      <p>None of this is craftsmanship. There is no single messy cell to fix with care and judgment. This is logistics — operations measured in files rather than cells, where the manual way means opening everything, copying, pasting, renaming, converting, checking, and losing an afternoon to work a machine should do. And the machine <i>should</i> do it. The question, as always, is whether you can trust it to.</p>
+
+      <p>In the <a href="power-tools-craftsmanship.html">previous story</a>, the contract was printed at the top of the dialog: <i>configure → preview → apply. Batch outputs never overwrite source files.</i> Here is where that contract stops being a courtesy and starts being the whole point — because at fleet scale, one blind mistake is not a wrong cell. It is thirty wrong files.</p>
+
+      <h2 id="inventory-first">Before touching anything: what is inside these files?</h2>
+
+      <p>The first operation of any fleet job is not an operation at all. It is reconnaissance. The workbook inventory answers the only question that matters before you touch anything — <i>what is inside these files?</i> — and it answers it read-only, across the whole folder workspace, without opening a single workbook into a tab. Sheets, usage, formulas, merges, hidden state: the structural truth of every file, summarized into a purpose-built inventory workbook. Duplicate basenames — the <code>sales.xlsx</code> from two different regional folders — are disambiguated in the output instead of colliding. It is non-destructive by nature, because reconnaissance that disturbs the terrain is not reconnaissance.</p>
+
+      <p>You would be amazed what the first inventory surfaces. A hidden sheet in the west region file that nobody mentioned. A formulas count that says one of these files is not like the others. Better to learn it now, from a report, than in the combined output, from the finance team.</p>
+
+      <h2 id="standardize">Standardize the fleet</h2>
+
+      <p>Then the format problem, because fleets never arrive uniform. Some of this year's files are modern <code>.xlsx</code>; a few legacy stragglers are not; one downstream system wants everything as flat CSV regardless. Batch conversion is the boring, essential answer: point it at the folder workspace, choose the target format, choose whether formulas export as cached values or literal formula text — and watch the contract operate at scale.</p>
+
+      <p>An output folder is <i>required</i> — converted files never land on top of their sources. Existing outputs are skipped unless you explicitly check the overwrite box, and the overwrite applies only to outputs, never inputs. Files that cannot convert cleanly are skipped and reported rather than guessed. And while it runs: progress stays visible, cancellation is honored promptly, and the app stays responsive — because a batch job that freezes your tools while it works is not saving you an afternoon, it is just choosing which hours to waste.</p>
+
+      <h2 id="the-consolidation">The consolidation</h2>
+
+      <p>Now the heart of month-end: twelve regional files must become one workbook. Open them as tabs — the combine operation works on the explicit open batch, never reaching into closed files you did not volunteer — and choose how the merge should think. Three modes, because consolidation means different things on different months: preserve one sheet per source sheet when the regions must stay distinct; append same-named sheets when every file's <i>Sales</i> sheet is really one long table chopped by region; append everything vertically when you need a single flat table and the layouts truly match.</p>
+
+      <p>Then press Preview — and this is the moment the fleet becomes visible as a plan:</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/batch-combine-preview.png" width="2340" height="1260" loading="lazy" decoding="async" alt="The combine preview listing each source file with its sheet counts, warnings about formula references and uncopied artifacts, and duplicate sheet names being renamed in the plan" />
+        <figcaption>The whole job as a plan: per-file sheet counts, the honest warnings, and a detail you only notice because the preview exists — <i>duplicate sheet names are renamed: Sales, Notes</i> — every file had a sheet called Sales, and the plan says exactly what happens about it.</figcaption>
+      </figure>
+
+      <p>Read the warnings, because they are the difference between a tool and a promise. The output opens as a <b>new unsaved tab</b> — the inputs are never modified, and saving the combined result is your decision, visibly. Append modes adjust local relative formula references for their new positions, but cross-sheet and cross-workbook references are copied unchanged and <i>may need review</i> — the tool says so, because pretending otherwise would be a lie by omission. Charts, pivot artifacts, embedded images, external links are not copied — declared up front, not discovered missing next week. And look at the small detail in the middle: every regional file has a sheet called <i>Sales</i>, so the plan renames the duplicates and tells you which names it chose. Nothing silent. Nothing implied. Sheet-level checkboxes even let you exclude that stray <i>Notes</i> sheet before the plan is calculated, because not everything that can be combined should be.</p>
+
+      <p>One more option deserves its own sentence: provenance columns. When the append runs, it can stamp each row with the file and sheet it came from — and if the combined output will ever be reviewed, shared, or audited, you want exactly that. A consolidated table without provenance is an assertion. With it, it is evidence.</p>
+
+      <h2 id="the-reversal">The reversal: one becomes many</h2>
+
+      <p>Month-end runs in both directions. Next quarter the master workbook will need to go back out — split rows by key into one file per region, one sheet per department. The split operation is the combine's mirror: group rows by a key column, write one output per key, name the files with tokens like <code>{workbook}</code> and <code>{key}</code>. And it carries the sharpest preview warning in the whole toolbox, because splitting amplifies small mistakes: choose a high-cardinality key — say, order number instead of region — and you have not split a table, you have manufactured eight hundred tiny files. The preview counts the outputs before they exist. Count them. It is the cheapest insurance in the entire workflow.</p>
+
+      <h2 id="the-control-center">The control center</h2>
+
+      <p>Meanwhile, inside the combined workbook, a quieter problem has been growing all year: sheets. Dozens of them — inconsistent names, stray blanks, hidden leftovers from someone's experiment in March. Sheet manager is the control center built for exactly this. It starts the same way the fleet work did — inventory first, because you do not act on sheets you have not audited — and then offers the batch operations one by one: sort A→Z across every workbook in scope; rename with prefix, suffix, find/replace, and numbering, where invalid characters and duplicate outcomes must be resolved <i>in the plan</i> before applying; copy sheets within a workbook or across into another open one; hide and unhide in batch; freeze panes everywhere at once; generate an index sheet that turns a fifty-tab monster into a workbook with a front door.</p>
+
+      <p>And then there are the two operations the dialog treats differently from all the others: delete blank sheets, delete hidden sheets. Both require you to type — not click past, type — an acknowledgement that you understand matching sheets will be deleted. The tool cannot know what a blank sheet <i>means</i>. Maybe it is debris. Maybe it is the staging area for next quarter's model, empty because it is waiting. The acknowledgement is not bureaucracy; it is the tool admitting the limit of its knowledge and handing the responsibility — informed, deliberate — back to you. When in doubt, the documentation's advice is the wisest sentence in the series: prefer hiding, because hiding is reversible, and deletion is not.</p>
+
+      <h2 id="the-reconciliation">The reconciliation</h2>
+
+      <p>One question remains after every consolidation, and it is the question the whole month answers to: <i>did everything make it?</i> The combined table claims to contain every region's orders. Claims are cheap. So the last tool in the fleet workflow is not a writing tool at all — it is a verification: compare columns. Choose two endpoints independently — the combined output's customer column on one side, the west region's original on the other — and the comparison reports matching, left-only, and right-only values with per-side statistics into a new report workbook, sources read-only throughout. Anything in the original that failed to arrive shows up in the right-only column, named exactly, instead of surfacing in a finance meeting three weeks from now. And the matching rules know their enemy: trim leading and trailing whitespace before comparing, because the exports are always dirty — you remember — and a customer named <code>" Contoso"</code> with a leading space is still Contoso.</p>
+
+      <h2 id="the-contract-at-scale">The contract at scale</h2>
+
+      <p>Step back and look at what the same contract means at fleet scale. Preview is no longer about catching a wrong cell — it is about catching a wrong plan: eight hundred accidental output files, duplicate sheet collisions, layouts that do not actually append. <i>Never overwrite</i> is no longer a courtesy — it is the difference between a botched conversion and an unrecoverable one. Progress and prompt cancellation mean a mistaken batch dies in seconds instead of running to completion while you watch. Cancellation rolls back completed batches where it reliably can — and where it cannot, the result message says precisely what happened instead of implying atomicity that was never there. And every operation ends the same way: a summary of successes, warnings, skips, and failures — four honest counts, never one blanket <i>success</i> hiding the three files that did not make it.</p>
+
+      <aside class="post-factbox" aria-label="Batch power tools in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Workbook inventory audits structure read-only across open workbooks or the folder workspace — sheets, usage, formulas, hidden state — with duplicate basenames disambiguated in output.</li>
+          <li>Batch conversion requires an output folder, skips existing outputs unless explicitly allowed, never overwrites sources, and reports unconvertible files rather than guessing.</li>
+          <li>Combine offers three modes — preserve sheets, append same-named, append all vertically — with sheet-level exclusion, provenance columns for auditability, and output as a new unsaved tab.</li>
+          <li>Combine warnings are explicit: local formula references adjusted, cross-sheet references copied unchanged for review, charts/pivots/images not copied, duplicate sheet names renamed in the plan.</li>
+          <li>Split writes one output per key with filename tokens — and preview counts the outputs, because high-cardinality keys manufacture file explosions.</li>
+          <li>Sheet manager batches inventory, sort, rename, copy, hide, freeze, and index — while deletions require a typed acknowledgement, and hiding is the recommended reversible alternative.</li>
+          <li>Compare columns verifies consolidation after the fact: matching, left-only, right-only into a read-only report workbook, with whitespace-aware matching.</li>
+          <li>Every batch operation shows progress, honors cancellation promptly, rolls back where reliable — and says exactly what happened when it cannot.</li>
+        </ul>
+      </aside>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Batch operations are where spreadsheet tools traditionally become dangerous. The macro that processes thirty files in a blink is the same macro that mangles thirty files in a blink — and the faster the machine, the faster the damage. The industry's answer has always been vigilance: check everything yourself, afterward, manually, which of course defeats the entire point.</p>
+
+      <p>XLTab's answer is the contract, enforced at every step of scale. Reconnaissance before action. Plans before writes. Outputs beside sources, never on top of them. Provenance stamped into evidence. Verification as a first-class step rather than an act of paranoia. The fleet operations are fast — they are just never blind, because speed without visibility is not productivity. It is velocity toward a meeting you do not want to attend.</p>
+
+      <p>This is the end of the arc the whole series has been building. The <a href="folder-workspace.html">folder</a> is where the fleet lives. <a href="workspace-search.html">Search</a> finds which files matter. The <a href="workbook-diff.html">diff</a> answers what changed. The <a href="power-tools-craftsmanship.html">craftsmanship tools</a> repair what is dirty. And the batch tools are what you reach for when the work stops being about any single file at all — when the spreadsheet stops being a document and becomes what it secretly always was: a system.</p>
+
+      <h2 id="back-to-friday">Back to the last Friday</h2>
+
+      <p>The consolidation took minutes once the files were open. Inventory first — which is how the hidden sheet in the west file surfaced before it could matter. Append same-named with provenance columns, because finance always asks. The combined output opened unsaved, the inputs untouched, the plan having already confessed every caveat. Then compare columns against each region's originals: everything matched, nothing right-only, nothing silently lost. And the whole thing — the reconnaissance, the conversion, the consolidation, the verification — finished before the coffee did.</p>
+
+      <p>Thirty files arrived at once. For the first time, that sentence is not a threat.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/power-tools.html">Power tools overview</a>
+          <a href="../docs/combine-split.html">Combine and split guide</a>
+          <a href="../docs/workbook-inventory-export.html">Inventory and export guide</a>
+          <a href="../docs/sheet-manager.html">Sheet manager guide</a>
+          <a href="power-tools-craftsmanship.html">Read the craftsmanship story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

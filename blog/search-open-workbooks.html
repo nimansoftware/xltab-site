@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Excel would have painted the whole cell — XLTab Blog</title>
+<meta name="description" content="A feature story about searching across open workbooks — the quiet Enter-first search field, exact-match highlighting inside cells, an honest sidebar, and cancellable replace in XLTab." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/search-open-workbooks.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Excel would have painted the whole cell" />
+<meta property="og:description" content="Why XLTab highlights the exact matching characters instead of the whole cell — and what a quiet search field owes you while you type." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/search-open-workbooks.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/open-search-results.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Excel would have painted the whole cell",
+  "description": "Why XLTab highlights the exact matching characters instead of the whole cell, and how a quiet Enter-first search field, an honest sidebar, and cancellable replace change working-set search.",
+  "image": "https://xltab.nimansoftware.com/assets/p/open-search-results.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/search-open-workbooks.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Search open workbooks</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Search open workbooks</p>
+      <h1>Excel would have painted the whole cell</h1>
+      <p class="post-dek">Why XLTab highlights the exact matching characters instead of the whole cell — and what a quiet search field owes you while you type.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/open-workbook-search-poster.png" aria-label="XLTab open-workbook search loop: exact-hit search across open workbooks with a jump to the highlighted cell">
+      <source src="../assets/v/open-workbook-search-loop.webm" type="video/webm" />
+      <source src="../assets/v/open-workbook-search-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>One search across three open workbooks. On the grid, only the exact characters of the match are painted — inside the sentence, not the whole cell.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">The audit is over. The evidence is filed. And yet, on Wednesday morning, here are three workbooks open on your desk: <code>current-accounts.xlsx</code>, <code>corrections.xlsx</code>, <code>statements-q4.xlsx</code>. The month-end close is due Friday, and someone has just asked a deceptively small question: <i>did the Meridian correction actually make it into the accounts?</i></p>
+
+      <p>This is not the archive problem anymore. You are not hunting through a folder of strangers. These three files are your working set — the documents you already chose, already opened, already half-know. The question is inside the room. You just do not know which shelf it is sitting on.</p>
+
+      <h2 id="inside-the-room">The question is inside the room</h2>
+
+      <p>Searching a working set is a different act from searching a folder. In the <a href="workspace-search.html">workspace search story</a>, the point was discovery: scan everything, open almost nothing. Here the files are already open, already paid for. What you need is interrogation — fast, precise answers about what is inside them, right now, while you think.</p>
+
+      <p>Excel's answer to this has always been Find and Replace, one workbook at a time, one sheet at a time, in a dialog that floats over the very cells you are trying to read. You repeat the search in every file. You try to remember whether corrections had two hits or three. And when the answer arrives, it arrives as a selected cell — a wall of blue rectangles — which is a story of its own, and we will come back to it.</p>
+
+      <p>First, though, something smaller. Something that happens before the search even begins.</p>
+
+      <h2 id="the-quiet-field">The field that does not interrupt you</h2>
+
+      <p>Watch what happens when you type in the search box at the top of XLTab. Nothing. And that nothing is engineered.</p>
+
+      <p>Spreadsheet work is timing-sensitive. You might have a large workbook open, a batch of files still loading, a diff running in another tab. A search box that scans on every keystroke is a search box that taxes the machine exactly when you can least afford it — and worse, it makes your own typing stutter in front of you. So XLTab's field is deliberately quiet. What you type is yours alone until you press <b>Enter</b>. The application does not even <i>hear</i> the query before that — the field keeps its own state, isolated from everything the workbook shell is doing, so a heavy moment elsewhere in the app can never reach back and interfere with the sentence you are still writing.</p>
+
+      <p>There is a small clock icon at the edge of the field. It is easy to miss, and it is supposed to be. It never opens on its own — not when you focus the field, not while you type. But click it, and there is your memory: the last few things you searched for, most recent first. <code>Meridian</code>. <code>surcharge</code>. <code>INV-1042</code>. Arrow down, Enter, and the term is back in the field, ready to run again. The working week is repetitive — the same customer, the same invoice number, the same status code — and the clock is how the tool remembers the repetition without ever nagging you about it. Escape dismisses the list; Escape again clears the field. Everything is exactly where your fingers expect it, including the silence.</p>
+
+      <figure class="post-inline frame">
+        <img src="../assets/p/open-search-history.png" width="1230" height="680" loading="lazy" decoding="async" alt="The XLTab search field with its clock-triggered list of recent search keywords" />
+        <figcaption>Recent keywords live behind the small clock — they appear when you ask for them, never while you are typing.</figcaption>
+      </figure>
+
+      <h2 id="exact-characters">Now, about that wall of blue rectangles</h2>
+
+      <p>You press Enter. Three matches, in two files, grouped in the sidebar. And here is the moment this story is really about.</p>
+
+      <p>In Excel, a found cell is a selected cell. The whole cell lights up, uniformly, as if every character in it were equally guilty. That sounds fine until the cell contains a sentence. <code>Credit note issued for Meridian Supplies after the surcharge review was completed</code> is eighty-five characters long. The word you were looking for is eight of them. When the whole cell is the highlight, your eye is handed a paragraph and told to find its own needle. Multiply that by twenty rows of results and the highlighting — the very thing meant to help you — has become the thing you must read past.</p>
+
+      <blockquote>
+        <p>A cell is not the answer. The match inside the cell is the answer.</p>
+      </blockquote>
+
+      <p>XLTab paints the exact characters. On the grid itself, inside cell <code>E5</code>, the word <b>Meridian</b> — and only those eight characters — carries the highlight, tucked inside the sentence where it actually lives. The same precision runs through the sidebar: every result row shows its surrounding text with just the matching fragment marked, so scanning a list of hits means scanning a list of <i>answers</i>, not a list of cells. It works the same way for literal text, case-sensitive searches, and regex matches. And it is not a cheap trick that gives up when layout gets hard: even inside wrapped cells, where a long note breaks across several lines, the highlight follows the exact characters onto the exact line where they fell — measured with the same font metrics the spreadsheet itself is rendered with.</p>
+
+      <p>This is the kind of detail nobody writes home about, because when it works you never notice it. You just find yourself reading less. You just find the answer faster and never know why. That is the point.</p>
+
+      <h2 id="the-sidebar">A sidebar that knows how to wait</h2>
+
+      <p>The results live in a sidebar, and the sidebar has opinions about manners.</p>
+
+      <p>Results stream in grouped by workbook, then sheet, then hit — <code>corrections.xlsx</code> with one match, <code>current-accounts.xlsx</code> with two, each file collapsible, the counts always visible even when folded. Clicking a hit is an act of teleportation: the workbook activates, the exact sheet and cell are selected, the exact painted characters are scrolled into view. If the row is hidden behind a filter, XLTab reveals it when — and only when — the workbook's permissions genuinely allow it. In read-only or protected contexts it does not pretend, does not force, and tells you when a jump cannot complete.</p>
+
+      <p>When you are comparing hits, drag the panel wider. When the spreadsheet needs the room, collapse it into the slim rail at the edge, the match count still readable there — <i>search results · 3</i> — a quiet placeholder rather than a dismissal. Hiding is not closing; the results are exactly as you left them when the rail opens again. And when you type a new query, the panel re-expands on its own, because a new query is new intent and the tool can tell the difference. Clear them properly and the search itself ends, the field emptying with it — the whole affair gone as cleanly as it arrived.</p>
+
+      <p>And one more piece of restraint, visible only when it is earned. Three open workbooks is a small working set — but some days the room is crowded. Picture the close at its worst: a dozen files open, hits scattered across most of them, and a hunch you cannot shake — <i>it was corrections.xlsx, I'm almost sure the fix landed there</i>. Except the results don't care about your hunch: eleven workbook groups in a flat democratic list, and you are scrolling through them one by one, expanding the wrong one, hunting again — inside the results themselves. That is exactly when a small filter field appears at the top of the groups — not before, not always, only when the list outgrows what the panel can hold. Type <code>corr</code> and the eleven groups collapse to the one you meant, the count admitting both numbers — <i>1/11</i> — while every match inside stays exactly as found. It resets with every new search, because last question's narrowing is this question's blind spot. And it never deletes anything — your hunch could have been wrong, and the tool refuses to punish you for testing it. The same lens, the same honesty, as everywhere else in this series: filtering is a way of looking, never a way of erasing.</p>
+
+      <h2 id="honest-broad-search">The broad search that refuses to flatter you</h2>
+
+      <p>Now imagine typing something less careful. Not <code>Meridian</code> but <code>re</code> — two letters that appear everywhere. XLTab will count every single match, because the count is the truth and you deserve to know it. But it will not pretend to hand you detailed evidence for all of them. Past a manageable first set, the sidebar says so in plain words: detailed evidence for the first <i>N</i> of <i>M</i> matches — and scanning still counted every one. The number is honest. The detail is honest. The limit is honest.</p>
+
+      <p>Why be this rigid? Because of what comes next.</p>
+
+      <h2 id="the-replace">The replace that makes you mean it</h2>
+
+      <p>Friday gets closer. It turns out the correction did land — but the reviewer also wants <code>disputed</code> cleaned up to <code>resolved</code> across the accounts and corrections files. This is the moment where search stops being reading and becomes writing, and writing across multiple open workbooks is a power that should make any careful tool nervous.</p>
+
+      <p>So XLTab ties replace to the evidence. The replacement applies to the results of your search — the matches you can actually see and review in the sidebar — not to some invisible totality. If your search was too broad to show everything it would change, the replace button itself refuses, and tells you to refine first. A replace that outruns your ability to inspect it is not a convenience. It is a liability with good branding.</p>
+
+      <p>Run it and the operation shows its progress, and offers cancel — a real cancel. Stop it halfway and the replacements already applied stay exactly where they landed: visible, undoable, accounted for. Nothing is rolled into a hidden transaction you cannot inspect. In a spreadsheet, the scariest sentence in the world is <i>I think it finished?</i> — so the tool makes sure you never have to say it.</p>
+
+      <aside class="post-factbox" aria-label="Open-workbook search behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>The search field never scans while you type — it listens on Enter, clears on Escape, and stays responsive no matter what the workbooks are doing.</li>
+          <li>Recent keywords live behind a small clock trigger and appear only when asked, remembered separately per search context.</li>
+          <li>Exact matching characters are highlighted — inside sidebar results and painted on the spreadsheet grid itself, even inside wrapped cells.</li>
+          <li>Results stream into a resizable sidebar grouped by file and sheet; collapsing it preserves everything, and the match count stays visible in the rail.</li>
+          <li>When hits span many workbooks, a result filter appears — narrowing groups by filename or path with an honest count, resetting with each new search.</li>
+          <li>Broad searches count every match but cap detailed evidence — and say so plainly.</li>
+          <li>Replace is tied to visible results, refuses over-broad searches, shows progress, and cancels honestly.</li>
+          <li>Clicking a hit activates the workbook at the exact sheet and cell, respecting read-only and protected contexts.</li>
+        </ul>
+      </aside>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Working-set search is the most frequent search a spreadsheet person performs, and frequency is a magnifying glass. A small interference — a stuttering field, a nagging popup, a highlight that makes you read whole paragraphs — costs nothing once and everything the hundredth time. So the design is a series of subtractions. The field subtracts itself until Enter. The clock subtracts itself until clicked. The highlight subtracts every character that is not the answer. The sidebar subtracts itself into a rail, without subtracting your results. Even the honesty is a subtraction: the tool subtracts its own confidence when the data does not justify it.</p>
+
+      <p>It is also the natural second half of the story this series has been telling. <a href="workspace-search.html">Workspace search</a> is how you discover which files matter — the question that comes before opening. Search across open workbooks is what happens after: the working set is on the desk, the <a href="workbook-tabs.html">tabs</a> are within reach, and the questions get sharper. <i>Where exactly does this appear? What depends on it? Is it safe to change?</i> And when the question sharpens further into <i>what changed between these two?</i> — that is where <a href="../docs/workbook-diff.html">diff</a> begins.</p>
+
+      <h2 id="back-to-wednesday">Back to Wednesday</h2>
+
+      <p>The Meridian question takes about ten seconds. Enter, and there it is: <code>corrections.xlsx</code> — <i>fuel surcharge reinstated</i> — and <code>current-accounts.xlsx</code>, where cell <code>E5</code> carries the credit note with eight exact characters painted inside a long sentence. The correction did make it into the accounts. You did not open a single extra file, read a single extra paragraph, or lose your place in the close.</p>
+
+      <p>Excel would have painted the whole cell. You would have found the answer eventually anyway — people always do, that is why they never notice what the tool cost them. But the minutes were yours, and they add up to a working life.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/search-open-workbooks.html">Read the open-workbook search guide</a>
+          <a href="../docs/workspace-search.html">Search across files and folders</a>
+          <a href="workspace-search.html">Read the workspace search story</a>
+          <a href="workbook-tabs.html">Read the workbook tabs story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

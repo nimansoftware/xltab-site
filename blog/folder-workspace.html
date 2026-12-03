@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>The folder was the workbook — XLTab Blog</title>
+<meta name="description" content="A feature story about why XLTab treats a folder of spreadsheets as a working set, not a file picker." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/folder-workspace.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="The folder was the workbook" />
+<meta property="og:description" content="Why XLTab treats a folder of spreadsheets as a working set — not a file picker." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/folder-workspace.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/folder.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The folder was the workbook",
+  "description": "Why XLTab treats a folder of spreadsheets as a working set, not a file picker.",
+  "image": "https://xltab.nimansoftware.com/assets/p/folder.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/folder-workspace.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Folder workspaces</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Folder workspaces</p>
+      <h1>The folder was the workbook</h1>
+      <p class="post-dek">Why XLTab treats a folder of spreadsheets as a working set — not a file picker — and why that small change matters when you are hunting for one answer across dozens of files.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>8 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/folder-workspace-poster.png" aria-label="XLTab folder workspace loop: browse a nested spreadsheet tree and open files as tabs">
+      <source src="../assets/v/folder-workspace-loop.webm" type="video/webm" />
+      <source src="../assets/v/folder-workspace-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>A Folder workspace keeps the structure of a spreadsheet folder visible while you open only the files you need.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">You are closing the month when a simple question arrives: “Do any of the Acme files include the corrected freight total?”</p>
+
+      <p>The answer is somewhere in a folder called <code>November close</code>. Not in one workbook. In a folder. There is the export from operations, the copy finance corrected, a CSV someone dropped in at the last minute, two files with almost the same name, and an archive subfolder you are afraid to open because it contains even more versions.</p>
+
+      <p>You do not need all of them. You need to understand which few matter. So the ritual begins.</p>
+
+      <p>Open the first workbook. Wait for it to load. Search. Close it. Open the second workbook. Wait again. Search. Close it. Was the first file the one with <code>final</code> in the name, or the one beside it? Open that one again. Lose ten minutes to work that does not feel like work, but somehow consumes the afternoon.</p>
+
+      <h2 id="open-close-ritual">The open-close ritual</h2>
+
+      <p>This is a strange gap in spreadsheet work. File Explorer can show filenames, but it cannot tell you what is inside. A spreadsheet app can show what is inside, but usually only after you commit to opening the file. Between those two extremes, there is very little room for judgment.</p>
+
+      <p>Yet judgment is exactly what people need. Most real spreadsheet work does not begin with a blank workbook or even a single file. It begins with a collection: an audit folder, a customer folder, a migration export, a month-end close, a shared operations directory that slowly became the unofficial system of record.</p>
+
+      <p>The names of the folders matter. The nesting matters. <code>raw</code> means something different from <code>reviewed</code>. <code>archive</code> means something different from <code>current</code>. When software flattens all of that into a file picker, it throws away part of the story before you even begin.</p>
+
+      <blockquote>
+        <p>The real unit of work was never the file. It was the folder.</p>
+      </blockquote>
+
+      <h2 id="missing-layer">The missing middle layer</h2>
+
+      <p>We added Folder workspaces because opening everything and opening one thing at a time were both the wrong default.</p>
+
+      <p>Opening everything can be correct when you already know the set matters. But every workbook costs time, memory, and attention. Open thirty files and the tab strip becomes another problem to manage. Open one file at a time and you spend the session remembering where you have already been.</p>
+
+      <p>The missing middle layer is a working set: a way to keep the whole project visible without pretending every file deserves to be open. That is what a Folder workspace is. You choose <b>Open Folder</b>, point XLTab at a folder, and the folder becomes part of the workspace without becoming an upload, a sync copy, or a hidden library.</p>
+
+      <p>Your files stay where they are. XLTab reads them locally. The left sidebar shows the spreadsheet files in the structure you already understand. Excel lock files and non-spreadsheets stay out of the way. Large folder trees load progressively instead of making the whole application wait for a scan to finish before showing anything useful.</p>
+
+      <h2 id="what-happens">What happens when you open a folder</h2>
+
+      <p>The first thing you see is not a grid. It is the shape of the folder.</p>
+
+      <p>That shape matters. A nested folder is not just a container; it is context. You can expand the folders you care about, collapse the ones you do not, and keep the map visible while opening files in the center workspace. Open one workbook when you want one workbook, or select several when you already know they belong together. Use a subtree <b>Open</b> action when a whole branch is intentional. Use <b>Open all as tabs</b> when the entire visible set really is the job.</p>
+
+      <p>The important part is that these actions do not turn into a waiting room. Batch opening starts immediately. Tabs appear as placeholders in a stable order, then finish loading while you continue working. If several batches start close together, XLTab does not stack one progress row on top of another. It combines them into one progress row with combined file and byte progress, <b>Cancel all</b> while work is running, and <b>Dismiss all</b> when attention is needed.</p>
+
+      <p>Fully successful batches clear themselves after a few seconds. Failures and cancellations remain visible because silence is not the same thing as success. If a cloud-backed file is still waiting for data from OneDrive, iCloud, Dropbox, or a similar provider, XLTab says so; if it never becomes available, that file fails with guidance instead of holding the rest of the batch hostage.</p>
+
+      <h2 id="details">The details are the feature</h2>
+
+      <p>A folder tree sounds simple. The difference is in the moments when it almost becomes frustrating and then does not.</p>
+
+      <p>The filename filter is one of those moments. Type part of a name and matching files remain visible with their parent context preserved. That sounds small until the file you want is four folders deep and named almost exactly like three others. The filter does not flatten the match into a mystery list. It keeps the path visible, because the path is part of how you recognize the file. Pressing <b>Escape</b> clears the filter, and a no-match state is explicit when nothing fits.</p>
+
+      <p>That filter also has an honest boundary: it filters filenames and paths. It does not pretend to search cell contents. This distinction is deliberate. If you are asking “which file name looks right?”, the folder filter is the right tool. If you are asking “which workbook contains this customer, value, or formula fragment?”, that is a different job.</p>
+
+      <aside class="post-factbox" aria-label="Folder workspace behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>The tree preserves directory structure instead of flattening project context.</li>
+          <li>Filename filtering keeps parent folders visible and can be cleared with Escape.</li>
+          <li>Filtered <b>Open all</b> actions act on the files you actually see.</li>
+          <li>Large batch opens start directly, show stable placeholders, aggregate progress, and remain cancellable.</li>
+          <li>The 1,000-file batch limit is explained before anything opens.</li>
+          <li>Sidebars can be resized or collapsed, and focus mode clears space for the workbook.</li>
+        </ul>
+      </aside>
+
+      <h2 id="where-search-fits">Where workspace search fits</h2>
+
+      <p>Folder workspaces are not a replacement for search. They are the place search begins to make sense.</p>
+
+      <p>Sometimes you know the folder but not the file. Sometimes you know the value but not the folder. XLTab separates those questions instead of blurring them together. A Folder workspace keeps a candidate set visible. <a href="../docs/workspace-search.html">Workspace search</a> scans workbook contents under a root path before opening anything. It can reuse the current workspace root when that is the folder you mean, but it can also search an independent path.</p>
+
+      <p>This is why the two features feel like one workflow even though they answer different questions. Use the folder tree when structure and filenames are the clues. Use workspace search when cell contents are the clue. Open only the workbook that survives both filters.</p>
+
+      <h2 id="why-it-feels-calm">Why it feels calm</h2>
+
+      <p>The hardest part of this feature was never drawing a tree. It was deciding how the application should behave when the tree represents hundreds of files and the user is in a hurry.</p>
+
+      <p>XLTab’s first product rule is that the app must remain responsive. That rule shaped almost every Folder workspace decision. Large scans should show progress early. Expensive opening work should happen incrementally. Cancellation should remain available without blocking typing, filename filtering, search, or tab switching. Batch limits should be explained before the user commits. The interface should not pretend that a huge operation is instant, but it also should not make the whole application wait while the operation finishes.</p>
+
+      <p>The same rule shaped the small workspace details around it. When duplicate filenames appear, XLTab adds folder context so similarly named workbooks remain distinguishable. Long filenames expose path context through fast tooltips. When the working set grows beyond the tab strip, the overflow menu can filter tabs, and Enter activates the first match. Sidebars can be resized, collapsed to slim rails, and restored without losing their state. Focus mode removes panels when the workbook itself needs the room.</p>
+
+      <p>None of these details is glamorous alone. Together they answer the question that matters in the middle of real work: “Can I keep my bearings while the set gets large?”</p>
+
+      <h2 id="what-we-avoided">What we deliberately avoided</h2>
+
+      <p>We did not turn Folder workspaces into a cloud library. There is no upload step, no hidden synchronization, no account requirement, and no telemetry pipeline. The folder on disk remains the source of truth.</p>
+
+      <p>We also did not pretend that every file should always be opened. A folder is a map first. Opening is a deliberate act. Sometimes the correct action is one click on one file. Sometimes it is opening a filtered set. Sometimes it is not opening anything until a content search narrows the candidates.</p>
+
+      <p>That restraint is the feature. A professional tool should not confuse motion with progress.</p>
+
+      <h2 id="the-point">The point</h2>
+
+      <p>Back at the month-end question, the work looks different now. You open <code>November close</code> as a workspace. The structure is still there. You filter the filenames, notice the corrected export inside <code>reviewed</code> rather than <code>raw</code>, and open that one workbook. If the filename is not enough, you search the folder contents before opening anything else.</p>
+
+      <p>The folder never stops being a folder. XLTab does not absorb it into a proprietary library or make it unrecognizable. It simply gives you the missing middle layer: enough visibility to choose well before you commit.</p>
+
+      <p>That is why we added Folder workspaces. Not because a tree view is exciting, but because the way people actually work is not one file at a time. The unit of work is the project. Often, the project is a folder.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/workbook-workspace.html">Read the Folder workspace guide</a>
+          <a href="../features.html#folder">See the feature overview</a>
+          <a href="../docs/workspace-search.html">Learn workspace search</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>The file came back different — XLTab Blog</title>
+<meta name="description" content="A feature story about comparing spreadsheet versions — key-aligned rows, classified differences, filtering, in-diff search, and controlled repair in XLTab's diff workspace." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/workbook-diff.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="The file came back different" />
+<meta property="og:description" content="Finance says the corrections were small. XLTab's diff workspace is how you find out what that actually means — row by row, cell by cell, character by character." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/workbook-diff.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/diff-workspace.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The file came back different",
+  "description": "Finance says the corrections were small. XLTab's diff workspace is how you find out what that actually means — row by row, cell by cell, character by character.",
+  "image": "https://xltab.nimansoftware.com/assets/p/diff-workspace.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/workbook-diff.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Workbook diff</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Workbook diff</p>
+      <h1>The file came back different</h1>
+      <p class="post-dek">Finance says the corrections were small. XLTab's diff workspace is how you find out what that actually means — row by row, cell by cell, character by character.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>11 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/workbook-diff-poster.png" aria-label="XLTab workbook diff loop: aligned workbook differences, changed-row filtering, in-diff search, and cell inspection">
+      <source src="../assets/v/workbook-diff-loop.webm" type="video/webm" />
+      <source src="../assets/v/workbook-diff-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>Rows aligned by invoice number despite reordering. Changed cells in red, the new row in green, removed rows falling away into hatched empty space — and the row numbers no longer pretend to agree.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">The email arrives Friday at noon, and it is exactly seventeen words long: <i>Attached is the updated invoice file — only small corrections, nothing structural. Good to close.</i></p>
+
+      <p>The attachment is called <code>invoices-nov.xlsx</code>. You have <code>invoices-oct.xlsx</code> open already, because the close was supposed to happen yesterday, because your name is on it, because <i>small corrections</i> are the kind of words that have ended careers.</p>
+
+      <p>Two files. Hundreds of rows. The question is so simple a child could ask it: <b>what changed?</b> And the remarkable thing — the thing anyone who has lived this moment already knows — is that there has never been an easy way to answer it.</p>
+
+      <h2 id="the-eyeball-method">The eyeball method, and how it ends</h2>
+
+      <p>Here is what people actually do. They open both files side by side and start reading. Row one, same. Row two, same. Row three — wait, row three is different. No, hold on, row three is a <i>different invoice</i> entirely, because someone moved things around, and now the rows don't line up anymore, and every single row from here down looks different even if nothing in it changed. Twenty minutes later you have a headache, a creeping suspicion you missed something in the middle, and no answer you would sign your name to.</p>
+
+      <p>The failure is not your attention span. The failure is that rows in a spreadsheet are not lines in a text file. They have <i>identity</i>. Invoice INV-1044 is the same invoice whether it sits in row four or row five — and any comparison that doesn't understand this is not comparing your data. It is comparing the accidental geometry of your data, which is a completely different and completely useless thing.</p>
+
+      <p>General-purpose diff tools — even the great ones, the ones every power user installs on day one — were built for text. Some of them will open a spreadsheet. None of them were born understanding what a spreadsheet <i>is</i>.</p>
+
+      <h2 id="rows-have-identity">Rows have identity</h2>
+
+      <p>So you open both files in XLTab and press <b>Diff</b>.</p>
+
+      <p>The comparison workspace opens, and the first thing you see is the thing that changes everything: the rows are aligned by <i>invoice number</i>. Not by position — by identity. On the left, INV-1042 sits in row three. On the right, row two. The workspace doesn't care. It matched them, because XLTab looked at the shape of the sheet, chose the Invoice column as the key all by itself — <i>Auto key: Invoice</i>, says the status line — and used it to pair every row with its counterpart. Someone reordered half the file? Irrelevant. The comparison follows the data, not the geometry.</p>
+
+      <p>You can see the pairing working right there in the row numbers: left row four next to right row five, left rows six and seven next to nothing at all — because those invoices are <i>gone</i> in November — and at the bottom, a row that exists only on the right: <code>INV-1048, Meridian Supplies</code>, rendered in green, the color of arrival. Removed rows wear red and lean against hatched empty space where their counterpart used to be. Seventeen words in that email, and the truth is already visible: rows were added, rows were removed, and that is not what most people mean by <i>nothing structural</i>.</p>
+
+      <p>If the automatic key is wrong for your data — because real spreadsheets are wilder than demos — you choose your own. Every column header carries a small <b>K</b>: click it and that column becomes the matching identity. Composite keys, no key at all, back-to-automatic with one reset. The alignment is yours to control, because you know what an invoice number is and the tool is honest enough to ask.</p>
+
+      <h2 id="not-all-differences">Not all differences deserve your attention</h2>
+
+      <p>Now look at the status line: <i>28 important · 1 unimportant · 8 changed rows</i>. Read it again. The workspace is not just counting differences — it is <b>weighing</b> them.</p>
+
+      <p>Because here is what a naive comparison would never tell you. Cobalt Retail's amount reads <code>960</code> on the left and <code>960.04</code> on the right — four cents of rounding noise that no human being will ever act on. One cell ends with a trailing space on one side and not the other: technically different, spiritually identical. And the <code>Exported</code> column — the timestamp the system stamps into every row at export time — is different in <i>every single row</i>, always, forever, by design, telling you nothing.</p>
+
+      <p>XLTab classifies before it counts. Formatting-only changes are their own kind. Whitespace-only differences are their own kind. Numeric differences inside a tolerance you set — the four cents — are unimportant unless you say otherwise. And the timestamp column? You ignore it: one click on the diamond in its header, and its differences stop driving the comparison. Not deleted, not edited — the source files are never touched — simply <i>reclassified</i>, noise demoted from the evidence. What remains in red is what actually matters: a status that went from <code>open</code> to <code>paid</code>, an amount that moved from <code>3120</code> to <code>2980</code>, a dispute that became <code>resolved</code>.</p>
+
+      <blockquote>
+        <p>A diff tool that cannot tell noise from signal has not answered “what changed.” It has only answered “what is different” — and those are not the same question.</p>
+      </blockquote>
+
+      <p>And when the comparison you care about is not the values at all but the logic — did anyone touch the <i>formulas</i>? — one switch changes the comparison from results to expressions. Because sometimes the number is the same and the formula underneath it is not, and that is exactly the change you were afraid of.</p>
+
+      <h2 id="filter-the-evidence">Filter the evidence, never the truth</h2>
+
+      <p>Eight changed rows out of hundreds. This is where filtering earns its keep — and where XLTab does something the venerable comparison tools simply do not do.</p>
+
+      <p>The row filter can collapse the view to only the rows with differences: the noise of sameness falls away and the evidence stands alone. Need tighter still? Every column header carries a filter control — the same vocabulary you already know from spreadsheets. Filter the Status column to <code>resolved</code>, and you are looking at exactly the rows where the resolution happened. Hide the columns that don't matter for this review — the diff <i>view</i> hides them, while both source files remain byte-for-byte untouched.</p>
+
+      <p>And here is the part that separates honesty from convenience. Filter rows away and the status line tells you how many are hidden. Hide a column that <i>contains differences</i> and XLTab does not let those differences evaporate into a false sense of clean — a warning counts them, right there in the status line, until you look or consciously choose not to. Key columns can't be hidden at all, because rows without identity are not rows anymore. Every layer of focus is a lens on the truth — never an edit of it, never an omission of it. The comparison is always complete underneath. You are only choosing what to look at, and the tool never lets you forget that you chose.</p>
+
+      <h2 id="search-inside">Ask questions inside the comparison</h2>
+
+      <p>Then there is the moment that made you open this file in the first place. The email said corrections. What you actually want to know is: <i>is Meridian in here?</i></p>
+
+      <p>So you type it into the comparison's own search. The matching cells light up on both grids at once. The counter reads <i>match 1 of 2</i>, with previous and next to walk between them. And then you check the small box that changes everything about how much you have to read: <b>Rows with matches</b>.</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/diff-search-rows.png" width="2500" height="610" loading="lazy" decoding="async" alt="XLTab diff workspace filtered to only rows matching the search, showing just the Meridian rows with the match counter and the Rows with matches option enabled" />
+        <figcaption>Search inside the comparison, then show only the rows that match. Hundreds of rows become the two that answer the question — aligned side by side, differences still painted.</figcaption>
+      </figure>
+
+      <p>The hundreds of rows in the comparison collapse to exactly the ones carrying your answer: the Delta Marine row where the Meridian credit note lives, its cells still painted with their changes, and below it the green arrival of INV-1048. Everything else steps aside — not deleted, not lost, just respectfully out of the way until you ask for it back. This is not searching <i>and then</i> comparing. It is searching <i>inside</i> the comparison, which is a thing spreadsheet people have needed since the first time two versions of anything existed.</p>
+
+      <h2 id="navigation">Moving through the evidence</h2>
+
+      <p>Large comparisons are terrain, and the workspace is built for terrain. The sheet rail on the left lists every sheet with its verdict and its count — Accounts, twenty-nine; Summary, two — because workbooks are not one sheet, and a comparison that only looks at the first tab is a comparison you cannot trust. Down the right edge runs a compressed map of the entire sheet: every difference a mark, dense regions and sparse ones visible at a glance, click to jump. <b>F7</b> walks you forward through the changes, <b>Shift+F7</b> backward — evidence in order, no scrolling required. And the two sides scroll as one, synchronized, because a comparison where the two halves drift apart is just two spreadsheets again.</p>
+
+      <p>Sheets only in one version are not invisible either — a sheet deleted since October, or added in November, is itself a difference and appears as one. Nothing structural, the email said.</p>
+
+      <h2 id="the-inspector">Down to the characters</h2>
+
+      <p>Click the changed cell in the Delta Marine row — the long note in Review notes — and the bottom of the workspace opens into the inspector. This is where the comparison stops being a map and becomes a microscope.</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/diff-inspector.png" width="1680" height="338" loading="lazy" decoding="async" alt="The XLTab diff inspector showing the exact left and right cell references and the character-level text difference inside the cell" />
+        <figcaption>Left E5, Right E4 — the same logical cell at different addresses. And inside the text, the exact characters that changed: <i>was completed</i>, highlighted where they were added.</figcaption>
+      </figure>
+
+      <p>Look at the references: <b>Left E5 · Right E4</b>. The same logical cell, living at different addresses in the two files, because the rows moved — the inspector never lets the alignment become invisible. And then the content itself: not "these cells differ," but the exact characters. The October text ends at <i>after the surcharge review</i>. The November text continues — <i>was completed</i> — and those characters, precisely those characters, are what the highlight shows. A status column tells you that something changed. This tells you what the change <i>says</i>. The dispute didn't just close. It closed with an explanation, and the explanation is now part of the record.</p>
+
+      <h2 id="memory">Every sheet remembers how you left it</h2>
+
+      <p>Real reviews are interrupted. You check the Summary sheet, answer a message, switch to another tab entirely, come back after lunch. And here the workspace does something quietly respectful: every compared sheet remembers. The scroll position you left at. The columns you hid. The filters you set. The search you were walking through. Switch sheets, switch tabs, come back — the evidence is exactly where you left it, because your attention is the expensive resource and the tool knows it. Nothing is written to disk, nothing persists beyond the session; this is memory as manners, not surveillance.</p>
+
+      <h2 id="the-repair">And then, the part that writes</h2>
+
+      <p>Everything so far has been reading. The comparison itself never writes — put that in stone. You can inspect two files for an hour and both will close byte-for-byte identical to how they opened.</p>
+
+      <p>But sometimes the answer to <i>what changed</i> is: something that shouldn't have. The amount in November is wrong; October had it right. And so the inspector offers the controlled exception: <b>Cell R→L</b>, <b>Cell L→R</b>, <b>Row R→L</b>, <b>Row L→R</b>. Copy this cell — or this row's intersecting cells — from one side into the other. Values and formulas only, never formatting. The target workbook is live, the write is real, the dirty indicator comes on, and the undo system knows what you did. It is repair, not magic: deliberate, directional, visible. Which is why it is deliberately unavailable where it cannot be safe — you cannot copy a row into a position that doesn't exist, and inserted or deleted rows refuse the gesture rather than guess.</p>
+
+      <p>The distinction is the whole point. Comparison is passive; repair is a decision. A tool that blurs them will eventually repair something you only meant to inspect.</p>
+
+      <aside class="post-factbox" aria-label="Workbook diff behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Rows are aligned by key columns — invoice numbers, IDs, SKUs — so reordering and insertion never masquerade as content change. Keys are detected automatically and overridable per column.</li>
+          <li>Differences are classified: real changes, format-only, whitespace-only, tolerance noise, ignored columns — counted separately, because noise is not signal.</li>
+          <li>Compare values or formulas; set numeric tolerance; control how header rows are detected.</li>
+          <li>Filter to difference rows only, filter rows by any column's values, hide noisy columns in the view — with hidden differences and filtered rows always counted honestly in the status line.</li>
+          <li>Search inside the comparison with match navigation — then collapse the view to only the rows that match.</li>
+          <li>Sheet rail with per-sheet counts, a compressed overview map of every difference, synchronized scrolling, F7 / Shift+F7 difference walking.</li>
+          <li>The inspector shows exact left/right cell references and character-level text differences inside cells.</li>
+          <li>Every sheet remembers your scroll, filters, focus, and search within the session.</li>
+          <li>Comparison never writes. Controlled cell and row copy actions — when you deliberately choose them — write values and formulas, never formatting, and mark the target dirty.</li>
+        </ul>
+      </aside>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Spreadsheet comparison is not a niche feature. It is the moment of truth in every handoff, every close, every audit, every <i>small corrections</i> email ever sent. And it has been poorly served for decades, because the tools everyone reaches for were built for source code and prose — for lines, not for rows with identity; for text, not for numbers with tolerance; for flat files, not for workbooks with sheets, formulas, formats, and noise columns. You can compare spreadsheets with a text diff the way you can cut bread with a screwdriver. People do it every day. That doesn't make it a knife.</p>
+
+      <p>So XLTab's diff is built on the structure instead of the bytes. Rows have keys. Columns have meaning. Differences have weight. Views are lenses, never edits. Evidence is exact — down to the characters — and honest about everything it hides, caps, or cannot safely do. That is what comparison means when the tool actually understands the file.</p>
+
+      <p>It is also the end of the arc this whole series has been tracing. The <a href="folder-workspace.html">folder</a> is the map. <a href="workbook-tabs.html">Tabs</a> are the working set on your desk. <a href="workspace-search.html">Workspace search</a> finds the files that matter; <a href="search-open-workbooks.html">search across the open set</a> sharpens the question. And diff is where the questions end: <i>what changed?</i> — answered in rows, cells, and characters, with the evidence painted in front of you.</p>
+
+      <h2 id="back-to-friday">Back to Friday</h2>
+
+      <p>It is 12:20 when you finish. The corrections were small — mostly. Two invoices are simply gone. A new one for Meridian Supplies has appeared, which nobody mentioned. Three amounts moved, one of them by four cents, which you now know is noise, and one by a hundred and forty, which you now know is not. And the dispute did resolve — <i>was completed</i> — exactly as the note says.</p>
+
+      <p>You reply in nine words: <i>Close is fine once INV-1045 and 1046 are explained.</i> The answer was always in the files. For the first time, so was the way to find it.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/workbook-diff.html">Read the diff guide</a>
+          <a href="search-open-workbooks.html">Read the open-workbook search story</a>
+          <a href="workspace-search.html">Read the workspace search story</a>
+          <a href="../docs/compare-columns.html">Compare columns across sheets</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>The answer was in a file you never opened — XLTab Blog</title>
+<meta name="description" content="A feature story about searching across folders of spreadsheets before opening them — progressive results, inline previews, read-only evidence, and why XLTab treats search as the moment before the work." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/workspace-search.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="The answer was in a file you never opened" />
+<meta property="og:description" content="Why XLTab searches folders of spreadsheets before opening anything — and what happens to the way you work when the question comes before the file." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/workspace-search.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/workspace-search-evidence.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The answer was in a file you never opened",
+  "description": "Why XLTab searches folders of spreadsheets before opening anything, and how progressive results, inline previews, and read-only evidence change the way spreadsheet questions get answered.",
+  "image": "https://xltab.nimansoftware.com/assets/p/workspace-search-evidence.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/workspace-search.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Workspace search</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Workspace search</p>
+      <h1>The answer was in a file you never opened</h1>
+      <p class="post-dek">Why XLTab searches folders of spreadsheets before opening anything — and what happens to the way you work when the question comes before the file.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>10 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/workspace-search-poster.png" aria-label="XLTab workspace search loop: grouped folder scan results open a read-only evidence view at the exact matching cell">
+      <source src="../assets/v/workspace-search-loop.webm" type="video/webm" />
+      <source src="../assets/v/workspace-search-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>Nine matches in nine files. One click opens a read-only search result at the exact cell — no workbook is hijacked, nothing is opened that you did not choose.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">Thursday, 4:40 in the afternoon. The auditor's email is only one sentence long: <i>Can you confirm whether Meridian was ever billed the fuel surcharge?</i></p>
+
+      <p>You know where the answer lives. Sort of. It is somewhere in the invoices folder — two years of monthly workbooks, plus the archive folder nobody has organized since the migration, plus a handful of CSV exports the old system used to spit out. Thirty-something files. Maybe more. Each one a wall of rows: invoice numbers, customers, amounts, statuses, notes.</p>
+
+      <p>Meridian is definitely in there somewhere. The surcharge question is not.</p>
+
+      <h2 id="the-old-way">The old way: open everything, remember nothing</h2>
+
+      <p>So you begin the ritual every spreadsheet person knows. Open <code>jan-23.xlsx</code>. Scan. Nothing obvious. Close it. Open <code>feb-23.xlsx</code>. Scan. Was there something in January after all? You cannot remember, so you open January again. By the sixth file you have forgotten which ones you have checked. By the tenth you are keeping a mental tally that would itself be easier as a spreadsheet.</p>
+
+      <p>Each file costs you thirty or forty seconds even when it contains nothing. The files that do mention Meridian cost more, because now you are reading rows, scrolling columns, and trying to remember what the last file said. And the whole time, the actual question — <i>was the surcharge ever billed?</i> — is waiting behind a simpler one you should not have to answer first: <i>which files even mention Meridian at all?</i></p>
+
+      <blockquote>
+        <p>You are not searching the spreadsheets. You are searching for the spreadsheet worth searching.</p>
+      </blockquote>
+
+      <p>That is the inversion at the heart of workspace search in XLTab. Opening files is the expensive part. Reading is the expensive part. Yet the traditional workflow forces you to pay both costs for every single candidate before you know whether it deserved attention. The question should come first. The opening should come later — and only for the files that earned it.</p>
+
+      <h2 id="question-first">The question comes first</h2>
+
+      <p>So instead of opening anything, you open the search. Tools, then <b>Search across files…</b>. Point it at the invoices folder — or the whole project root, because the scan does not care how deep the structure goes. Type <code>Meridian</code>. Press Search.</p>
+
+      <p>No workbook tabs open. Nothing renders. Nothing loads into a grid you have to look at. XLTab reads <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> files in worker threads, off the same interface you are still sitting in — because a search that freezes the window while you wait is a search you learn not to run.</p>
+
+      <p>Then the first answer arrives before the scan is even finished.</p>
+
+      <h2 id="progressive">Answers arrive while the question is still running</h2>
+
+      <p>This is the moment that changes the feel of the whole workflow. Results do not appear at the end, in one batch, after a progress bar has finished judging you. They stream in as they are found: <code>statement.csv</code> in the archive folder, one hit. <code>jul-23.xlsx</code>, one hit. <code>mar-23.xlsx</code>. The list builds in front of you, grouped by file and then by sheet, each hit a compact line with the matching text highlighted.</p>
+
+      <p>And here is the part that matters at 4:40 in the afternoon: you do not have to wait. If the third file to arrive already looks promising, you can open that hit while the scan is still working through the rest of the folder. The scan continues. Your answer does not have to queue behind it.</p>
+
+      <p>If you realize the query was wrong — too broad, wrong root, wrong spelling — you cancel. The scan stops promptly. Everything found so far stays exactly where it is, honestly labeled as partial. Partial results never dress themselves up as complete ones. In audit work, a quiet half-truth is worse than no answer at all, and the interface treats it that way.</p>
+
+      <h2 id="previews">Nine hits, and you still have not opened anything</h2>
+
+      <p>The scan finishes. Nine matches in nine files. In the old workflow, this is where you would open nine workbooks. But nine is still too many, because a match is not the same thing as an answer. <code>Meridian</code> appearing in a customer column tells you nothing about a surcharge. You need the row around it. You need context.</p>
+
+      <p>So you do not open nine files. You expand the previews.</p>
+
+      <p>Each hit carries a small inline table: the sheet's real header row pinned at the top, the rows surrounding the match below it. And the highlighting is exact — the matching characters themselves are marked inside the text, not the whole cell painted as one indiscriminate block, the way Excel's Find would do it. When the cell holds a sentence, you read the answer instead of the paragraph. Now you are not reading filenames anymore — you are reading evidence. <code>INV-2001, Meridian Supplies, 1840, paid</code>. This one is a statement export. That one is a credit note. A third is an invoice row with a note that says <i>credit note pending review</i>. Two or three previews can sit open side by side while you compare them, and the files they came from never open at all.</p>
+
+      <p>By the time you are done, the nine candidates have become the two that matter. You still have not opened a single workbook. The search panel has done something the file system never could: it let you read inside the files without paying the cost of opening them.</p>
+
+      <h2 id="evidence">One click, exactly there — and nothing you love gets touched</h2>
+
+      <p>Now you click a hit.</p>
+
+      <p>This is the moment XLTab is most careful about, because it is the moment other tools get wrong. The hit opens in its own tab — <b>Search: statement.csv</b> — jumped to the exact sheet and cell, <code>B2</code>, <code>Meridian Supplies</code> selected. And the tab is read-only. The banner says so plainly: opened from disk, editing disabled.</p>
+
+      <p>Why? Because opening evidence is not the same act as opening a workbook for editing, and a tool that blurs the two will eventually hurt you. Imagine you already had <code>statement.csv</code> open with half-finished corrections in it. A search hit that silently reused — or worse, replaced — that tab would be a small betrayal every single time. So XLTab keeps the contexts separate. Evidence stays evidence. Your editable workbooks stay exactly as you left them. And when you decide, deliberately, that this file should become editable, the button is right there: <b>Open editable workbook</b>. A choice, not an accident.</p>
+
+      <h2 id="shapes-to-you">The panel shapes itself around the moment</h2>
+
+      <p>While all of this is happening, the search panel itself is quietly accommodating the way the work actually ebbs and flows.</p>
+
+      <p>When you are reading previews, you drag it wider — the inline tables deserve the room, and the panel remembers its width for the rest of the session. When you are deep in the evidence tab comparing rows, you push it narrower. When you need the whole screen, you collapse it entirely into a slim rail at the edge — the match count still visible, a small reminder that the results are yours and they are waiting.</p>
+
+      <p>Collapsing is hiding, not discarding. The results survive it, exactly as you left them, because glancing away from evidence is not the same thing as finishing with it. When you truly are finished, clearing is a separate, deliberate act — and XLTab is honest about what that means: read-only search tabs can close with the results, while workbooks you opened independently stay open. Your work is never swept away as a side effect of tidying a panel.</p>
+
+      <h2 id="the-follow-up">Next week, the follow-up question</h2>
+
+      <p>The auditor gets their answer on Thursday. The following Tuesday, a second email arrives: <i>And the credit note — did that ever get resolved?</i></p>
+
+      <p>This is the moment the small, unglamorous details earn their keep. You open the search again. The dialog remembers: the roots you searched are there under <b>Recent roots…</b>, and your earlier terms — <code>Meridian</code>, <code>credit note</code> — are waiting under <b>Recent keywords…</b>. The ritual of an audit is repetition: same folder, evolving questions. The tool meets you where the repetition actually is.</p>
+
+      <p>You pick the root, type the new query, run it — and this is the part you feel rather than see. Most of those files have not changed since the first scan. XLTab knows, because it remembers what it extracted and checks each file's modified time and size before re-reading a single cell. Unchanged workbooks are reused; only the ones that actually changed are scanned again. The second question costs a fraction of the first. And the cache never lies to you: edit a file outside XLTab, and the next search reads it fresh — because evidence built on a stale snapshot is not evidence at all.</p>
+
+      <h2 id="too-much-evidence">When the search succeeds too well</h2>
+
+      <p>The follow-up scan is not like the first one. This time you point at the whole statements folder — two full years of monthly files — and search everything. The scan completes, and the panel fills with a problem you did not have an hour ago: <i>122 matches in 26 files</i>. The answer is in there somewhere. So is a great deal of everything else.</p>
+
+      <p>And here is the strange thing: you already half-know where it is. Somewhere in the back of your mind a voice keeps saying <i>it was one of the 2025 statements — I'm almost sure of it</i>. But the panel does not care about your hunch. It presents twenty-six file groups in a flat, democratic wall, and now you are doing the thing you came here to avoid — scrolling, scanning filenames one by one, expanding the wrong file, losing your place, scrolling back up. The search found everything. You are hunting again anyway, just in a smaller forest.</p>
+
+      <p>This is the moment a lesser tool leaves you: results delivered, kindness ended. But look at the top of the results — a small filter field has appeared, with a funnel icon, that was not there during the first audit. Not before, not always — it appears exactly when the problem does, when the matching files outgrow what the panel can reasonably show. An interface that arrives with the need, and stays out of the way until then.</p>
+
+      <p>Before you use it, notice what the results themselves already tell you. Each file no longer wears just its name: beneath every filename sits its folder path relative to the root you scanned — <code>2024</code>, <code>2025</code>, or deeper chains like <code>finance › invoices</code>, joined with small chevrons. Because a filename without its folder is half an answer — and in a flat list of twenty-six near-identical statements, the provenance <i>is</i> the meaning.</p>
+
+      <p>Now type <code>2025</code> into the filter. The twenty-six files collapse to twelve — the twelve from that year — and here is the part worth pausing on: <i>none of those filenames contain "2025" anywhere</i>. They matched through the folder hierarchy alone, because the filter reads the same provenance you do. Your hunch, typed in four characters, becomes the working set. The counter reads <b>12/26</b>, honestly admitting both numbers — how many remain, and how many exist. Escape or the small × clears it. And it never lingers: run a new search and the filter resets with it, because last question's narrowing is this question's blind spot.</p>
+
+      <figure class="post-inline-wide frame" style="max-width:420px">
+        <img src="../assets/p/workspace-search-filter.png" width="560" height="890" loading="lazy" decoding="async" alt="The workspace search panel showing 122 matches in 26 files, the result filter narrowing the list to the 12 files inside the 2025 folder, with a 12 of 26 count" />
+        <figcaption>122 matches in 26 files, every file wearing its folder context beneath its name. The filter reads that same hierarchy — none of these filenames contain "2025"; they matched through their folder alone. Count: 12 of 26, both numbers admitted.</figcaption>
+      </figure>
+
+      <p>Note what the filter does not do: it does not delete results, does not re-scan anything, does not touch the evidence underneath. The other fourteen files are still there, one cleared keystroke away — your hunch could have been wrong, and the tool refuses to punish you for testing it. It is a lens again — the same honesty the whole tool is built from. Even the typing is engineered for the moment it is most needed: filtering is deferred off the keystroke, so narrowing a hundred-file result set feels identical on the first letter and the last.</p>
+
+      <h2 id="handoff">The answer has to survive the handoff</h2>
+
+      <p>One more thing about audits: the person asking the question is never the person who found the answer. You cannot reply to the auditor with <i>trust me, I checked</i>. You need to hand them the evidence.</p>
+
+      <p>So you export. <b>Export results</b> writes the matches — with the rows of context around them — into an <code>.xlsx</code> evidence file: which file, which sheet, which cell, what the row said. That file goes into the audit folder next to everything else. In six months, when someone asks how the surcharge question was answered, the answer is not a memory. It is a document.</p>
+
+      <aside class="post-factbox" aria-label="Workspace search behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Search scans xlsx, xlsm, xls, and csv files under any root — without opening a single workbook tab.</li>
+          <li>Results stream in as they are found, and a promising hit can be opened while the scan is still running.</li>
+          <li>Inline previews pin the sheet's real header row and show the rows around each hit; several previews can be compared at once.</li>
+          <li>Matching text is highlighted exactly — the characters themselves, never the whole cell as one block.</li>
+          <li>Clicking a hit opens a read-only search result at the exact sheet and cell — editable workbooks are never hijacked.</li>
+          <li>The results panel resizes, collapses to a rail with the match count visible, and preserves results until you deliberately clear them.</li>
+          <li>Recent roots and keywords remember recurring searches; unchanged files are reused across scans instead of re-read.</li>
+          <li>Every file group carries its folder path relative to the scan root — provenance is part of the evidence. When results span many files, a filter bar appears — narrowing groups by name <i>or that folder hierarchy</i> with an honest n/N count, clearing with Escape, and resetting with every new search.</li>
+          <li>Export results writes an xlsx evidence file with match and context columns for audit handoff.</li>
+          <li>Cancelling keeps partial results, honestly labeled as partial.</li>
+        </ul>
+      </aside>
+
+      <h2 id="edges">The edges are part of the answer</h2>
+
+      <p>Real folders are messier than demos, and the edges matter precisely because audits live on the edges. A mistyped regex produces an understandable validation message instead of a misleading silence. A missing root path is reported before anything scans. A file that was deleted between the scan and the click reports a clean, non-destructive error instead of guessing. None of these moments is dramatic — and that is exactly the point. In forensic work, the tool's job is to be boring precisely where the stakes are highest.</p>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Most tools treat search as a feature that starts inside a file. But spreadsheet work does not start inside a file. It starts with a question about a folder — an archive, a project, a downloads directory, two years of invoices. The file is the middle of the story, not the beginning.</p>
+
+      <p>That is why the scan runs in worker threads instead of the interface you are sitting in. Why results stream instead of batching. Why previews exist at all — because a match without its row is a clue, not an answer. Why evidence opens read-only, why collapse preserves, why the cache validates itself against the disk every single time, and why a cancelled scan never pretends to be a finished one. Each of these is a small decision. Together they add up to the only decision that matters: <b>the question comes before the file, and the evidence never lies about how it was gathered.</b></p>
+
+      <p>It is also why workspace search sits where it does in the larger shape of XLTab. In the <a href="folder-workspace.html">Folder workspaces story</a>, the folder was the map. In the <a href="workbook-tabs.html">workbook tabs story</a>, the tabs were the working set on your desk. Search is the bridge between them: it is how the map becomes a working set. You search the folder, open the two or three files that matter, and now they are tabs — ready for editing, for <a href="../docs/search-open-workbooks.html">search across the open set</a>, for <a href="../docs/workbook-diff.html">diff</a> when the question changes from <i>where is it?</i> to <i>what changed?</i></p>
+
+      <h2 id="back-to-thursday">Back to Thursday</h2>
+
+      <p>4:40 was when the email arrived. By 4:50, the scan is done, the previews are read, and the evidence is open: the surcharge appears in July, disappears in November, and the credit note explains why. By 5:00 the exported evidence file is attached to a reply.</p>
+
+      <p>The answer was in a file you never would have opened first — a CSV in the archive folder that looked like nothing from the outside. You found it anyway, because you never had to open the twenty-eight files that did not matter. You barely opened the ones that did.</p>
+
+      <p>The folder did not get smaller. The question just stopped needing it to be.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/workspace-search.html">Read the workspace search guide</a>
+          <a href="../docs/search-open-workbooks.html">Search across open workbooks</a>
+          <a href="folder-workspace.html">Read the Folder workspaces story</a>
+          <a href="workbook-tabs.html">Read the workbook tabs story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

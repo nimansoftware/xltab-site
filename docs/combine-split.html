@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Combine and split workbooks — XLTab Documentation</title>
+<meta name="description" content="Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/combine-split.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Combine and split workbooks — XLTab Documentation" />
+<meta property="og:description" content="Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/combine-split.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="on" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Combine and split workbooks","item":"https://xltab.nimansoftware.com/docs/combine-split.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Combine and split workbooks</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Combine and split workbooks</h1>
+        <p class="lead">Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs.</p>
+      </header>
+      <p class="doc-intro">Combine and split operations restructure workbook data at scale. They are ideal for monthly files, regional exports, department worksheets, and audit packet preparation.</p>
+<h2 id="combine">Combine workbooks</h2>
+<p><b>Use it when:</b> several workbooks need to become one consolidated output.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-combine.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Combine workbooks tool showing all-open-workbooks scope and three combine modes" /><figcaption>Combine runs across the explicit open-workbook batch, with sheet-level selection available before preview.</figcaption></figure>
+<table class="doc-table"><thead><tr><th>Mode</th><th>Behavior</th><th>Best for</th></tr></thead><tbody>
+<tr><td><b>Preserve one sheet per source sheet</b></td><td>Copies each selected worksheet into a combined workbook.</td><td>Keeping source sheets distinct.</td></tr>
+<tr><td><b>Append same-named sheets</b></td><td>Vertically appends sheets grouped by the same worksheet name.</td><td>Monthly or regional exports with consistent sheet names.</td></tr>
+<tr><td><b>Append all sheets vertically</b></td><td>Appends all selected sheets into one combined sheet.</td><td>Creating one table from matching column layouts.</td></tr>
+</tbody></table>
+<p>For append modes, optional <b>source file/sheet columns</b> identify where rows came from. Use provenance for auditability whenever the combined output will be reviewed or shared. The <b>Sheets to combine</b> disclosure lets you exclude individual worksheets before preview.</p>
+<p>Combined output opens as a new unsaved tab. Append modes adjust local relative formula references for their appended position; cross-sheet and cross-workbook references are copied unchanged and may need review. Charts, tables, pivot artifacts, external links, embedded images, and other floating objects are not copied by combine operations.</p>
+<ol class="steps">
+<li>Open the source workbooks as tabs. Combine works on the explicit <b>All open workbooks</b> scope, not on closed folder-workspace files.</li>
+<li>Open <b>Tools → Combine workbooks</b>.</li>
+<li>Choose the combine mode and provenance behavior.</li>
+<li>Preview sheet matches, incompatible layouts, and output naming.</li>
+<li>Apply and inspect the new output. Inputs remain unchanged.</li>
+</ol>
+<h2 id="split">Split workbook</h2>
+<p><b>Use it when:</b> one workbook needs to become multiple files/sheets, or one large table needs to be partitioned by a key.</p>
+<figure class="doc-media frame"><img src="../assets/p/tools-split.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Split workbook tool showing split modes filename pattern and output folder options" /><figcaption>Split modes expose output naming and overwrite behavior before preview.</figcaption></figure>
+<table class="doc-table"><thead><tr><th>Mode</th><th>Behavior</th></tr></thead><tbody>
+<tr><td><b>One xlsx file per worksheet</b></td><td>Creates separate output workbooks in the selected output folder.</td></tr>
+<tr><td><b>Split rows by key into sheets</b></td><td>Groups rows by a key column and opens a new split workbook with one sheet per key.</td></tr>
+<tr><td><b>Split rows by key into xlsx files</b></td><td>Groups rows by a key column and writes one output workbook per key.</td></tr>
+</tbody></table>
+<h2 id="keys">Choose split keys carefully</h2>
+<p>Use stable values such as region, owner, department, customer, or project code. Enter the key as a column letter such as <code>A</code>. You can mark whether the first row is a header and restrict the input to the selected range. Filename patterns support <code>{workbook}</code>, <code>{sheet}</code>, and <code>{key}</code> tokens. Blank keys and invalid sheet-name characters are handled consistently; inspect the preview before applying. Very high-cardinality keys can create many outputs and are usually a sign that the operation should be narrowed first.</p>
+<h2 id="safety">Safety and limitations</h2>
+<ul class="check-list">
+<li>Source files are not overwritten.</li>
+<li>Only artifacts represented by the split operation are written; macros, external links, charts, embedded images, tables, and pivot artifacts are not copied.</li>
+<li>Cross-sheet formulas in one-sheet output files are copied unchanged and may reference sheets absent from that split file.</li>
+<li>Column mismatches are surfaced in preview or results rather than hidden.</li>
+<li>Preview is especially important for high-output operations because a small key mistake can create many files.</li>
+</ul>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a><a href="workbook-inventory-export.html"><b>Inventory, export, and batch conversion</b><span>Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources.</span></a><a href="sheet-manager.html"><b>Sheet manager</b><span>Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="compare-columns.html">← Compare columns across sheets and workbooks</a>
+        <a href="sheet-manager.html">Sheet manager →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#combine">Combine workbooks</a><a href="#split">Split workbook</a><a href="#keys">Choose split keys carefully</a><a href="#safety">Safety and limitations</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

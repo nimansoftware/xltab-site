@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Forty-five columns wide — XLTab Blog</title>
+<meta name="description" content="A feature story about getting around large workbooks — Ctrl+G, the workbook's own geography, and column control that reaches across open workbooks in XLTab's Navigator." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/navigate-workbook.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Forty-five columns wide" />
+<meta property="og:description" content="The sheet you need is forty columns to the right and three workbooks deep. XLTab's Navigator is how you stop scrolling and start arriving." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/navigate-workbook.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/navigate-cover.webp" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Forty-five columns wide",
+  "description": "The sheet you need is forty columns to the right and three workbooks deep. XLTab's Navigator is how you stop scrolling and start arriving.",
+  "image": "https://xltab.nimansoftware.com/assets/p/navigate-cover.webp",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/navigate-workbook.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+<a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Navigator</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Navigator</p>
+      <h1>Forty-five columns wide</h1>
+      <p class="post-dek">The cell you need is forty columns to the right and three sheets deep. The scroll bar is not the way. XLTab's Navigator is.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="../assets/v/navigator-columns-poster.png" aria-label="XLTab Navigator columns loop: search and select columns, then hide them across compatible wide worksheets">
+      <source src="../assets/v/navigator-columns-loop.webm" type="video/webm" />
+      <source src="../assets/v/navigator-columns-loop.mp4" type="video/mp4" />
+    </video>
+      <figcaption>Ctrl+G and the workbook confesses its geography: four sheets, their population counts, the hidden one honestly marked — and two separate tables detected on a single sheet.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">The operations export arrives the way operations exports always arrive: wide. Forty-five columns wide, to be precise — because the warehouse system does not believe in omission, and somewhere past column AA the carrier tracking numbers begin, and somewhere past column AB the loading dock assignments, and by column AT you are no longer scrolling so much as <i>commuting</i>.</p>
+
+      <p>The question that lands on your desk is simple: <i>what were the fuel costs on the November routes?</i> The fuel cost column exists. You know it exists. You also know — because you have done this before — that finding it means dragging a scroll thumb through forty columns of everything else, twice, because the first time you will overshoot, and then again tomorrow when someone asks about toll costs instead.</p>
+
+      <p>Every spreadsheet person alive knows this exact kind of tired. It is not a data problem. It is a <i>distance</i> problem. The information is in the file; the cost is in the traveling.</p>
+
+      <h2 id="the-travel-problem">The travel problem</h2>
+
+      <p>Think about how much of spreadsheet work is neither reading nor writing, but <i>getting there</i>. Scrolling past fourteen thousand rows. Tabbing through eleven sheets to find the one named something like <i>Archive 2024</i> — which turns out to be hidden, which is why you couldn't see it, which is why you assumed it didn't exist and asked someone, who knew, because they always know, because they're the one who hid it. Dragging right past Revenue and COGS and Margin for the fortieth time this week because the columns you actually need today live in the distant suburbs of the alphabet.</p>
+
+      <p>Spreadsheet tools have an ancient answer to this: the Go To box. It is older than most of the people using it, and it works, in the sense that a payphone works. Type a cell reference, go. But your workbook is not a cell reference. It is sheets and tables and regions and columns, a geography — and nobody ever handed you the map.</p>
+
+      <p>So that is what XLTab builds first. Press <b>Ctrl+G</b>, and before anything else, the Navigator shows you where you are.</p>
+
+      <h2 id="the-map">The map you never had</h2>
+
+      <p>The Structure tab is exactly what it sounds like and nothing like what you expect. Three groups, one glance: <b>Sheets</b> — all of them, each with its populated cell count, the hidden ones wearing a small <i>hidden</i> badge so they can never again gaslight you into thinking they don't exist. <b>Excel tables</b> — the named ones, with their ranges. And then the group that does not exist anywhere else: <b>populated sections</b>.</p>
+
+      <p>Here is why that matters. Real workbooks lie about their shape. A sheet called <i>Summary</i> is not one table — it is <i>Quarterly revenue by region</i> in rows 1–6 and <i>Rep leaderboard</i> in rows 11–17, two separate islands of data with a sea of blank rows between them. Everyone who has ever maintained such a sheet knows the islands are there. XLTab detects them, names them by their first text, sizes them by their extent — <i>Summary rows 1–6 · 21 cells</i> — and lets you jump straight to the one you meant. Click a section and the sheet activates, the range selects, the view scrolls. You are <i>there</i>, in the sense that used to take ninety seconds of scrolling and squinting.</p>
+
+      <p>And when the map itself gets large, the filter field at the top narrows all three groups at once — sheets, tables, sections — by name or location. A map you can search. Which, if you think about it, is the difference between an atlas and a GPS.</p>
+
+      <h2 id="go-to-grown-up">Go To, grown up</h2>
+
+      <p>The field at the top does the simple thing right. Type <code>Sales</code> and you go to the sheet. Type <code>Sales!B25</code> and you land in the cell. Type <code>C5:C10</code> and the range arrives already selected — on whatever sheet is active, or qualified with the sheet you name. It is the ancient payphone, upgraded to a direct line.</p>
+
+      <p>But notice the small mercy in how it fails. Type a sheet name that doesn't exist and the dialog doesn't slam shut or beep or pretend — it tells you what you probably meant by listing what <i>is</i> available, and waits, still open, for your next try. The difference between a tool and a good tool is rarely what happens when you use it correctly. It is what happens at 4:55 PM when you type <code>Summery</code>.</p>
+
+      <h2 id="forty-five-columns">Forty-five columns, thirteen of them noise</h2>
+
+      <p>Now the heart of it. Switch to the <b>Columns</b> tab, because this is where the Navigator stops being a map and becomes a lever.</p>
+
+      <p>The operations export, remember, is forty-five columns wide. But you are not forty-five columns interested. Today you care about five: Order ID, Region, Revenue, Fuel cost, Toll cost. The other forty — the carriers, the tracking numbers, the pick batches, the loading docks, the mileage — are someone else's obsession, stamped indelibly into every row by a warehouse system that answers to no one.</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/navigate-columns.png" width="2100" height="1600" loading="lazy" decoding="async" alt="The Navigator Columns tab showing column checkboxes, per-column eye toggles, bulk actions, a column search field, and the cross-workbook section with one compatible sheet checked and an incompatible sheet flagged with its exact header mismatch" />
+        <figcaption>The Columns tab: every column with its letter and header, eye toggles for single columns, checkboxes for bulk intent — and below, the same action reaching into another open workbook, with one sheet checked compatible and the other flagged: <i>Column 5: 'Customer' vs 'customer'</i>.</figcaption>
+      </figure>
+
+      <p>The tab lists every column — its letter, its row-one header name, a <i>HIDDEN</i> badge where the sheet is already hiding things from you. Click a column row and the sheet jumps there; the map and the territory are one click apart. Click the eye and that single column disappears — or returns. Search <code>fuel</code> in the column search and the list narrows to the one column you flew here for.</p>
+
+      <p>And then the three buttons that end the commuting forever:</p>
+
+      <ul>
+        <li><b>Hide selected</b> — exactly the checked columns step out of view.</li>
+        <li><b>Show selected</b> — the checked columns stay; <i>everything else steps aside</i>. Show only these. This is the one. Check your five columns, press it, and a forty-five-column export becomes the five-column report you actually needed — in one deliberate step that closes the dialog and returns you to the sheet.</li>
+        <li><b>Show all</b> — everything back, the export whole again, because focus should never be a one-way door.</li>
+      </ul>
+
+      <p>Two things deserve saying, because they are the difference between power and danger. First: hiding is not deleting. The columns are invisible, not gone — every formula, every reference, every value keeps working exactly as before; you have changed what you <i>see</i>, never what the file <i>is</i>. (And yes, it is a real edit — the workbook is marked dirty, undo knows about it, the way honest tools behave.) Second: there is deliberately <i>no</i> button that hides every column. A blank grid is never what anyone meant, and tools that let you do catastrophic things in one click eventually make you do one.</p>
+
+      <h2 id="across-workbooks">The reach across workbooks</h2>
+
+      <p>But here is where the story leaves every other navigation tool behind entirely — because your problem was never one workbook.</p>
+
+      <p>The west region sends its own export. Same system, same shape, same forty-five columns. It is open in the next tab. Tomorrow there will be a third file, and by Friday, four. The five columns you need are the same five in every file, and the commute you've just abolished in one workbook is still waiting for you in all the others — unless the dialog knows what it knows.</p>
+
+      <p>It knows. Below the column list, the Navigator offers: <i>Also apply to sheets in other workbooks</i>. Expand it, and every sheet across your open workbooks appears — not blindly, but <i>judged</i>. The west region's <b>West Detail</b> sheet: row-one headers identical to yours, column by column. Compatible. Check it, and your single bulk action — show only these five — applies to both sheets in both workbooks in one deliberate step. The Friday version of you is already feeling it.</p>
+
+      <p>And then look at what happens with <b>West Archive</b>. It appears in the list too — XLTab doesn't silently drop it — but it cannot be safely updated, and the dialog says exactly why, in exact terms: <i>Column 5: 'Customer' vs 'customer'</i>. One lowercase letter. A human would never have caught it. A naive tool would never have checked — it would have hidden the wrong columns in the wrong sheet, or matched by position and corrupted the comparison, and you would have found out in a meeting. XLTab matches strictly, case-sensitively, across every column where either side has a header — and sheets that fail the test are never changed. Before any cross-workbook write, a warning names the first mismatch and waits: cancel everything, or dismiss and apply only where the match is proven. Incompatible sheets are never changed. <i>Never</i> is doing a lot of work in that sentence, and it earns it.</p>
+
+      <h2 id="memory-and-manners">Memory, manners, and the edges</h2>
+
+      <p>The smaller behaviors are engineered with the same care. Column checkboxes are remembered per sheet for the session — switch sheets, come back, your selection-in-progress is intact; it dies with the app and never touches a disk. Hide or show a column with the eye and the dialog stays open, because one column is rarely the whole job. The bulk actions close it, because a bulk action <i>is</i> the whole job — one deliberate step, not a mode you have to remember to exit. Sheets with hundreds of columns stay responsive because the list scrolls inside the dialog rather than exploding it; unusually long headers scroll within their own row instead of breaking the layout.</p>
+
+      <p>And the read-only edges hold the line the rest of the series has drawn: open the Navigator on a search-evidence tab and you can still read the structure — but the eyes, the checkboxes, the bulk buttons do not appear, because evidence is for looking at. In a comparison workspace, the Navigator doesn't appear at all; a diff is not a place, so there is nowhere to navigate.</p>
+
+      <aside class="post-factbox" aria-label="Navigator behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Ctrl+G opens the Navigator: jump to any sheet, cell, or range — <code>Sales</code>, <code>Sales!B25</code>, <code>C5:C10</code> — landing with the target selected and scrolled into view. Mistyped names get a helpful listing, not a dead end.</li>
+          <li>The Structure tab maps the whole workbook: every sheet with its populated cell count and hidden badges, named Excel tables with their ranges, and populated sections — distinct data islands detected even when several share one sheet. One filter field narrows all three groups at once.</li>
+          <li>The Columns tab lists every used column with letter, header, and hidden state: click to jump, eye-toggle single columns, search by letter or header name.</li>
+          <li><b>Show selected</b> is show-<i>only</i>-these: checked columns stay, everything else hides — a wide export becomes your report in one deliberate step. Hiding is visibility, never deletion; the edit is real, dirty-tracked, and undoable.</li>
+          <li>Bulk actions can reach across open workbooks: sheets with strictly identical row-one headers are selectable targets; incompatible sheets stay visible but blocked, flagged with the exact first mismatch — <i>Column 5: 'Customer' vs 'customer'</i> — and are never changed.</li>
+          <li>Column selections are remembered per sheet for the session; nothing is written to disk. Read-only evidence tabs show structure without editing controls.</li>
+        </ul>
+      </aside>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Spreadsheet tools have always been better at holding data than at moving through it. The assumption baked into forty years of design is that the grid <i>is</i> the interface — that if the information is somewhere in the sheet, scrolling to it is simply what work costs. But the grid is not the interface. The grid is the <i>storage</i>. The interface is supposed to be the part that understands what a workbook is made of: sheets, tables, sections, columns — and treats distance as a problem to solve rather than a tax to pay.</p>
+
+      <p>So the Navigator is built on structure instead of pixels. It reads the workbook's geography and hands it to you as a map. It treats columns as things you can reason about — jump to, hide, isolate — instead of scenery that scrolls past. And when it reaches across workbooks, it does so the way careful tools do everything in XLTab: strictly, honestly, and with the exact mismatch spelled out before anything changes anywhere.</p>
+
+      <p>It is the quiet connective tissue of everything else in this series. The <a href="folder-workspace.html">folder</a> is the map of your disk; the Navigator is the map of the workbook itself. <a href="workspace-search.html">Search</a> finds what matters across files; the Navigator is what you use the moment after you open one. And when the answer is a comparison, the <a href="workbook-diff.html">diff workspace</a> takes over — because by then you are not traveling anymore. You have arrived.</p>
+
+      <h2 id="back-to-the-export">Back to the export</h2>
+
+      <p>The fuel cost question took about twenty seconds. Ctrl+G, Columns tab, five checkboxes, <i>Show selected</i> — and forty-five columns became five. The west region file took no time at all, because it was already checked in the cross-workbook list, headers proven identical, one click ahead of you. The toll cost question tomorrow will take less.</p>
+
+      <p>The warehouse system still doesn't believe in omission. It doesn't need to. You are no longer commuting through its beliefs — you navigate above them.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/navigate-workbook.html">Read the Navigator guide</a>
+          <a href="workbook-diff.html">Read the diff story</a>
+          <a href="workbook-tabs.html">Read the tabs story</a>
+          <a href="../docs/favorites.html">Favorites bar and customization</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

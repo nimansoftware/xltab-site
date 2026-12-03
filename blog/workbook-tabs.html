@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Excel would not open the file twice — XLTab Blog</title>
+<meta name="description" content="A feature story about same-named workbooks, provenance-aware workbook tabs, and managing active spreadsheet working sets in XLTab." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/workbook-tabs.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Excel would not open the file twice" />
+<meta property="og:description" content="Why XLTab treats workbook identity as more than a filename — and how tabs keep active working sets manageable." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/workbook-tabs.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/workbook-tabs-same-name.png" />
+<meta property="article:published_time" content="2026-12-02" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Excel would not open the file twice",
+  "description": "Why XLTab treats workbook identity as more than a filename, and how tabs keep active spreadsheet working sets manageable.",
+  "image": "https://xltab.nimansoftware.com/assets/p/workbook-tabs-same-name.png",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/workbook-tabs.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Workbook tabs</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Workbook tabs</p>
+      <h1>Excel would not open the file twice</h1>
+      <p class="post-dek">Why XLTab treats workbook identity as more than a filename — and how tabs keep active spreadsheet working sets understandable, safe, and responsive.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-02">Dec 2, 2026</time>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <img src="../assets/p/workbook-tabs-cover.webp" width="2300" height="1100" loading="eager" decoding="async" alt="Two XLTab workbook tabs both named final.xlsx, distinguished by current and archive folder labels" />
+      <figcaption>Two workbooks named <code>final.xlsx</code> can stay open together. XLTab adds folder context so each tab keeps its provenance visible.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">The first file arrives in the morning. It is called <code>final.xlsx</code>, because of course it is.</p>
+
+      <p>You save it under <code>clients/acme/current</code>, open it, and start checking the numbers. In the afternoon, someone sends another file. It is also called <code>final.xlsx</code>. This one belongs in <code>clients/acme/archive</code>, but you cannot compare the new numbers with the old ones without opening both.</p>
+
+      <p>So you try the obvious thing. You leave the first workbook open and open the second.</p>
+
+      <p>Excel refuses. A workbook with that name is already open. It does not matter that the files live in different folders. It does not matter that one is current and one is archived. It does not matter that the entire reason you need them is to compare them. As far as the application is concerned, the filename collision is the end of the conversation.</p>
+
+      <h2 id="the-workaround">The workaround becomes the workflow</h2>
+
+      <p>Most spreadsheet users know the dance. Close the first file. Open the second. Try to remember what you saw. Close that one. Reopen the first. Or make a copy called <code>final-old.xlsx</code>, which helps for five minutes and then becomes another file whose provenance you have to remember.</p>
+
+      <p>The cost is not only the extra clicks. The cost is uncertainty. Which copy did you just edit? Which one did finance send? Was the archived version the one with the corrected freight total, or was that the current version before the correction? The more the workaround forces you to rename, move, close, and reopen files, the easier it becomes to lose the thread.</p>
+
+      <blockquote>
+        <p>The filename was the same. The workbook was not.</p>
+      </blockquote>
+
+      <p>That distinction sounds obvious, but it sits at the heart of workbook tabs in XLTab. A file is not just its basename. Its location is part of its identity. <code>current/final.xlsx</code> and <code>archive/final.xlsx</code> are not two copies of one logical workbook. They are two different points in the life of a project.</p>
+
+      <h2 id="open-both">Open both. Keep the evidence.</h2>
+
+      <p>XLTab lets both files remain open. Each workbook gets its own tab, and when duplicate filenames appear, the tab label adds the shortest folder context needed to tell them apart. In the simple case, that means one tab reads <code>final.xlsx — current</code> and the other reads <code>final.xlsx — archive</code>. Long or truncated names still expose fuller path context through fast hierarchical tooltips.</p>
+
+      <p>This is not a synchronization trick. XLTab does not merge the files, mirror changes between them, or pretend they are one workbook. They remain separate files in separate locations. The product decision is smaller and more important: the interface refuses to erase provenance just because two files happen to share a name.</p>
+
+      <p>That is the moment tabs stop being decoration. They become a memory system. You can look up and see not only what is open, but which version of reality each open workbook represents.</p>
+
+      <h2 id="active-working-set">Tabs are the active working set</h2>
+
+      <p>In the <a href="folder-workspace.html">Folder workspaces story</a>, the folder was the map. Tabs are different. Tabs are the small set of documents you have actually put on the desk.</p>
+
+      <p>That distinction matters. You might browse a project folder containing dozens or hundreds of spreadsheets, but only open three: the current export, the archived copy, and the workbook where you are reconciling the difference. The folder keeps the larger project visible. The tab strip keeps the active working set within reach.</p>
+
+      <p>Once those files are open, the rest of XLTab can work with them as a set. Search across open workbooks scans the files you have deliberately opened. Diff can compare the active workbook with another open workbook. Power tools can act across open workbook tabs when that scope is what you intend. The tab strip is therefore not just a row of documents. It is the boundary of the work you are doing right now.</p>
+
+      <h2 id="when-the-set-grows">When the working set grows</h2>
+
+      <p>Sometimes three files become twelve. Sometimes a folder batch opens thirty. A row of tabs can easily become the next mess unless the interface has a plan for scale.</p>
+
+      <p>XLTab’s plan is deliberately boring. Tabs appear in a stable order. The strip scrolls when space runs out. When not every tab fits, the overflow menu lists every open workbook, including those scrolled out of view. Type part of a name in the overflow filter, press <b>Enter</b>, and the first match becomes active. <b>Escape</b> clears or dismisses the filter and menu.</p>
+
+      <p>Large batch opening follows the same rule. Files appear as placeholders in a stable order and finish opening while you continue working. Cancellation remains available. XLTab also avoids doing unnecessary work for tabs you only pass through, which matters when a large batch is still loading and you are moving quickly. Typing, filtering, search, scrolling, and tab switching are not supposed to become hostage to the number of files you just opened.</p>
+
+      <aside class="post-factbox" aria-label="Workbook tab behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Every opened workbook gets a tab, including duplicates from different locations.</li>
+          <li>Duplicate filenames receive the shortest folder context needed to tell them apart.</li>
+          <li>Long filenames expose hierarchical path context through fast tooltips.</li>
+          <li>The overflow menu lists every tab, filters by name, and activates the first match with Enter.</li>
+          <li>The tab context menu can close the selected tab, tabs to the right, other tabs, or all tabs.</li>
+          <li>Modified workbooks show an unsaved indicator and are protected by an explicit close guard.</li>
+        </ul>
+      </aside>
+
+      <h2 id="different-kinds-of-tabs">Not every tab is the same kind of document</h2>
+
+      <p>There is another subtlety in real spreadsheet work: not every open thing should behave like an editable workbook.</p>
+
+      <p>When workspace search opens evidence at a matching cell, XLTab treats that evidence as read-only rather than silently turning it into another editable source file. Diff tabs are their own kind of workspace too. This separation matters because working with spreadsheets often means moving between intent states: inspecting evidence, comparing versions, editing the file you actually mean to change.</p>
+
+      <p>A naive interface could flatten all of those into the same kind of tab. That would be simpler to draw and easier to misuse. XLTab keeps the distinctions visible in behavior. Evidence does not become a source document merely because you opened it. Comparison does not silently alter either side. Editable workbooks remain the places where deliberate changes happen.</p>
+
+      <h2 id="safe-endings">The end of the working set matters too</h2>
+
+      <p>A working set is not only built; it is also dismantled. At the end of a comparison, you may want to close everything to the right. After a batch review, you may want to close other tabs and keep only the one you are editing. The tab context menu supports those targeted close actions because selection is part of real work, not a cleanup chore that should require twelve repetitive decisions.</p>
+
+      <p>But speed should not outrun safety. Modified workbooks show a dirty indicator. Closing a dirty tab or the window triggers an explicit close guard. XLTab does not treat unsaved spreadsheet work as collateral damage in the quest for a tidy tab strip.</p>
+
+      <p>That balance is deliberate: make the working set easy to shape, but make destructive moments explicit.</p>
+
+      <h2 id="why-we-built-it">Why we built it this way</h2>
+
+      <p>Tabs are not a new idea. That is exactly why the details matter. People already understand the browser-like shape of the interface; what they need is for the spreadsheet-specific parts to behave correctly.</p>
+
+      <p>Spreadsheet files often share names because exports and handoffs reward repetition. They live in deeply nested folders because projects accumulate history. They are opened in batches because work arrives in sets, not isolated documents. They are compared, searched, edited, closed, reopened, and sometimes abandoned halfway through. A tab system that only works for clean filenames and three careful files is not a working-set system. It is a decoration.</p>
+
+      <p>So XLTab treats workbook identity as filename plus provenance. It keeps large sets navigable instead of pretending they will stay small. It separates evidence, comparison, and editing. It protects unsaved work. And it treats responsiveness as part of correctness, because a tab strip that freezes during a large open operation has failed at the moment it was needed most.</p>
+
+      <h2 id="back-to-final">Back to the second <code>final.xlsx</code></h2>
+
+      <p>Return to the two files. In XLTab, both are open. One is current. One is archive. You can move between them without closing either. You can search across the open set. If the real question is not “which file is this?” but “what changed?”, you can move into diff. When the answer is found, you close the tabs you no longer need — and if the one you edited is unsaved, XLTab says so before letting it disappear.</p>
+
+      <p>The files were never the same. The interface finally stops pretending they were.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../docs/workbook-workspace.html">Read the workbook tabs guide</a>
+          <a href="../docs/search-open-workbooks.html">Search across open workbooks</a>
+          <a href="folder-workspace.html">Read the Folder workspaces story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

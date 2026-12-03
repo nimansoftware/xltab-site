@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>XLTab Documentation — guides, power tools, search and workbook workflows</title>
+<meta name="description" content="Commercial-quality XLTab user documentation: getting started, tabbed workbooks, folder search, workbook diff, spreadsheet power tools, safety behavior and troubleshooting." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:title" content="XLTab Documentation — guides, power tools, search and workbook workflows" />
+<meta property="og:description" content="Commercial-quality XLTab user documentation: getting started, tabbed workbooks, folder search, workbook diff, spreadsheet power tools, safety behavior and troubleshooting." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="index.html">Home</a>
+    <a href="features.html">Features</a>
+    <a href="docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="blog.html">Blog</a>
+    <a href="release-notes.html">Release notes</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main">
+<header class="docs-hero"><div class="wrap">
+  <div class="docs-hero-copy">
+    <p class="eyebrow">Documentation</p>
+    <h1>Learn XLTab by workflow, <span class="grad">not by trial and error.</span></h1>
+    <p class="lead">Task-focused guides for searching, comparing, editing and batch-processing spreadsheets — written for the shipping XLTab 1.14.9 app, with explicit safety behavior and honest limitations.</p>
+    <div class="docs-actions">
+      <a class="btn btn-pri" href="docs/getting-started.html">Start here</a>
+      <a class="btn btn-ghost" href="#power-tools">Power tools</a>
+    </div>
+  </div>
+  <div class="docs-hero-panel" aria-label="Documentation statistics">
+    <span>17 guides</span>
+    <span>5 workflows</span>
+    <span>Updated for 1.14.9</span>
+    <span>Offline product documentation</span>
+  </div>
+</div></header>
+<div class="docs-toolbar"><div class="wrap">
+  <label class="docs-filter"><span>Filter guides</span><input type="search" placeholder="Try “combine”, “regex”, “freeze”…" data-doc-filter /></label>
+</div></div>
+<div class="wrap docs-index">
+
+      <section class="docs-section" id="getting-started">
+        <div class="docs-section-head">
+          <div><p class="eyebrow">Start</p><h2>Getting started</h2></div>
+          <p>Install, open your first workbook, understand the workspace, and learn what XLTab preserves.</p>
+        </div>
+        <div class="docs-card-grid">
+          <a class="doc-card" href="docs/getting-started.html" data-doc-card data-search="get started with xltab install xltab, open or create a workbook, save safely, and understand the offline spreadsheet model. getting started">
+            <span class="doc-card-meta"><span class="doc-kind">Start here</span><span class="doc-minutes">6 min read</span></span>
+            <b>Get started with XLTab</b>
+            <span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/workbook-workspace.html" data-doc-card data-search="workbook tabs and folder workspaces use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets. getting started">
+            <span class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">7 min read</span></span>
+            <b>Workbook tabs and folder workspaces</b>
+            <span>Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/spreadsheet-editing.html" data-doc-card data-search="spreadsheet editing and workbook fidelity what xltab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior. getting started">
+            <span class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">8 min read</span></span>
+            <b>Spreadsheet editing and workbook fidelity</b>
+            <span>What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</span>
+            <em>Read guide →</em>
+          </a>
+        </div>
+      </section>
+      <section class="docs-section" id="search-diff">
+        <div class="docs-section-head">
+          <div><p class="eyebrow">Find &amp; compare</p><h2>Search and diff</h2></div>
+          <p>Find exact cells across open or unopened files, then compare workbook versions with confidence.</p>
+        </div>
+        <div class="docs-card-grid">
+          <a class="doc-card" href="docs/search-open-workbooks.html" data-doc-card data-search="search open workbooks search every open workbook with literal or regex matching, case control, formula inclusion, cancellable replace, highlighting, per-file collapse, and fast jump behavior. search and diff">
+            <span class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span></span>
+            <b>Search open workbooks</b>
+            <span>Search every open workbook with literal or regex matching, case control, formula inclusion, cancellable replace, highlighting, per-file collapse, and fast jump behavior.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/workspace-search.html" data-doc-card data-search="search across files and folders scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence. search and diff">
+            <span class="doc-card-meta"><span class="doc-kind">Deep dive</span><span class="doc-minutes">9 min read</span></span>
+            <b>Search across files and folders</b>
+            <span>Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/workbook-diff.html" data-doc-card data-search="compare workbooks with diff compare workbook versions in a dedicated diff workspace with key alignment, column visibility/value filters, in-diff search, persistent view state, and safe copy actions. search and diff">
+            <span class="doc-card-meta"><span class="doc-kind">Deep dive</span><span class="doc-minutes">7 min read</span></span>
+            <b>Compare workbooks with Diff</b>
+            <span>Compare workbook versions in a dedicated diff workspace with key alignment, column visibility/value filters, in-diff search, persistent view state, and safe copy actions.</span>
+            <em>Read guide →</em>
+          </a>
+        </div>
+      </section>
+      <section class="docs-section" id="productivity">
+        <div class="docs-section-head">
+          <div><p class="eyebrow">Productivity</p><h2>Productivity surfaces</h2></div>
+          <p>Pin your everyday actions to the Favorites bar and jump anywhere in a workbook — including hidden columns — with Navigator.</p>
+        </div>
+        <div class="docs-card-grid">
+          <a class="doc-card" href="docs/favorites.html" data-doc-card data-search="favorites bar and customization keep your most-used actions one click away: a persistent favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full customize dialog. productivity surfaces">
+            <span class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span></span>
+            <b>Favorites bar and customization</b>
+            <span>Keep your most-used actions one click away: a persistent Favorites strip with curated defaults, palettes with custom colors, border styles, drag reorder, and a full Customize dialog.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/navigate-workbook.html" data-doc-card data-search="navigate workbooks and manage columns ctrl+g opens navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks. productivity surfaces">
+            <span class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span></span>
+            <b>Navigate workbooks and manage columns</b>
+            <span>Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks.</span>
+            <em>Read guide →</em>
+          </a>
+        </div>
+      </section>
+      <section class="docs-section" id="power-tools">
+        <div class="docs-section-head">
+          <div><p class="eyebrow">Power tools</p><h2>Power tools</h2></div>
+          <p>Commercial-grade batch operations with explicit scope, preview, cancellation, and conservative overwrite behavior.</p>
+        </div>
+        <div class="docs-card-grid">
+          <a class="doc-card" href="docs/power-tools.html" data-doc-card data-search="power tools overview understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Overview</span><span class="doc-minutes">8 min read</span></span>
+            <b>Power tools overview</b>
+            <span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/workbook-inventory-export.html" data-doc-card data-search="inventory, export, and batch conversion audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span></span>
+            <b>Inventory, export, and batch conversion</b>
+            <span>Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/compare-columns.html" data-doc-card data-search="compare columns across sheets and workbooks find overlap and extra values between two columns using real header dropdowns, rich preview statistics, sample values, and a non-destructive report workbook. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">7 min read</span></span>
+            <b>Compare columns across sheets and workbooks</b>
+            <span>Find overlap and extra values between two columns using real header dropdowns, rich preview statistics, sample values, and a non-destructive report workbook.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/combine-split.html" data-doc-card data-search="combine and split workbooks combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span></span>
+            <b>Combine and split workbooks</b>
+            <span>Combine open workbooks by copying sheets or appending rows, and split one workbook by sheet or key values into safe new outputs.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/sheet-manager.html" data-doc-card data-search="sheet manager inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">8 min read</span></span>
+            <b>Sheet manager</b>
+            <span>Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/data-cleanup.html" data-doc-card data-search="data cleanup trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">10 min read</span></span>
+            <b>Data cleanup</b>
+            <span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/merge-advanced-selection.html" data-doc-card data-search="merge rows and advanced selection merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">10 min read</span></span>
+            <b>Merge rows and advanced selection</b>
+            <span>Merge cell text without losing content, aggregate rows by keys, and target cells/rows by content, type, date, formatting, or visibility.</span>
+            <em>Read guide →</em>
+          </a><a class="doc-card" href="docs/formula-tools.html" data-doc-card data-search="formula productivity scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only. power tools">
+            <span class="doc-card-meta"><span class="doc-kind">Tool guide</span><span class="doc-minutes">9 min read</span></span>
+            <b>Formula productivity</b>
+            <span>Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only.</span>
+            <em>Read guide →</em>
+          </a>
+        </div>
+      </section>
+      <section class="docs-section" id="reference">
+        <div class="docs-section-head">
+          <div><p class="eyebrow">Reference</p><h2>Reference and troubleshooting</h2></div>
+          <p>Keyboard access, safety behavior, support boundaries, and practical fixes for common issues.</p>
+        </div>
+        <div class="docs-card-grid">
+          <a class="doc-card" href="docs/reference-troubleshooting.html" data-doc-card data-search="keyboard access, safety, and troubleshooting keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected. reference and troubleshooting">
+            <span class="doc-card-meta"><span class="doc-kind">Reference</span><span class="doc-minutes">8 min read</span></span>
+            <b>Keyboard access, safety, and troubleshooting</b>
+            <span>Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected.</span>
+            <em>Read guide →</em>
+          </a>
+        </div>
+      </section>
+<section class="docs-section docs-all"><div class="docs-section-head"><div><p class="eyebrow">Index</p><h2>Every guide</h2></div><p>Use this compact index when you already know the feature name.</p></div><ul class="docs-link-list"><li><a href="docs/getting-started.html">Get started with XLTab</a></li><li><a href="docs/workbook-workspace.html">Workbook tabs and folder workspaces</a></li><li><a href="docs/spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a></li><li><a href="docs/search-open-workbooks.html">Search open workbooks</a></li><li><a href="docs/workspace-search.html">Search across files and folders</a></li><li><a href="docs/workbook-diff.html">Compare workbooks with Diff</a></li><li><a href="docs/favorites.html">Favorites bar and customization</a></li><li><a href="docs/navigate-workbook.html">Navigate workbooks and manage columns</a></li><li><a href="docs/power-tools.html">Power tools overview</a></li><li><a href="docs/workbook-inventory-export.html">Inventory, export, and batch conversion</a></li><li><a href="docs/compare-columns.html">Compare columns across sheets and workbooks</a></li><li><a href="docs/combine-split.html">Combine and split workbooks</a></li><li><a href="docs/sheet-manager.html">Sheet manager</a></li><li><a href="docs/data-cleanup.html">Data cleanup</a></li><li><a href="docs/merge-advanced-selection.html">Merge rows and advanced selection</a></li><li><a href="docs/formula-tools.html">Formula productivity</a></li><li><a href="docs/reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a></li></ul></section>
+</div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="index.html">Home</a> · <a href="features.html">Features</a> · <a href="docs.html">Documentation</a> · <a href="blog.html">Blog</a> · <a href="release-notes.html">Release notes</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="assets/site.js?v=20261130-1"></script>
+</body>
+</html>

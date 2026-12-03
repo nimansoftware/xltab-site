@@ -1,0 +1,57 @@
+import { readdirSync, readFileSync } from 'fs'
+import { join } from 'path'
+
+const implementationTerms = [
+  ['Electron', 'application framework implementation detail'],
+  ['Univer', 'spreadsheet engine implementation detail'],
+  ['SheetJS', 'spreadsheet library implementation detail'],
+  ['CDP', 'debugging protocol implementation detail'],
+  ['ffmpeg', 'recording implementation detail'],
+  ['store injection', 'test implementation detail'],
+  ['test API', 'test implementation detail'],
+  ['main process', 'application architecture implementation detail'],
+  ['renderer', 'application architecture implementation detail'],
+  ['snapshot pipeline', 'internal data-loading implementation detail'],
+  ['materializ', 'internal data-loading implementation detail'],
+  ['lazy mounting', 'internal rendering implementation detail'],
+  ['lazy-mount', 'internal rendering implementation detail'],
+  ['debugging port', 'test implementation detail'],
+  ['snapshotRef', 'internal state implementation detail'],
+  ['inactive endpoint', 'internal state wording'],
+  ['inactive workbook', 'internal state wording'],
+]
+
+const files = []
+function addDir(dir, pattern) {
+  for (const name of readdirSync(dir)) {
+    if (pattern.test(name)) files.push(join(dir, name))
+  }
+}
+addDir('.', /^[^.]+\.html$/)
+addDir('blog', /\.html$/)
+addDir('docs', /\.html$/)
+addDir('docs-content', /\.mjs$/)
+
+const failures = []
+for (const file of files) {
+  const text = readFileSync(file, 'utf8')
+  const lines = text.split('\n')
+  for (const [term, reason] of implementationTerms) {
+    const needle = term.toLowerCase()
+    lines.forEach((line, index) => {
+      if (line.toLowerCase().includes(needle)) {
+        failures.push({ file, line: index + 1, term, reason, excerpt: line.trim().slice(0, 180) })
+      }
+    })
+  }
+}
+
+if (failures.length) {
+  console.error('Customer-facing copy contains implementation-internal wording:')
+  for (const failure of failures) {
+    console.error(`${failure.file}:${failure.line} — ${failure.term} (${failure.reason})`)
+    console.error(`  ${failure.excerpt}`)
+  }
+  process.exit(1)
+}
+console.log(`copy validation passed across ${files.length} files`)

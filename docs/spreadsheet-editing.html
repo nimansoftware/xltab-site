@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Spreadsheet editing and workbook fidelity — XLTab Documentation</title>
+<meta name="description" content="What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/spreadsheet-editing.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Spreadsheet editing and workbook fidelity — XLTab Documentation" />
+<meta property="og:description" content="What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/spreadsheet-editing.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="on" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://xltab.nimansoftware.com/docs.html#getting-started"},{"@type":"ListItem","position":3,"name":"Spreadsheet editing and workbook fidelity","item":"https://xltab.nimansoftware.com/docs/spreadsheet-editing.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#getting-started">Getting started</a><span>/</span><b>Spreadsheet editing and workbook fidelity</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Spreadsheet editing and workbook fidelity</h1>
+        <p class="lead">What XLTab displays and preserves: formulas, formatting, filters, freeze panes, comments, images, merges, hidden rows, and save behavior.</p>
+      </header>
+      <p class="doc-intro">XLTab is not a full Excel replacement, but it is a high-fidelity workspace for everyday data work. Understanding exactly what is supported helps you choose the right tool for each workbook.</p>
+<h2 id="supported">Supported everyday workbook features</h2>
+<table class="doc-table"><thead><tr><th>Area</th><th>What you can expect</th></tr></thead><tbody>
+<tr><td>Cells and styles</td><td>Values, number formats, fonts, fills, borders, alignment, merged cells, and common worksheet layout fidelity.</td></tr>
+<tr><td>Formulas</td><td>Formula display and cached results for normal workbook use. Formula productivity tools can scan and inspect many formulas.</td></tr>
+<tr><td>Filters and sorting</td><td>Excel-like filter controls, sorting, validation-oriented worksheet behavior, and hidden-row visibility handling.</td></tr>
+<tr><td>Freeze panes</td><td>Freeze rows and columns from the ribbon Freeze menu; batch freeze/unfreeze is also available in Sheet manager.</td></tr>
+<tr><td>Comments</td><td>Threaded worksheet comments with author and timestamp context where present in the file.</td></tr>
+<tr><td>Images</td><td>Embedded worksheet images appear in place and are preserved when supported workbooks are saved and reopened.</td></tr>
+<tr><td>Hidden rows/sheets</td><td>Hidden state is respected; tools that interact with hidden rows or sheets document their exact behavior.</td></tr>
+</tbody></table>
+<figure class="doc-media frame"><img src="../assets/p/comments.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Workbook with threaded comments visible in XLTab" /><figcaption>Threaded comments retain collaborative context inside supported workbooks.</figcaption></figure>
+<h2 id="comments-images">Comments and embedded images</h2>
+<p>Modern threaded comments retain authors, timestamps, replies, and resolved state where present in the file. Use the comment panel or cell comment control to add, edit, reply to, resolve, or delete comments in editable workbooks. Legacy notes remain available instead of being dropped silently.</p>
+<p>Embedded PNG/JPEG worksheet images appear in place and scroll/zoom with the sheet. They are preserved when supported workbooks are saved and reopened. Images are visual worksheet content, not independently editable objects in XLTab.</p>
+<figure class="doc-media frame"><img src="../assets/p/images.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Embedded worksheet image rendered inside XLTab" /><figcaption>Embedded worksheet images remain anchored in the workbook canvas.</figcaption></figure>
+<h2 id="create-calculate">Create, edit, and calculate</h2>
+<p>Use <b>New</b> or <b>Ctrl+N</b> for a blank workbook. Edit cells directly and use the formula bar for formula entry. Common functions and cross-sheet references recalculate as you edit; formulas are stored as standard Excel formulas in saved xlsx files. Use <b>Ctrl+S</b> to save the active workbook.</p>
+<h2 id="editing-model">Editing model</h2>
+<p>XLTab edits standard workbook files locally. Use <b>Ctrl+S</b> or the Save command for the active workbook. The titlebar Save command is intentionally scoped to the active file rather than silently writing every open workbook.</p>
+<h2 id="filtering">Filtering, sorting, and hidden rows</h2>
+<p>Worksheet filter controls follow familiar spreadsheet behavior. When a search or jump targets a row hidden by filtering, XLTab can reveal it where workbook permissions allow. Read-only evidence views do not silently mutate worksheet state.</p>
+<h2 id="limits">Important limits</h2>
+<p>XLTab does not execute macros/VBA and does not claim perfect pivot table, chart, Power Query, printing, or legacy binary <code>.xls</code> editing parity. Unsupported or risky structures are treated conservatively in power tools rather than guessed.</p>
+<div class="callout"><b>Rule of thumb.</b> If the workbook is primarily data, formulas, formatting, comments, and images, XLTab is designed for it. If the workbook depends on pivots, macros, or complex chart behavior, use XLTab alongside Excel for search, comparison, and batch preparation.</div>
+<h2 id="next">Where to go next</h2>
+<p>Use <a href="formula-tools.html">Formula productivity</a> to inspect formula errors and dependencies, or <a href="data-cleanup.html">Data cleanup</a> for controlled batch edits.</p>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="getting-started.html"><b>Get started with XLTab</b><span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span></a><a href="formula-tools.html"><b>Formula productivity</b><span>Scan formula errors and dependencies, exact-copy formulas, convert formulas to or from text, and calculate visible cells only.</span></a><a href="reference-troubleshooting.html"><b>Keyboard access, safety, and troubleshooting</b><span>Keyboard interaction expectations, destructive-action behavior, format limitations, and what to do when search or workbook operations do not behave as expected.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <a href="workbook-workspace.html">← Workbook tabs and folder workspaces</a>
+        <span></span>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#supported">Supported everyday workbook features</a><a href="#comments-images">Comments and embedded images</a><a href="#create-calculate">Create, edit, and calculate</a><a href="#editing-model">Editing model</a><a href="#filtering">Filtering, sorting, and hidden rows</a><a href="#limits">Important limits</a><a href="#next">Where to go next</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

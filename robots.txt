@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xltab.nimansoftware.com/sitemap.xml

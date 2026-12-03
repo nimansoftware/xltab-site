@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>XLTab Features — Root-folder search, tabs, diff, formulas</title>
+<meta name="description" content="Search spreadsheets under any root folder without opening them. Preview matches, jump to exact cells, edit in tabs, diff workbooks, and use offline power tools." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/features.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta property="og:title" content="XLTab features — search before you open" />
+<meta property="og:description" content="Root-folder spreadsheet search, tabbed editing, workbook diff, filters, formulas and offline power tools." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/features.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="assets/site.css?v=20261203-1" />
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="index.html">Home</a>
+    <a href="features.html" class="on" aria-current="page">Features</a>
+    <a href="docs.html">Documentation</a>
+    <a href="blog.html">Blog</a>
+    <a href="release-notes.html">Release notes</a>
+    <a href="index.html#faq">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<div class="subnav"><div class="wrap">
+  <a href="#workspace-search">Root-folder search</a>
+  <a href="#open-search">Open-workbook search</a>
+  <a href="#diff">Diff</a>
+  <a href="#folder">Folder workspaces</a>
+  <a href="#filter">Filter &amp; sort</a>
+  <a href="#formulas">Create &amp; calculate</a>
+  <a href="#productivity">Favorites &amp; Navigator</a>
+  <a href="#power-tools">Power tools</a>
+  <a href="#honest-limits">Limits</a>
+</div></div>
+
+<main id="main" class="wrap">
+
+<header class="hero" style="padding-bottom:20px">
+  <p class="eyebrow">Features</p>
+  <h1>Search first. <span class="grad">Open exactly what you need.</span></h1>
+  <p class="lead">Every capability below is in the shipping app — no roadmap promises. Start blank with <b>New</b> or <b>Ctrl+N</b>, open existing spreadsheets as tabs, or scan an entire root folder before opening anything at all.</p>
+  <div class="hero-cta" style="margin-top:24px">
+    <a class="cta-win" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV"><img class="badge-store" src="assets/ms-badge.svg" alt="Get it from Microsoft" width="190" height="52" /></a>
+    <a class="more" href="#workspace-search">Start with root-folder search →</a>
+    <a class="more" href="docs.html">Read the documentation →</a>
+  </div>
+</header>
+
+<section id="workspace-search" class="feat">
+  <div class="row">
+    <div class="copy">
+      <p class="num">01 · Workspace search</p>
+      <h2>Search a root folder without opening a single workbook</h2>
+      <p class="lead">Choose <b>Tools → Search across files…</b>, paste or browse to any root folder or spreadsheet file, and scan everything beneath it. You do not need to open a folder workspace first.</p>
+      <ul>
+        <li><b>Independent root path</b> — paste a path, browse for a folder, use a recent root, or reuse the current workspace root.</li>
+        <li><b>Useful search controls</b> — query text, values or formula fragments; optional case-sensitive and regex modes; file patterns such as <code>*.xlsx; reports/**</code>.</li>
+        <li><b>Stays responsive</b> — progress, partial results and cancellation remain available across hundreds of files.</li>
+        <li><b>Grouped evidence</b> — collapsible folder hierarchy, per-file and per-sheet counts, cell references, formula markers and highlighted matched text.</li>
+        <li><b>Preview before opening</b> — inline row context keeps the real header row visible and highlights the hit cell.</li>
+        <li><b>Open only the answer</b> — clicking a hit opens a read-only evidence view at the exact sheet and cell, without hijacking a workbook you are editing. Open the editable workbook explicitly when you intend to change it.</li>
+        <li><b>Fast refinement</b> — unchanged files can be reused when narrowing a search, and results can be exported as an xlsx evidence file.</li>
+      </ul>
+    </div>
+    <div class="media-stack">
+      <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/workspace-search-poster.png" aria-label="XLTab workspace search loop: enter a root folder and query, grouped results stream in, and a read-only evidence view opens at the exact matching cell">
+      <source src="assets/v/workspace-search-loop.webm" type="video/webm" />
+      <source src="assets/v/workspace-search-loop.mp4" type="video/mp4" />
+    </video></figure>
+      <figure class="frame"><img src="assets/p/workspace-search.png" width="1400" height="900" loading="lazy" decoding="async" alt="Workspace search results grouped by file and sheet, with inline row previews and a read-only evidence view at the matching cell" /></figure>
+    </div>
+  </div>
+</section>
+
+<section id="open-search" class="feat">
+  <div class="row flip">
+    <div class="copy">
+      <p class="num">02 · Open-workbook search</p>
+      <h2>Search every open workbook at once</h2>
+      <p class="lead">The top search bar is deliberately separate: it searches the workbooks you already have open after you press Enter, so typing stays fast even in large files. Use workspace search for unopened files; use open-workbook search for the tabs in front of you.</p>
+      <ul>
+        <li>Results group by workbook and sheet, then jump to the exact tab, sheet and cell.</li>
+        <li>Matched text is visibly highlighted in literal, case-sensitive, and regex modes.</li>
+        <li>Noisy workbook groups can be collapsed while retaining their match counts.</li>
+        <li>Per-sheet hit badges keep the compact result hierarchy scannable.</li>
+        <li>Regex, case-sensitive and formula-text modes are available.</li>
+        <li>Cross-workbook replace is available directly from the results panel, with visible progress and cancellation for large replacements.</li>
+        <li>Very broad searches still count every match while the detailed match list stays manageable, so the app remains responsive.</li>
+      </ul>
+    </div>
+    <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/open-workbook-search-poster.png" aria-label="XLTab open-workbook search loop: type an exact query, review grouped hits, and jump to the highlighted matching cell">
+      <source src="assets/v/open-workbook-search-loop.webm" type="video/webm" />
+      <source src="assets/v/open-workbook-search-loop.mp4" type="video/mp4" />
+    </video></figure>
+  </div>
+</section>
+
+<section id="diff" class="feat">
+  <div class="row">
+    <div class="copy">
+      <p class="num">03 · Workbook diff</p>
+      <h2>Compare workbook versions in a dedicated diff workspace</h2>
+      <p class="lead">Pick workbook versions and XLTab compares them in a dedicated workspace: sheets matched by name, rows aligned by automatic or manual keys, synchronized side-by-side scrolling, sheet summaries, row filters, next/previous navigation, and a detailed cell inspector.</p>
+      <ul>
+        <li>Compare values or formula text, tune numeric tolerance, and hide or include unimportant differences.</li>
+        <li>Choose workbooks open in background tabs for comparison — XLTab loads what it needs automatically without making you activate each tab first.</li>
+        <li>Ignore noisy columns such as timestamps without editing either source workbook.</li>
+        <li>Navigate directly to differing cells using F7-style next/previous controls, in-diff search, column focus, and an overview map.</li>
+        <li>Use per-column visibility and value filters in the diff view; each compared sheet keeps its own scroll position, focus, filters, and visibility choices when you switch away and back.</li>
+        <li>Use explicit cell/row copy actions only when you intentionally want to reconcile one live workbook into the other.</li>
+      </ul>
+    </div>
+    <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/workbook-diff-poster.png" aria-label="XLTab workbook diff loop: inspect aligned differences, filter to changed rows, search within the comparison, and inspect a cell-level change">
+      <source src="assets/v/workbook-diff-loop.webm" type="video/webm" />
+      <source src="assets/v/workbook-diff-loop.mp4" type="video/mp4" />
+    </video></figure>
+  </div>
+</section>
+
+<section id="comments" class="feat">
+  <div class="row">
+    <div class="copy">
+      <p class="num">03a · Comments and embedded images</p>
+      <h2>Keep collaborative context and visual evidence inside the workbook</h2>
+      <p class="lead">XLTab shows modern threaded comments with authors, timestamps, replies and resolved state. Embedded PNG/JPEG worksheet images appear in place and are preserved when the workbook is saved.</p>
+      <ul>
+        <li>Add, edit, reply to, resolve and delete comments in the native comment panel.</li>
+        <li>Legacy notes remain available instead of being dropped.</li>
+        <li>Receipts, screenshots and other embedded worksheet images scroll and zoom with the sheet.</li>
+      </ul>
+    </div>
+    <div class="media-stack">
+      <figure class="frame"><img src="assets/p/comments.png" width="1920" height="1080" loading="lazy" decoding="async" alt="XLTab threaded comment popup and management panel showing authors, timestamps and replies" /></figure>
+      <figure class="frame"><img src="assets/p/images.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Embedded receipt screenshot rendered inside an XLTab worksheet" /></figure>
+    </div>
+  </div>
+</section>
+
+<section id="folder" class="feat">
+  <div class="row flip">
+    <div class="copy">
+      <p class="num">04 · Folder workspaces</p>
+      <h2>Open a folder when you want a working set</h2>
+      <p class="lead">Point XLTab at a folder and it scans the folder and its subfolders for spreadsheets — preserving your directory structure in a sidebar tree, skipping Excel lock files and non-spreadsheets. Open files only when clicked, or open them all as tabs at once.</p>
+      <ul>
+        <li>Use a folder workspace when you will browse, compare or edit a related set of files.</li>
+        <li>Filter the folder tree by filename while preserving parent context, so deeply nested matches remain easy to distinguish.</li>
+        <li>When many workbooks are open, the tab overflow menu includes a quick filter and Enter activates the first match.</li>
+        <li>Use <b>Search across files…</b> instead when you only need to find answers without opening the set.</li>
+        <li>The two workflows complement each other: workspace search can reuse the current workspace root.</li>
+      </ul>
+    </div>
+    <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/folder-workspace-poster.png" aria-label="XLTab folder workspace loop: browse a nested spreadsheet tree, filter files, and open the selected workbook as a tab">
+      <source src="assets/v/folder-workspace-loop.webm" type="video/webm" />
+      <source src="assets/v/folder-workspace-loop.mp4" type="video/mp4" />
+    </video></figure>
+  </div>
+</section>
+
+<section id="filter" class="feat">
+  <div class="row">
+    <div class="copy">
+      <p class="num">05 · Everyday essentials</p>
+      <h2>Filter, sort, validate — like you expect</h2>
+      <p class="lead">Column filter dropdowns work the way you know from Excel, and files that already have autofilters open with them active — and keep them when saved. Sorting, conditional formatting, data validation dropdowns, freeze panes, merged cells, number formats and styles are included.</p>
+      <ul>
+        <li>Autofilters remain in place when files are saved and reopened.</li>
+        <li>Conditional formatting and data validation are preserved.</li>
+        <li>Search hits hidden by saved Excel filters are revealed when you jump to them.</li>
+      </ul>
+    </div>
+    <figure class="frame"><img src="assets/p/filter.png" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab column filter dropdowns filtering rows" /></figure>
+  </div>
+</section>
+
+<section id="formulas" class="feat">
+  <div class="row flip">
+    <div class="copy">
+      <p class="num">06 · Create &amp; calculate</p>
+      <h2>Start blank, edit immediately, save as xlsx</h2>
+      <p class="lead">Click <b>New</b> or press <b>Ctrl+N</b> to create a blank workbook with a ready-to-edit Sheet1. Save chooses the destination and writes a standard .xlsx file. Existing workbooks open as editable tabs with live formula recalculation.</p>
+      <ul>
+        <li>SUM, VLOOKUP, XLOOKUP, SUMIFS, INDEX/MATCH, IF chains and cross-sheet references recalculate as you edit.</li>
+        <li>Formulas are stored as standard Excel formulas, including modern-function preservation.</li>
+        <li>Formatting, merged cells, freeze panes, number formats and sheet structure are preserved when files are saved and reopened.</li>
+      </ul>
+    </div>
+    <figure class="frame"><img src="assets/p/hero.png" width="1920" height="1080" loading="lazy" decoding="async" alt="XLTab workbook canvas with the New button, tab strip, formula controls and spreadsheet data visible" /></figure>
+  </div>
+</section>
+
+<section id="productivity" class="feat">
+  <div class="sec-head center">
+    <p class="eyebrow">Productivity</p>
+    <h2>Favorites and Navigator — your actions, your map</h2>
+    <p class="lead">Two surfaces remove everyday friction: a persistent Favorites bar keeps the actions you actually use one click away, and Navigator (<b>Ctrl+G</b>) jumps anywhere in a workbook — including hiding and showing columns on sheets too wide to scroll.</p>
+  </div>
+  <div class="moregrid">
+    <div class="morecell"><b>Favorites bar</b><span>A persistent strip of your most-used actions — bold/italic/underline, sort, filter, freeze, save, power tools. Customizable via the ✎ dialog, reorderable by drag, remembered across sessions. <a href="docs/favorites.html">Guide →</a></span></div>
+    <div class="morecell"><b>Colors &amp; borders</b><span>Fill and font palettes with a native custom-color picker and last-used memory; border quick-menus with position presets plus Thin/Medium/Thick and line-color options. <a href="docs/favorites.html">Guide →</a></span></div>
+    <div class="morecell"><b>Navigator</b><span>Ctrl+G opens a jump dialog: go to <code>Sales!B25</code> or <code>C5:C10</code>, or browse sheets, Excel tables, and populated sections with a live filter. <a href="docs/navigate-workbook.html">Guide →</a></span></div>
+    <div class="morecell"><b>Column management</b><span>The Navigator Columns tab lists every column with its header and hidden badge — search, check several, then Hide selected, Show all, or Show selected. Cross-workbook targeting flags incompatible headers before anything changes. <a href="docs/navigate-workbook.html">Guide →</a></span></div>
+    <div class="morecell"><b>Workspace layout control</b><span>Drag sidebar resize handles, collapse panels to rails, use focus mode to maximize content, and auto-fit worksheet columns without blowing up wide outliers.</span></div>
+  </div>
+  <figure class="frame"><img src="assets/p/favorites-palette.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab favorites bar with the fill-color palette open showing curated swatches and a custom color option" /></figure>
+  <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/navigator-columns-poster.png" aria-label="XLTab Navigator columns loop: inspect wide-workbook columns, search them, select targets, and hide matching columns across compatible sheets">
+      <source src="assets/v/navigator-columns-loop.webm" type="video/webm" />
+      <source src="assets/v/navigator-columns-loop.mp4" type="video/mp4" />
+    </video></figure>
+</section>
+
+<section id="power-tools" class="feat">
+  <div class="sec-head center">
+    <p class="eyebrow">Power tools</p>
+    <h2>Batch spreadsheet work, without the cluttered ribbon</h2>
+    <p class="lead">One Tools dialog keeps advanced operations simple and workflow-ordered: search, compare, duplicates, export, sheet management, and cleanup lead the list; configure, inspect a representative preview, then apply. Large changes show progress, can be cancelled, and leave XLTab responsive while they work. Sheet selections stay as you left them when you close and reopen Tools before quitting XLTab. Folder batch operations skip existing outputs by default and never overwrite source files. The <a href="docs/power-tools.html">power-tools documentation</a> covers every option and safety behavior in detail.</p>
+  </div>
+  <figure class="frame" style="margin:0 0 22px"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/power-tools-preview-poster.png" aria-label="XLTab power tools loop: configure data cleanup, inspect representative before-and-after preview rows, and apply safely">
+      <source src="assets/v/power-tools-preview-loop.webm" type="video/webm" />
+      <source src="assets/v/power-tools-preview-loop.mp4" type="video/mp4" />
+    </video></figure>
+  <div class="moregrid">
+    <div class="morecell"><b>Compare columns</b><span>Pick real header-backed columns across two sheets or open workbooks. Preview overlap, extras in both directions with samples, per-side distinct/blank/type statistics, then open a non-destructive report workbook. <a href="docs/compare-columns.html">Guide →</a></span></div>
+    <div class="morecell"><b>Combine &amp; split workbooks</b><span>Copy sheets into one workbook, merge same-named sheets, append rows with optional source provenance, split one file per sheet, or split rows by key into sheets/files. <a href="docs/combine-split.html">Guide →</a></span></div>
+    <div class="morecell"><b>Batch sheet manager</b><span>Rename, sort, copy, hide/unhide, freeze, index, and delete blank or hidden sheets across selected sheets or workbooks — with explicit confirmation for destructive actions. <a href="docs/sheet-manager.html">Guide →</a></span></div>
+    <div class="morecell"><b>Data cleanup</b><span>Trim whitespace, change case, add prefixes/suffixes, remove or extract text, convert text to numbers/dates, fill blanks, split delimited cells, remove leading zeros, change signs, and round numbers. <a href="docs/data-cleanup.html">Guide →</a></span></div>
+    <div class="morecell"><b>Merge without losing data</b><span>Merge rows, columns, or whole ranges using delimiters, keep first/all/unique values, and combine rows by key with concat, first/last, count, sum, min, or max aggregations. <a href="docs/merge-advanced-selection.html">Guide →</a></span></div>
+    <div class="morecell"><b>Advanced selection</b><span>Select blank, nonblank, formula, error, merged, formatted, max/min, or every-Nth cells; isolate matching rows and copy visible cells only. <a href="docs/merge-advanced-selection.html">Guide →</a></span></div>
+    <div class="morecell"><b>Formula productivity</b><span>Scan for cached formula errors and broken references, jump to problem cells, inspect direct precedents/dependents, exact-copy formulas without adjustment, convert formulas to/from text, and calculate visible cells only. <a href="docs/formula-tools.html">Guide →</a></span></div>
+    <div class="morecell"><b>Import, export &amp; conversion</b><span>Export selected ranges as CSV/xlsx, export sheets as CSV, and batch-convert folder workspace files while preserving source files and reporting per-file results. <a href="docs/workbook-inventory-export.html">Guide →</a></span></div>
+    <div class="morecell"><b>Conservative by design</b><span>Unsupported formula constructs, overwrite risks, merged-cell conflicts, hidden sheets, macro-bearing files, and stale previews are surfaced explicitly instead of silently guessed.</span></div>
+  </div>
+  <figure class="frame" style="margin:28px 0 0"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/batch-combine-poster.png" aria-label="XLTab batch combine loop: select regional order workbooks, preview the append plan with provenance, and open the combined workbook">
+      <source src="assets/v/batch-combine-loop.webm" type="video/webm" />
+      <source src="assets/v/batch-combine-loop.mp4" type="video/mp4" />
+    </video></figure>
+</section>
+
+<section id="honest-limits" class="center feat">
+  <div class="band">
+    <p class="eyebrow">Honest limits</p>
+    <h2>What XLTab doesn't do</h2>
+    <p class="lead" style="margin:14px auto 0">Pivot tables, charts, macros/VBA, Power Query, printing, and dependable legacy binary .xls editing. Workspace search can scan .xls content, but convert those files to .xlsx when you need to edit them. If your workbooks are data + formulas + formatting, XLTab is home. If they run on pivots and macros, use it alongside Excel — as the layer that searches and compares across everything.</p>
+  </div>
+</section>
+
+<section class="center">
+  <div class="band">
+    <h2>Free. Offline. Two minutes to install.</h2>
+    <p style="margin:18px 0 4px"><a class="cta-win" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV"><img class="badge-store" src="assets/ms-badge.svg" alt="Get it from Microsoft" width="190" height="52" /></a></p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="index.html">Home</a> · <a href="docs.html">Documentation</a> · <a href="blog.html">Blog</a> · <a href="release-notes.html">Release notes</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="assets/site.js?v=20261130-1"></script>
+</body>
+</html>

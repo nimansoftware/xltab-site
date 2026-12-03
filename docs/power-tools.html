@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Power tools overview — XLTab Documentation</title>
+<meta name="description" content="Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/docs/power-tools.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Power tools overview — XLTab Documentation" />
+<meta property="og:description" content="Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/docs/power-tools.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xltab.nimansoftware.com/assets/og.png" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261203-1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html" class="on" aria-current="page">Documentation</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+<main id="main" class="doc-main wrap">
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <a class="doc-back" href="../docs.html">← Documentation home</a>
+      <div class="doc-side-group">
+    <span>Getting started</span>
+    <a class="" href="getting-started.html">Get started with XLTab</a><a class="" href="workbook-workspace.html">Workbook tabs and folder workspaces</a><a class="" href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity</a>
+  </div><div class="doc-side-group">
+    <span>Search and diff</span>
+    <a class="" href="search-open-workbooks.html">Search open workbooks</a><a class="" href="workspace-search.html">Search across files and folders</a><a class="" href="workbook-diff.html">Compare workbooks with Diff</a>
+  </div><div class="doc-side-group">
+    <span>Productivity surfaces</span>
+    <a class="" href="favorites.html">Favorites bar and customization</a><a class="" href="navigate-workbook.html">Navigate workbooks and manage columns</a>
+  </div><div class="doc-side-group">
+    <span>Power tools</span>
+    <a class="on" href="power-tools.html">Power tools overview</a><a class="" href="workbook-inventory-export.html">Inventory, export, and batch conversion</a><a class="" href="compare-columns.html">Compare columns across sheets and workbooks</a><a class="" href="combine-split.html">Combine and split workbooks</a><a class="" href="sheet-manager.html">Sheet manager</a><a class="" href="data-cleanup.html">Data cleanup</a><a class="" href="merge-advanced-selection.html">Merge rows and advanced selection</a><a class="" href="formula-tools.html">Formula productivity</a>
+  </div><div class="doc-side-group">
+    <span>Reference and troubleshooting</span>
+    <a class="" href="reference-troubleshooting.html">Keyboard access, safety, and troubleshooting</a>
+  </div>
+    </aside>
+    <article class="doc-article">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Power tools","item":"https://xltab.nimansoftware.com/docs.html#power-tools"},{"@type":"ListItem","position":3,"name":"Power tools overview","item":"https://xltab.nimansoftware.com/docs/power-tools.html"}]}</script>
+      <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#power-tools">Power tools</a><span>/</span><b>Power tools overview</b></nav>
+      <header class="doc-topic-head">
+        <div class="doc-card-meta"><span class="doc-kind">Overview</span><span class="doc-minutes">8 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <h1>Power tools overview</h1>
+        <p class="lead">Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</p>
+      </header>
+      <p class="doc-intro">Power tools are controlled batch operations. They are built around a consistent contract: choose a tool, choose its scope, configure options, preview what will happen, then apply with visible progress and a clear result summary.</p>
+<figure class="doc-media frame"><img src="../assets/p/power-tools.webp" width="1400" height="757" loading="lazy" decoding="async" alt="XLTab Tools dialog showing searchable power-tool list and scope selection" /><figcaption>The Tools dialog is searchable and always shows the operation scope before preview.</figcaption></figure>
+<p>The tool list is ordered by common workflow: Search across files, Compare columns, Duplicate rows, Export sheets as CSV, Sheet manager, and Data cleanup appear first; the remaining specialized tools follow. The search field remains the fastest way to jump directly to any tool. When a tool offers sheet checkboxes, XLTab remembers those selections if you close and reopen Tools before quitting XLTab; they are not persisted after the app closes.</p>
+<h2 id="workflow">The standard workflow</h2>
+<ol class="steps">
+<li>Open <b>Tools</b> from the titlebar.</li>
+<li>Choose an operation from the list or search for it by name.</li>
+<li>Review the operation description and its destructive/non-destructive label.</li>
+<li>Choose the available scope: active workbook, all open workbooks, selected range, current sheet, or folder workspace depending on the tool.</li>
+<li>Configure options and choose <b>Preview</b>.</li>
+<li>Inspect the preview summary and affected files/sheets/ranges.</li>
+<li>Apply only when the preview matches your intent.</li>
+</ol>
+<h2 id="preview">Why preview matters</h2>
+<p>Preview is not a decorative step. It calculates the operation plan before writes occur. Use it to catch wrong scopes, missing selections, incompatible worksheets, unexpected counts, or output naming problems. If preview cannot produce a meaningful plan, XLTab reports validation or capability errors instead of applying partial guesses.</p>
+<h2 id="scope">Scopes</h2>
+<table class="doc-table"><thead><tr><th>Scope</th><th>Meaning</th><th>Typical tools</th></tr></thead><tbody>
+<tr><td>Selected range</td><td>The current selection in the active sheet.</td><td>Data cleanup, export selected range, advanced selection follow-up.</td></tr>
+<tr><td>Current sheet</td><td>The populated range of the active worksheet.</td><td>Data cleanup, formula tools, merge rows.</td></tr>
+<tr><td>Active workbook</td><td>All relevant sheets in the currently active workbook.</td><td>Inventory, export, sheet manager, formula scan.</td></tr>
+<tr><td>All open workbooks</td><td>The explicit batch of open workbook tabs; sheet checkboxes can narrow participating sheets where the tool exposes them.</td><td>Sheet manager, data cleanup, formula scan, and combine operations.</td></tr>
+<tr><td>Folder workspace</td><td>Files in the currently opened folder workspace.</td><td>Batch conversion and combine-oriented workflows.</td></tr>
+<tr><td>Open workbook comparison</td><td>Two independent workbook, sheet, and column selections chosen inside the tool.</td><td>Compare columns.</td></tr>
+</tbody></table>
+<h2 id="safety">Safety model</h2>
+<ul class="check-list">
+<li>Batch outputs never overwrite source files. If output files already exist, the optional overwrite checkbox applies only to those outputs — never to inputs.</li>
+<li>Tools declare whether they are destructive or non-destructive.</li>
+<li>Row and worksheet deletion-style operations show a stronger confirmation treatment.</li>
+<li>Progress remains visible for batch operations and cancellation is honored promptly.</li>
+<li>Large workbook changes are applied in manageable batches so typing, scrolling, tab switching, and cancellation controls stay available while the tool works.</li>
+<li>Cancellation rolls back completed change batches where XLTab can do so reliably; when complete rollback is not guaranteed, the result message says what happened instead of implying the operation was atomic.</li>
+<li>Result summaries surface successes, warnings, skips, and failures rather than reporting a blanket success.</li>
+</ul>
+<figure class="doc-media frame"><img src="../assets/p/power-tools-detail.webp" width="1400" height="859" loading="lazy" decoding="async" alt="Detailed power tool configuration with scope and operation options" /><figcaption>Each tool exposes only relevant options and explains what the selected action will do.</figcaption></figure>
+<h2 id="outputs">Output behavior</h2>
+<p>Operations that produce files create new outputs with explicit names rather than replacing inputs. CSV-oriented operations write values; they do not preserve workbook-only structure such as formatting, comments, multiple sheets in one file, or embedded images. Operations that edit the active workbook use the current workbook as the target and remain subject to the normal save/dirty-tab workflow.</p>
+<h2 id="tool-index">Tool index</h2>
+<table class="doc-table"><thead><tr><th>Tool</th><th>Use it for</th><th>Guide</th></tr></thead><tbody>
+<tr><td>Workbook inventory</td><td>Read-only audit of sheets, usage, formulas, merges, and hidden state.</td><td><a href="workbook-inventory-export.html">Inventory & export</a></td></tr>
+<tr><td>Export selected range</td><td>CSV values or a new xlsx containing just the selection.</td><td><a href="workbook-inventory-export.html">Inventory & export</a></td></tr>
+<tr><td>Compare columns</td><td>Review overlap and extras across sheets or open workbooks with per-side statistics.</td><td><a href="compare-columns.html">Compare columns</a></td></tr>
+<tr><td>Export sheets as CSV</td><td>One CSV per worksheet in the active workbook.</td><td><a href="workbook-inventory-export.html">Inventory & export</a></td></tr>
+<tr><td>Batch convert files</td><td>Convert folder workspace files to xlsx or CSV without overwriting sources.</td><td><a href="workbook-inventory-export.html">Inventory & export</a></td></tr>
+<tr><td>Combine workbooks</td><td>Copy sheets or append compatible rows into a combined output.</td><td><a href="combine-split.html">Combine & split</a></td></tr>
+<tr><td>Split workbook</td><td>One file/sheet per sheet or split rows by key.</td><td><a href="combine-split.html">Combine & split</a></td></tr>
+<tr><td>Sheet manager</td><td>Inventory, sort, rename, copy, hide, delete blank/hidden sheets, freeze, index.</td><td><a href="sheet-manager.html">Sheet manager</a></td></tr>
+<tr><td>Data cleanup</td><td>Trim, case, affixes, extraction, conversion, fill, split, signs, rounding.</td><td><a href="data-cleanup.html">Data cleanup</a></td></tr>
+<tr><td>Merge/combine rows</td><td>Merge cell text or group rows by keys using aggregations.</td><td><a href="merge-advanced-selection.html">Merge & selection</a></td></tr>
+<tr><td>Advanced selection/filter</td><td>Select or isolate rows by content, type, dates, formatting, or visible cells.</td><td><a href="merge-advanced-selection.html">Merge & selection</a></td></tr>
+<tr><td>Formula productivity</td><td>Scan errors/dependencies, exact-copy formulas, convert formulas/text, visible-only calculations.</td><td><a href="formula-tools.html">Formula productivity</a></td></tr>
+</tbody></table>
+      <section class="doc-related"><h2>Related guides</h2><div><a href="workbook-inventory-export.html"><b>Inventory, export, and batch conversion</b><span>Audit workbooks read-only, export selected ranges or sheets, and convert folder-workspace files without overwriting sources.</span></a><a href="sheet-manager.html"><b>Sheet manager</b><span>Inventory, sort, rename, copy, hide/unhide, delete blank or hidden sheets, freeze/unfreeze, and create a worksheet index.</span></a><a href="data-cleanup.html"><b>Data cleanup</b><span>Trim whitespace, change case, add or remove text, convert values, fill blanks, split delimited cells, remove leading zeros, change sign, and round numbers.</span></a></div></section>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <nav class="doc-prevnext" aria-label="More guides in this section">
+        <span></span>
+        <a href="workbook-inventory-export.html">Inventory, export, and batch conversion →</a>
+      </nav>
+    </article>
+    <aside class="doc-toc"><span>On this page</span><a href="#workflow">The standard workflow</a><a href="#preview">Why preview matters</a><a href="#scope">Scopes</a><a href="#safety">Safety model</a><a href="#outputs">Output behavior</a><a href="#tool-index">Tool index</a></aside>
+  </div>
+</main>
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>
