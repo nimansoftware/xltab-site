@@ -47,10 +47,10 @@
     <h1>What’s new in <span class="grad">XLTab.</span></h1>
     <p class="lead">Customer-facing changes grouped by release series, so small patch updates do not fragment the story. Everything below reflects work that shipped in the Microsoft Store build — no roadmap items. Feature guides live in the <a href="docs.html">documentation</a>.</p>
   </div>
-  <a class="release-current-card" href="#v1-14" aria-label="Jump to the current 1.14 series release notes">
+  <a class="release-current-card" href="#v1-15" aria-label="Jump to the current 1.15 series release notes">
     <span>Current release</span>
-    <strong>1.14 series</strong>
-    <em>Current through 1.14.9</em>
+    <strong>1.15 series</strong>
+    <em>Current through 1.15.0</em>
     <span class="release-card-link">View latest changes →</span>
   </a>
 </header>
@@ -58,7 +58,8 @@
 <div class="release-layout">
   <aside class="release-nav" aria-label="Release series navigation">
     <span class="release-nav-title">Release series</span>
-    <a href="#v1-14" class="current" aria-current="true"><strong>1.14</strong><span>Current</span></a>
+    <a href="#v1-15" class="current" aria-current="true"><strong>1.15</strong><span>Current</span></a>
+    <a href="#v1-14"><strong>1.14</strong><span>December 2026</span></a>
     <a href="#v1-13"><strong>1.13</strong><span>December 2026</span></a>
     <a href="#v1-12"><strong>1.12</strong><span>December 2026</span></a>
     <a href="#v1-11"><strong>1.11</strong><span>December 2026</span></a>
@@ -75,12 +76,37 @@
     <a href="#v1-0"><strong>1.0</strong><span>November 2026</span></a>
   </aside>
   <div class="release-stream">
-    <article class="release-entry release-entry-current" id="v1-14">
+    <article class="release-entry release-entry-current" id="v1-15">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.15 series</span>
+          <time datetime="2026-12">December 2026</time>
+          <span class="release-current-pill">Current through 1.15.0</span>
+        </div>
+        <h2>Optional workspace restore, without surprise work</h2>
+      </header>
+      <div class="release-entry-body">
+        <div class="release-group">
+          <h3>Latest in 1.15.0</h3>
+          <div class="release-feature-grid">
+            <div class="release-feature">
+              <h4>Pick up the workspace you chose to remember</h4>
+              <p>A new Session menu can remember your workspace when XLTab closes. On the next launch, a calm restore prompt can bring back workbook tabs already saved on disk in order, the folder workspace and its filename filter, the active tab where possible, and comparisons whose source workbooks can be reopened from their original files.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Restore context without hidden scanning or saved workbook data</h4>
+              <p>Workspace and open-workbook search settings return as preparation for your next explicit search — they do not start scanning by themselves. XLTab stores only file locations and search configuration, never workbook contents, unsaved changes, or a permanent workspace library. Missing files become clear per-tab errors while the rest of the workspace continues opening.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-14">
       <header class="release-entry-head">
         <div class="release-meta">
           <span class="release-version">1.14 series</span>
           <time datetime="2026-12">December 2026</time>
-          <span class="release-current-pill">Current through 1.14.9</span>
         </div>
         <h2>A smoother workspace for large searches, comparisons, and batch changes</h2>
       </header>

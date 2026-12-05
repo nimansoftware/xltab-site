@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#0b0f17" />
 <title>Workbook tabs and folder workspaces — XLTab Documentation</title>
-<meta name="description" content="Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
+<meta name="description" content="Use tabs, overflow filtering, close actions, optional session restore, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
 <link rel="canonical" href="https://xltab.nimansoftware.com/docs/workbook-workspace.html" />
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <meta property="og:title" content="Workbook tabs and folder workspaces — XLTab Documentation" />
-<meta property="og:description" content="Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
+<meta property="og:description" content="Use tabs, overflow filtering, close actions, optional session restore, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets." />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="XLTab" />
 <meta property="og:url" content="https://xltab.nimansoftware.com/docs/workbook-workspace.html" />
@@ -64,9 +64,9 @@
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Getting started","item":"https://xltab.nimansoftware.com/docs.html#getting-started"},{"@type":"ListItem","position":3,"name":"Workbook tabs and folder workspaces","item":"https://xltab.nimansoftware.com/docs/workbook-workspace.html"}]}</script>
       <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#getting-started">Getting started</a><span>/</span><b>Workbook tabs and folder workspaces</b></nav>
       <header class="doc-topic-head">
-        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">7 min read</span><span class="doc-version">Applies to XLTab 1.14.9</span></div>
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">7 min read</span><span class="doc-version">Applies to XLTab 1.15.0</span></div>
         <h1>Workbook tabs and folder workspaces</h1>
-        <p class="lead">Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</p>
+        <p class="lead">Use tabs, overflow filtering, close actions, optional session restore, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.</p>
       </header>
       <p class="doc-intro">XLTab is designed for people who work across many spreadsheets at once. Tabs keep open files in one window; folder workspaces keep a larger file set visible without opening every workbook.</p>
 <h2 id="tabs">Workbook tabs</h2>
@@ -91,6 +91,9 @@
 <li>Press <b>Escape</b> to clear the filter. A no-match state is shown when nothing matches.</li>
 </ol>
 <div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">workspace search</a> for content search.</div>
+<h2 id="session-restore">Optional session restore</h2>
+<p>The <b>Session</b> menu includes <b>Remember workspace on close</b>. It is off unless you enable it. When enabled, closing XLTab records one temporary workspace description; the next launch asks whether you want to restore it or dismiss it. Restoring reopens workbook tabs already saved on disk in their previous order, restores the folder workspace and filename filter, prepares search inputs, and recreates comparisons when both source workbooks can be reopened from their original files.</p>
+<p>Session restore is deliberately conservative. It does not save workbook contents, unsaved changes, or a permanent workspace library. Search settings are restored without starting a new scan, and files that no longer exist are reported individually while the rest of the workspace continues opening.</p>
 <h2 id="collapse-rails">Collapse and restore sidebars</h2>
 <p>Both workspace and search sidebars can collapse to slim rails. The seam strip preserves the current state: collapsing a search sidebar hides the panel but does not discard results. Use the same strip or rail again to restore the panel. Sidebar width can also be adjusted by dragging the resize handle, and focus mode maximizes the workbook or comparison content area when you need fewer panels on screen. These controls are keyboard-focusable and expose their action through accessible names and fast tooltips.</p>
 <h2 id="good-workflow">Recommended working-set workflow</h2>
@@ -108,7 +111,7 @@
         <a href="spreadsheet-editing.html">Spreadsheet editing and workbook fidelity →</a>
       </nav>
     </article>
-    <aside class="doc-toc"><span>On this page</span><a href="#tabs">Workbook tabs</a><a href="#close-actions">Close actions and dirty-tab protection</a><a href="#folder-workspace">Folder workspaces</a><a href="#collapse-rails">Collapse and restore sidebars</a><a href="#good-workflow">Recommended working-set workflow</a></aside>
+    <aside class="doc-toc"><span>On this page</span><a href="#tabs">Workbook tabs</a><a href="#close-actions">Close actions and dirty-tab protection</a><a href="#folder-workspace">Folder workspaces</a><a href="#session-restore">Optional session restore</a><a href="#collapse-rails">Collapse and restore sidebars</a><a href="#good-workflow">Recommended working-set workflow</a></aside>
   </div>
 </main>
 <footer><div class="wrap">

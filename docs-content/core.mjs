@@ -43,7 +43,7 @@ export const coreSections = [
       {
         slug: 'workbook-workspace', kind: 'Guide', minutes: '7 min read',
         title: 'Workbook tabs and folder workspaces',
-        summary: 'Use tabs, overflow filtering, close actions, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.',
+        summary: 'Use tabs, overflow filtering, close actions, optional session restore, folder workspaces, filename filtering, and collapse rails to manage many spreadsheets.',
         related: ['getting-started', 'spreadsheet-editing', 'workspace-search'],
         body: `
 <p class="doc-intro">XLTab is designed for people who work across many spreadsheets at once. Tabs keep open files in one window; folder workspaces keep a larger file set visible without opening every workbook.</p>
@@ -69,6 +69,9 @@ export const coreSections = [
 <li>Press <b>Escape</b> to clear the filter. A no-match state is shown when nothing matches.</li>
 </ol>
 <div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">workspace search</a> for content search.</div>
+<h2 id="session-restore">Optional session restore</h2>
+<p>The <b>Session</b> menu includes <b>Remember workspace on close</b>. It is off unless you enable it. When enabled, closing XLTab records one temporary workspace description; the next launch asks whether you want to restore it or dismiss it. Restoring reopens workbook tabs already saved on disk in their previous order, restores the folder workspace and filename filter, prepares search inputs, and recreates comparisons when both source workbooks can be reopened from their original files.</p>
+<p>Session restore is deliberately conservative. It does not save workbook contents, unsaved changes, or a permanent workspace library. Search settings are restored without starting a new scan, and files that no longer exist are reported individually while the rest of the workspace continues opening.</p>
 <h2 id="collapse-rails">Collapse and restore sidebars</h2>
 <p>Both workspace and search sidebars can collapse to slim rails. The seam strip preserves the current state: collapsing a search sidebar hides the panel but does not discard results. Use the same strip or rail again to restore the panel. Sidebar width can also be adjusted by dragging the resize handle, and focus mode maximizes the workbook or comparison content area when you need fewer panels on screen. These controls are keyboard-focusable and expose their action through accessible names and fast tooltips.</p>
 <h2 id="good-workflow">Recommended working-set workflow</h2>
