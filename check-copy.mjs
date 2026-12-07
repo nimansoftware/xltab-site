@@ -17,6 +17,7 @@ const implementationTerms = [
   ['lazy-mount', 'internal rendering implementation detail'],
   ['debugging port', 'test implementation detail'],
   ['snapshotRef', 'internal state implementation detail'],
+  ['github.com/XLTab/', 'stale pre-migration GitHub organization link'],
   ['inactive endpoint', 'internal state wording'],
   ['inactive workbook', 'internal state wording'],
 ]

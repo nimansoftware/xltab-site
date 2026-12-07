@@ -32,7 +32,7 @@ function nav(active, root = '') {
 function footer(root = '') {
   return `<footer><div class="wrap">
   <span>© 2026 XLTab. All rights reserved.</span>
-  <span class="flinks"><a href="${root}index.html">Home</a> · <a href="${root}features.html">Features</a> · <a href="${root}docs.html">Documentation</a> · <a href="${root}blog.html">Blog</a> · <a href="${root}release-notes.html">Release notes</a> · <a href="${root}privacy.html">Privacy</a> · <a href="https://github.com/XLTab/XLTab.github.io/issues">Support</a></span>
+  <span class="flinks"><a href="${root}index.html">Home</a> · <a href="${root}features.html">Features</a> · <a href="${root}docs.html">Documentation</a> · <a href="${root}blog.html">Blog</a> · <a href="${root}release-notes.html">Release notes</a> · <a href="${root}privacy.html">Privacy</a> · <a href="https://github.com/nimansoftware/xltab-site/issues">Support</a></span>
 </div></footer>`
 }
 
@@ -186,7 +186,7 @@ ${nav(true, '../')}
       </header>
       ${topic.body.trim()}
       ${topic.related?.length ? `<section class="doc-related"><h2>Related guides</h2><div>${related(topic)}</div></section>` : ''}
-      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/XLTab/XLTab.github.io/issues">Report a docs issue</a>.</p>
+      <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/nimansoftware/xltab-site/issues">Report a docs issue</a>.</p>
       <nav class="doc-prevnext" aria-label="More guides in this section">
         ${prev ? `<a href="${prev.slug}.html">← ${esc(prev.title)}</a>` : '<span></span>'}
         ${next ? `<a href="${next.slug}.html">${esc(next.title)} →</a>` : '<span></span>'}
