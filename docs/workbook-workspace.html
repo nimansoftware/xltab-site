@@ -81,7 +81,7 @@
 <h2 id="close-actions">Close actions and dirty-tab protection</h2>
 <p>The tab context menu supports closing the selected tab, tabs to the right, other tabs, or all tabs. If a workbook has unsaved changes, XLTab shows a dirty indicator and protects it behind an explicit close confirmation. Read-only search evidence tabs are treated separately from normal editable tabs.</p>
 <h2 id="folder-workspace">Folder workspaces</h2>
-<p>Choose <b>Open Folder</b> to browse a folder as a spreadsheet workspace. The left sidebar shows the file tree and lets you open selected files without leaving the current window. <b>Open all as tabs</b> and folder subtree <b>Open</b> actions start immediately; files appear as placeholders in a stable order and finish opening while you continue working. When a workspace search has results, a <b>Folder / Results</b> switch at the top of the same sidebar lets you flip between the file tree and the search results without losing either view.</p>
+<p>Choose <b>Open Folder</b> to browse a folder as a spreadsheet workspace. The left sidebar shows the file tree and lets you open selected files without leaving the current window. <b>Open all as tabs</b> and folder subtree <b>Open</b> actions start immediately; files appear as placeholders in a stable order and finish opening while you continue working. When Search across files has results, a <b>Folder / Results</b> switch at the top of the same sidebar lets you flip between the file tree and the search results without losing either view.</p>
 <p>If several open operations run close together, XLTab aggregates them into one progress row instead of stacking one row per batch. The row shows combined file/byte progress, offers <b>Cancel all</b> while opening, and offers <b>Dismiss all</b> when attention is needed. Fully successful batches dismiss themselves after a few seconds; failures and cancellations remain visible.</p>
 <figure class="doc-media frame"><img src="../assets/p/folder.png" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab folder workspace sidebar with a spreadsheet file tree" /><figcaption>A folder workspace keeps many files available without opening every workbook.</figcaption></figure>
 <h3>Filter files in a folder workspace</h3>
@@ -90,7 +90,7 @@
 <li>Matching files remain in the folder tree with their parent context preserved, so deeply nested files stay easy to distinguish.</li>
 <li>Press <b>Escape</b> to clear the filter. A no-match state is shown when nothing matches.</li>
 </ol>
-<div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">workspace search</a> for content search.</div>
+<div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">Search across files</a> for content search.</div>
 <h2 id="session-restore">Optional session restore</h2>
 <p>The <b>Session</b> menu includes <b>Remember workspace on close</b>. It is off unless you enable it. When enabled, closing XLTab records one temporary workspace description; the next launch asks whether you want to restore it or dismiss it. Restoring reopens workbook tabs already saved on disk in their previous order, restores the folder workspace and filename filter, prepares search inputs, and recreates comparisons when both source workbooks can be reopened from their original files.</p>
 <p>Session restore is deliberately conservative. It does not save workbook contents, unsaved changes, or a permanent workspace library. Search settings are restored without starting a new scan, and files that no longer exist are reported individually while the rest of the workspace continues opening.</p>
@@ -100,7 +100,7 @@
 <ol class="steps">
 <li>Open a folder that represents a project or audit area.</li>
 <li>Use filename filtering to narrow obvious candidates.</li>
-<li>Use workspace search when you need cell contents rather than filenames.</li>
+<li>Use Search across files when you need cell contents rather than filenames.</li>
 <li>Open only the files you need as tabs.</li>
 <li>Use tab overflow filtering when the working set grows.</li>
 </ol>

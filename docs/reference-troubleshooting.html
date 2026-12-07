@@ -79,7 +79,7 @@
 </tbody></table>
 <h2 id="safety-matrix">Safety matrix</h2>
 <table class="doc-table"><thead><tr><th>Feature</th><th>Writes to source?</th><th>Safety behavior</th></tr></thead><tbody>
-<tr><td>Workspace search</td><td>No</td><td>Opens read-only evidence views; source scan is read-only.</td></tr>
+<tr><td>Search across files</td><td>No</td><td>Opens read-only evidence views; source scan is read-only.</td></tr>
 <tr><td>Open-workbook search</td><td>No for search; yes only for explicit replace</td><td>Replace is explicit and scoped to open-workbook matches.</td></tr>
 <tr><td>Workbook diff</td><td>No</td><td>Dedicated inspection workspace.</td></tr>
 <tr><td>Compare columns</td><td>No</td><td>Non-destructive report workbook; source data is rechecked before the report opens.</td></tr>
@@ -92,10 +92,10 @@
 <h2 id="troubleshooting">Troubleshooting</h2>
 <h3>Search finds nothing</h3>
 <ol class="steps">
-<li>Check whether you are using open-workbook search or workspace search. Open-workbook search only scans open tabs.</li>
+<li>Check whether you are using open-workbook search or Search across files. Open-workbook search only scans open tabs.</li>
 <li>Disable Match case temporarily.</li>
 <li>If regex is enabled, test a simple literal query or correct the regex.</li>
-<li>For workspace search, verify the root path and file patterns.</li>
+<li>For Search across files, verify the root path and file patterns.</li>
 <li>Remember that hidden, protected, or unsupported file structures may limit interpretation.</li>
 </ol>
 <h3>A jump does not reveal the expected cell</h3>
@@ -108,7 +108,7 @@
 <p>Check whether the target format can represent the missing feature. CSV cannot represent multiple sheets, formatting, comments, images, merged structure, or formulas as workbook objects. Use xlsx output where structure matters.</p>
 <h2 id="support">Support and feedback</h2>
 <p>Use the <a href="https://github.com/nimansoftware/xltab-site/issues">XLTab support issue tracker</a> for defects and feature requests. Include the XLTab version, workbook type, exact operation, expected/actual behavior, and whether the file contains sensitive data. Do not attach confidential workbooks unless you are authorized to share them.</p>
-<div class="callout success"><b>Documentation freshness.</b> This documentation was updated for XLTab 1.15.0. Feature pages are aligned with optional session restore, hierarchical workspace-search results, automatic background-workbook comparison loading, conditional search-result file filtering, folder/results sidebar switching, per-context clock-triggered search recents, user-controlled diff header-row mode, cancellable open-workbook replacement, bounded broad-search evidence, responsive large power-tool changes, remembered Tools sheet selections, per-sheet diff place keeping, rich Compare columns previews, cross-workbook Navigator column targeting, workflow-ordered power tools, resizable sidebars, focus mode, direct folder batch opening, aggregated open progress, and explicit search-results close behavior.</div>
+<div class="callout success"><b>Documentation freshness.</b> This documentation was updated for XLTab 1.15.0. Feature pages are aligned with optional session restore, hierarchical file-search results, automatic background-workbook comparison loading, conditional search-result file filtering, folder/results sidebar switching, per-context clock-triggered search recents, user-controlled diff header-row mode, cancellable open-workbook replacement, bounded broad-search evidence, responsive large power-tool changes, remembered Tools sheet selections, per-sheet diff place keeping, rich Compare columns previews, cross-workbook Navigator column targeting, workflow-ordered power tools, resizable sidebars, focus mode, direct folder batch opening, aggregated open progress, and explicit search-results close behavior.</div>
       <section class="doc-related"><h2>Related guides</h2><div><a href="getting-started.html"><b>Get started with XLTab</b><span>Install XLTab, open or create a workbook, save safely, and understand the offline spreadsheet model.</span></a><a href="workspace-search.html"><b>Search across files and folders</b><span>Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</span></a><a href="power-tools.html"><b>Power tools overview</b><span>Understand tool scopes, the configure → preview → apply workflow, progress/cancel behavior, output files, and destructive-action safeguards.</span></a></div></section>
       <p class="doc-feedback">Spotted an error or an outdated step? <a href="https://github.com/nimansoftware/xltab-site/issues">Report a docs issue</a>.</p>
       <nav class="doc-prevnext" aria-label="More guides in this section">

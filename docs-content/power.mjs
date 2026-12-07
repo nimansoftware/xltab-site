@@ -103,7 +103,7 @@ export const powerSections = [
 <li>CSV is a flat value format; multiple sheets cannot be represented in one CSV.</li>
 <li>Legacy or unsupported workbook structures may be skipped or reported rather than guessed.</li>
 <li>Output filename collisions are handled conservatively rather than silently replacing existing files.</li>
-<li>Use <a href="workspace-search.html">workspace search</a> first when you do not yet know which files in a large folder matter.</li>
+<li>Use <a href="workspace-search.html">Search across files</a> first when you do not yet know which files in a large folder matter.</li>
 </ul>`
       },
       {

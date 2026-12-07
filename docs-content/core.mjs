@@ -32,12 +32,12 @@ export const coreSections = [
 <table class="doc-table"><thead><tr><th>Concept</th><th>What it means</th><th>Best use</th></tr></thead><tbody>
 <tr><td>Open workbook tabs</td><td>Files currently loaded in the center workspace.</td><td>Editing, comparing, searching across a small working set.</td></tr>
 <tr><td>Folder workspace</td><td>A browsable folder of spreadsheet files in the left sidebar.</td><td>Organizing many files and running supported batch operations.</td></tr>
-<tr><td>Workspace search</td><td>A scan of unopened files under a root path.</td><td>Finding the right file before opening anything.</td></tr>
+<tr><td>Search across files</td><td>A scan of unopened files under a root path.</td><td>Finding the right file before opening anything.</td></tr>
 </tbody></table>
 <h2 id="saving">4. Save and close safely</h2>
 <p>Modified workbooks show a dirty indicator on their tab. Closing a dirty tab or the window triggers a close guard so unsaved work is not silently discarded. Use the tab context menu for targeted close actions such as closing tabs to the right, other tabs, or all tabs.</p>
 <h2 id="offline">5. Offline and file-format expectations</h2>
-<p>XLTab is fully offline: files stay on your machine, and there is no account, sync service, or telemetry pipeline. It is best for workbooks built from data, formulas, formatting, comments, images, filters, and merged cells. Pivot tables, charts, macros/VBA, Power Query, printing, and dependable legacy binary <code>.xls</code> editing are explicit limits. Workspace search can scan legacy content, but convert old files to <code>.xlsx</code> when you need to edit them.</p>
+<p>XLTab is fully offline: files stay on your machine, and there is no account, sync service, or telemetry pipeline. It is best for workbooks built from data, formulas, formatting, comments, images, filters, and merged cells. Pivot tables, charts, macros/VBA, Power Query, printing, and dependable legacy binary <code>.xls</code> editing are explicit limits. Search across files can scan legacy content, but convert old files to <code>.xlsx</code> when you need to edit them.</p>
 <div class="callout success"><b>Recommended first workflow.</b> Open a folder workspace, run a root-folder search for a customer or project name, preview the hits, and open only the workbook that matters. Continue with <a href="workspace-search.html">Search across files</a>.</div>`
       },
       {
@@ -59,7 +59,7 @@ export const coreSections = [
 <h2 id="close-actions">Close actions and dirty-tab protection</h2>
 <p>The tab context menu supports closing the selected tab, tabs to the right, other tabs, or all tabs. If a workbook has unsaved changes, XLTab shows a dirty indicator and protects it behind an explicit close confirmation. Read-only search evidence tabs are treated separately from normal editable tabs.</p>
 <h2 id="folder-workspace">Folder workspaces</h2>
-<p>Choose <b>Open Folder</b> to browse a folder as a spreadsheet workspace. The left sidebar shows the file tree and lets you open selected files without leaving the current window. <b>Open all as tabs</b> and folder subtree <b>Open</b> actions start immediately; files appear as placeholders in a stable order and finish opening while you continue working. When a workspace search has results, a <b>Folder / Results</b> switch at the top of the same sidebar lets you flip between the file tree and the search results without losing either view.</p>
+<p>Choose <b>Open Folder</b> to browse a folder as a spreadsheet workspace. The left sidebar shows the file tree and lets you open selected files without leaving the current window. <b>Open all as tabs</b> and folder subtree <b>Open</b> actions start immediately; files appear as placeholders in a stable order and finish opening while you continue working. When Search across files has results, a <b>Folder / Results</b> switch at the top of the same sidebar lets you flip between the file tree and the search results without losing either view.</p>
 <p>If several open operations run close together, XLTab aggregates them into one progress row instead of stacking one row per batch. The row shows combined file/byte progress, offers <b>Cancel all</b> while opening, and offers <b>Dismiss all</b> when attention is needed. Fully successful batches dismiss themselves after a few seconds; failures and cancellations remain visible.</p>
 <figure class="doc-media frame"><img src="../assets/p/folder.png" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab folder workspace sidebar with a spreadsheet file tree" /><figcaption>A folder workspace keeps many files available without opening every workbook.</figcaption></figure>
 <h3>Filter files in a folder workspace</h3>
@@ -68,7 +68,7 @@ export const coreSections = [
 <li>Matching files remain in the folder tree with their parent context preserved, so deeply nested files stay easy to distinguish.</li>
 <li>Press <b>Escape</b> to clear the filter. A no-match state is shown when nothing matches.</li>
 </ol>
-<div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">workspace search</a> for content search.</div>
+<div class="callout"><b>Scope note.</b> The folder filename filter only filters filenames and paths. It does not search cell contents. Use <a href="workspace-search.html">Search across files</a> for content search.</div>
 <h2 id="session-restore">Optional session restore</h2>
 <p>The <b>Session</b> menu includes <b>Remember workspace on close</b>. It is off unless you enable it. When enabled, closing XLTab records one temporary workspace description; the next launch asks whether you want to restore it or dismiss it. Restoring reopens workbook tabs already saved on disk in their previous order, restores the folder workspace and filename filter, prepares search inputs, and recreates comparisons when both source workbooks can be reopened from their original files.</p>
 <p>Session restore is deliberately conservative. It does not save workbook contents, unsaved changes, or a permanent workspace library. Search settings are restored without starting a new scan, and files that no longer exist are reported individually while the rest of the workspace continues opening.</p>
@@ -78,7 +78,7 @@ export const coreSections = [
 <ol class="steps">
 <li>Open a folder that represents a project or audit area.</li>
 <li>Use filename filtering to narrow obvious candidates.</li>
-<li>Use workspace search when you need cell contents rather than filenames.</li>
+<li>Use Search across files when you need cell contents rather than filenames.</li>
 <li>Open only the files you need as tabs.</li>
 <li>Use tab overflow filtering when the working set grows.</li>
 </ol>`
@@ -156,7 +156,7 @@ export const coreSections = [
 <li>Review the visible matches, then use <b>Replace all</b>. If the search is too broad for XLTab to show every match it would change, narrow it before replacing.</li>
 <li>While replacement runs, XLTab shows progress and offers <b>Cancel replace</b>. If you cancel, replacements already applied remain visible and undoable instead of being hidden.</li>
 </ol>
-<div class="callout"><b>Replacement scope.</b> Replace is intentionally tied to the active open-workbook search results. It does not scan unopened files. Use workspace search first when you need to discover which files matter.</div>
+<div class="callout"><b>Replacement scope.</b> Replace is intentionally tied to the active open-workbook search results. It does not scan unopened files. Use Search across files first when you need to discover which files matter.</div>
 <h2 id="hidden">Hidden rows and permissions</h2>
 <p>If a target row is hidden by filtering, XLTab may reveal it when the workbook is editable and the operation is permitted. In read-only evidence or protected contexts, XLTab avoids changing the workbook or view in ways that would violate permissions, and reports navigation failures visibly.</p>`
       },
@@ -166,8 +166,8 @@ export const coreSections = [
         summary: 'Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.',
         related: ['search-open-workbooks', 'workbook-workspace', 'reference-troubleshooting'],
         body: `
-<p class="doc-intro">Workspace search is XLTab's signature workflow: search spreadsheet contents under a root folder before opening any workbook. It is built for audits, migrations, operations folders, downloads directories, and project archives.</p>
-<figure class="doc-media frame"><img src="../assets/p/workspace-search.png" width="1400" height="900" loading="lazy" decoding="async" alt="Workspace search results grouped by file with inline previews" /><figcaption>Workspace search shows grouped results as they are found, supports inline previews, and opens only the selected hit.</figcaption></figure>
+<p class="doc-intro">Search across files is XLTab's signature workflow: search spreadsheet contents under a root folder before opening any workbook. It is built for audits, migrations, operations folders, downloads directories, and project archives.</p>
+<figure class="doc-media frame"><img src="../assets/p/workspace-search.png" width="1400" height="900" loading="lazy" decoding="async" alt="Search across files results grouped by file with inline previews" /><figcaption>Search across files shows grouped results as they are found, supports inline previews, and opens only the selected hit.</figcaption></figure>
 <h2 id="start">Start a root-folder search</h2>
 <figure class="doc-media frame"><img src="../assets/p/workspace-search-setup.png" width="1400" height="900" loading="lazy" decoding="async" alt="Search across files dialog with root path, query, file pattern, and matching options" /><figcaption>The search dialog keeps root selection, query, file pattern, and matching options together before scanning.</figcaption></figure>
 <ol class="steps">
@@ -178,9 +178,9 @@ export const coreSections = [
 <li>Start the search and watch progress appear in the dialog.</li>
 </ol>
 <h2 id="formats">Searchable formats</h2>
-<p>Workspace search can scan <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> content. Legacy binary <code>.xls</code> scanning is useful for discovery even though dependable editing of that format is not claimed.</p>
+<p>Search across files can scan <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> content. Legacy binary <code>.xls</code> scanning is useful for discovery even though dependable editing of that format is not claimed.</p>
 <h2 id="results">Understand progressive results</h2>
-<figure class="doc-media frame"><img src="../assets/p/workspace-search-results.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Workspace search sidebar with collapsible file results, highlighted hits, and an inline row preview" /><figcaption>Grouped results support file collapse, sheet expansion, highlighted hits, and inline row previews.</figcaption></figure>
+<figure class="doc-media frame"><img src="../assets/p/workspace-search-results.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Search across files sidebar with collapsible file results, highlighted hits, and an inline row preview" /><figcaption>Grouped results support file collapse, sheet expansion, highlighted hits, and inline row previews.</figcaption></figure>
 <p>Results appear as the scan progresses and are grouped by the folder hierarchy beneath the scanned root, then by file and sheet. The sidebar preserves provenance structurally without forcing every file open:</p>
 <ul class="check-list">
 <li>Folder rows are collapsible, show aggregate descendant context, and keep deep results anchored in the scanned tree.</li>
@@ -199,7 +199,7 @@ export const coreSections = [
 <h2 id="cache">Refine faster</h2>
 <p>Completed scans can reuse unchanged workbook contents for fast refinement. Narrowing or changing the query may avoid restarting the entire scan, while file changes and missing paths are surfaced rather than hidden.</p>
 <h2 id="export">Export evidence</h2>
-<p>Use export in the workspace search results to write an <code>.xlsx</code> evidence file with match and context columns. This is useful for audit notes, review handoff, or preserving a search result set outside XLTab.</p>
+<p>Use export in the Search across files results to write an <code>.xlsx</code> evidence file with match and context columns. This is useful for audit notes, review handoff, or preserving a search result set outside XLTab.</p>
 <h2 id="errors">Errors, cancellation, and stale files</h2>
 <table class="doc-table"><thead><tr><th>Situation</th><th>Behavior</th></tr></thead><tbody>
 <tr><td>Invalid regex</td><td>Understandable validation is shown before or during search.</td></tr>
@@ -262,7 +262,7 @@ export const coreSections = [
 <li>Remember that formatting, formulas, and cached values are different kinds of change. Use Values/Formulas mode and the inspector deliberately.</li>
 <li>Very large workbooks may require patience; narrowing sheets, rows, or columns before comparison produces clearer results.</li>
 </ul>
-<div class="callout success"><b>Recommended workflow.</b> Use workspace search to find the relevant files, open the two versions as tabs, then start Diff. Document the result first; use copy actions only when you intentionally want to reconcile one workbook into the other.</div>`
+<div class="callout success"><b>Recommended workflow.</b> Use Search across files to find the relevant files, open the two versions as tabs, then start Diff. Document the result first; use copy actions only when you intentionally want to reconcile one workbook into the other.</div>`
       }
     ]
   },

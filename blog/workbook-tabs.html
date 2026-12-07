@@ -135,7 +135,7 @@
 
       <p>There is another subtlety in real spreadsheet work: not every open thing should behave like an editable workbook.</p>
 
-      <p>When workspace search opens evidence at a matching cell, XLTab treats that evidence as read-only rather than silently turning it into another editable source file. Diff tabs are their own kind of workspace too. This separation matters because working with spreadsheets often means moving between intent states: inspecting evidence, comparing versions, editing the file you actually mean to change.</p>
+      <p>When Search across files opens evidence at a matching cell, XLTab treats that evidence as read-only rather than silently turning it into another editable source file. Diff tabs are their own kind of workspace too. This separation matters because working with spreadsheets often means moving between intent states: inspecting evidence, comparing versions, editing the file you actually mean to change.</p>
 
       <p>A naive interface could flatten all of those into the same kind of tab. That would be simpler to draw and easier to misuse. XLTab keeps the distinctions visible in behavior. Evidence does not become a source document merely because you opened it. Comparison does not silently alter either side. Editable workbooks remain the places where deliberate changes happen.</p>
 
