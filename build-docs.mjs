@@ -59,7 +59,7 @@ function head({ title, description, path, root = '' }) {
 <meta name="twitter:image" content="${SITE}assets/og.png" />
 <link rel="preload" href="${root}assets/inter.woff2" as="font" type="font/woff2" crossorigin />
 <script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
-<link rel="stylesheet" href="${root}assets/site.css?v=20261203-1" />
+<link rel="stylesheet" href="${root}assets/site.css?v=20261212-1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>`
