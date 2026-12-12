@@ -88,6 +88,67 @@
     });
   }
 
+  // Release notes: series navigation scroll-spy. The hard-coded highlight on
+  // the first entry remains the no-JavaScript fallback; with JS the highlight
+  // follows the series the visitor is actually reading.
+  var releaseNav = document.querySelector(".release-nav");
+  if (releaseNav) {
+    var seriesPairs = Array.prototype.slice.call(releaseNav.querySelectorAll('a[href^="#v"]')).map(function (link) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      return target ? { link: link, entry: target } : null;
+    }).filter(function (pair) { return pair !== null; });
+    if (seriesPairs.length) {
+      var spyScheduled = false;
+      var keepPillVisible = function (link) {
+        // Mobile layout turns the nav into a horizontally scrolling strip.
+        // Adjust only its scrollLeft — never the page's vertical scroll.
+        if (releaseNav.scrollWidth <= releaseNav.clientWidth + 1) return;
+        var navRect = releaseNav.getBoundingClientRect();
+        var linkRect = link.getBoundingClientRect();
+        var pad = 12;
+        if (linkRect.left < navRect.left + pad) {
+          releaseNav.scrollLeft -= (navRect.left + pad) - linkRect.left;
+        } else if (linkRect.right > navRect.right - pad) {
+          releaseNav.scrollLeft += linkRect.right - (navRect.right - pad);
+        }
+      };
+      var updateSpy = function () {
+        spyScheduled = false;
+        // Reading line just below the sticky header/nav: an entry becomes
+        // active once its top crosses it, matching the anchor landing offset.
+        var line = 160;
+        var active = seriesPairs[0];
+        for (var i = 0; i < seriesPairs.length; i++) {
+          if (seriesPairs[i].entry.getBoundingClientRect().top <= line) active = seriesPairs[i];
+          else break;
+        }
+        // Short trailing entries can never cross the reading line once the
+        // page bottom is reached — settle on the final series instead of
+        // leaving an earlier one highlighted while the visitor reads it.
+        var doc = document.scrollingElement || document.documentElement;
+        if (window.innerHeight + window.scrollY >= doc.scrollHeight - 4) {
+          active = seriesPairs[seriesPairs.length - 1];
+        }
+        seriesPairs.forEach(function (pair) {
+          var on = pair === active;
+          pair.link.classList.toggle("current", on);
+          if (on) pair.link.setAttribute("aria-current", "true");
+          else pair.link.removeAttribute("aria-current");
+        });
+        keepPillVisible(active.link);
+      };
+      var scheduleSpy = function () {
+        if (!spyScheduled) {
+          spyScheduled = true;
+          window.requestAnimationFrame(updateSpy);
+        }
+      };
+      window.addEventListener("scroll", scheduleSpy, { passive: true });
+      window.addEventListener("resize", scheduleSpy);
+      updateSpy();
+    }
+  }
+
   var filter = document.querySelector("[data-doc-filter]");
   if (filter) {
     var cards = Array.prototype.slice.call(document.querySelectorAll("[data-doc-card]"));

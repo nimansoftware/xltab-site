@@ -67,7 +67,7 @@ function head({ title, description, path, root = '' }) {
 
 function end(root = '') {
   return `${footer(root)}
-<script src="${root}assets/site.js?v=20261130-1"></script>
+<script src="${root}assets/site.js?v=20261212-1"></script>
 </body>
 </html>
 `
