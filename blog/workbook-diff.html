@@ -28,7 +28,7 @@
   "description": "Finance says the corrections were small. XLTab's diff workspace is how you find out what that actually means — row by row, cell by cell, character by character.",
   "image": "https://xltab.nimansoftware.com/assets/p/diff-workspace.png",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "XLTab" },
   "publisher": { "@type": "Organization", "name": "XLTab" },
   "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/workbook-diff.html"
@@ -158,6 +158,10 @@
 
       <p>Real reviews are interrupted. You check the Summary sheet, answer a message, switch to another tab entirely, come back after lunch. And here the workspace does something quietly respectful: every compared sheet remembers. The scroll position you left at. The columns you hid. The filters you set. The search you were walking through. Switch sheets, switch tabs, come back — the evidence is exactly where you left it, because your attention is the expensive resource and the tool knows it. Nothing is written to disk, nothing persists beyond the session; this is memory as manners, not surveillance.</p>
 
+      <p>The reversal of a comparison used to be the exception to that kindness. Sometimes October is on the left and November on the right; sometimes the question reads better the other way around. Swap the endpoints now and the comparison reverses without treating your review as a brand-new pair of files. Hidden columns stay hidden. Value filters stay set. The active search, row-key choices, pinned columns, and scroll context remain where you put them. Choose a genuinely different pair of files and the workspace starts clean, as it should — but reversing the same evidence no longer means rebuilding the lens you had already ground.</p>
+
+      <p>The alignment decision is visible too. When XLTab chooses a key automatically, the key appears as an <b>Auto</b> chip; when you choose one, it appears as <b>Manual</b>. Either chip can be removed directly, and <b>Reset automatic keys</b> returns to the automatic choice when the experiment was wrong. Evidence columns can be pinned individually: pin column D and only column D is pinned — columns A through C are not dragged along as an implied freeze. And when a column-choice or value-filter list presents a run of checkboxes, drag from one checkbox to paint the same setting across the boxes you pass over, or click one and Shift-click another to apply that setting to the inclusive range. The review is detailed enough without making you repeat the same click twenty times.</p>
+
       <h2 id="the-repair">And then, the part that writes</h2>
 
       <p>Everything so far has been reading. The comparison itself never writes — put that in stone. You can inspect two files for an hour and both will close byte-for-byte identical to how they opened.</p>
@@ -169,14 +173,15 @@
       <aside class="post-factbox" aria-label="Workbook diff behavior in practice">
         <h3>In practice</h3>
         <ul>
-          <li>Rows are aligned by key columns — invoice numbers, IDs, SKUs — so reordering and insertion never masquerade as content change. Keys are detected automatically and overridable per column.</li>
+          <li>Rows are aligned by key columns — invoice numbers, IDs, SKUs — so reordering and insertion never masquerade as content change. Automatic and manual keys are visible as removable chips, with a reset path back to the automatic choice.</li>
           <li>Differences are classified: real changes, format-only, whitespace-only, tolerance noise, ignored columns — counted separately, because noise is not signal.</li>
           <li>Compare values or formulas; set numeric tolerance; control how header rows are detected.</li>
           <li>Filter to difference rows only, filter rows by any column's values, hide noisy columns in the view — with hidden differences and filtered rows always counted honestly in the status line.</li>
           <li>Search inside the comparison with match navigation — then collapse the view to only the rows that match.</li>
           <li>Sheet rail with per-sheet counts, a compressed overview map of every difference, synchronized scrolling, F7 / Shift+F7 difference walking.</li>
           <li>The inspector shows exact left/right cell references and character-level text differences inside cells.</li>
-          <li>Every sheet remembers your scroll, filters, focus, and search within the session.</li>
+          <li>Every sheet remembers your scroll, filters, focus, and search within the session; swapping comparison sides preserves that review setup instead of rebuilding it.</li>
+          <li>Individual columns can be pinned exactly — pinning column D does not implicitly pin A through C — and checkbox lists support drag-painting and click-then-Shift-click range gestures.</li>
           <li>Comparison never writes. Controlled cell and row copy actions — when you deliberately choose them — write values and formulas, never formatting, and mark the target dirty.</li>
         </ul>
       </aside>

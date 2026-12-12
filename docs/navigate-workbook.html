@@ -64,7 +64,7 @@
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Productivity surfaces","item":"https://xltab.nimansoftware.com/docs.html#productivity"},{"@type":"ListItem","position":3,"name":"Navigate workbooks and manage columns","item":"https://xltab.nimansoftware.com/docs/navigate-workbook.html"}]}</script>
       <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#productivity">Productivity surfaces</a><span>/</span><b>Navigate workbooks and manage columns</b></nav>
       <header class="doc-topic-head">
-        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span><span class="doc-version">Applies to XLTab 1.15.0</span></div>
+        <div class="doc-card-meta"><span class="doc-kind">Guide</span><span class="doc-minutes">6 min read</span><span class="doc-version">Applies to XLTab 1.16.0</span></div>
         <h1>Navigate workbooks and manage columns</h1>
         <p class="lead">Ctrl+G opens Navigator: jump anywhere, browse workbook structure, and control column visibility on the active sheet or explicitly selected compatible sheets across open workbooks.</p>
       </header>
@@ -91,7 +91,7 @@
 <ul class="check-list">
 <li><b>Jump to a column</b> — click a row to activate that column on the sheet.</li>
 <li><b>Toggle one column</b> — the eye button hides or shows that column and keeps the dialog open for more changes.</li>
-<li><b>Select several</b> — checkboxes mark columns for a bulk action; filtered results stay selectable.</li>
+<li><b>Select several</b> — checkboxes mark columns for a bulk action; filtered results stay selectable. Drag downward from a checkbox to paint its new setting across adjacent rows, or click one checkbox and Shift-click another to apply that setting to the inclusive range.</li>
 <li><b>Search columns</b> — the field beside the actions matches column letters and header names.</li>
 <li>Names that fit display in full; an unusually long header scrolls horizontally within its own row.</li>
 </ul>
@@ -103,7 +103,7 @@
 </tbody></table>
 <p>By default each action applies to the active sheet, closes the dialog, and returns you to the workbook — so a bulk change is a single deliberate step, not a mode you have to exit. Both selected-column actions enable whenever at least one column is checked; hiding an already-hidden column is a safe no-op.</p>
 <h2 id="cross-workbook">Cross-workbook targeting</h2>
-<p>When other workbooks are open, the Columns tab can also target their sheets. Sheets with exactly compatible row-1 headers are normally selectable, even when their sheet names differ. Sheets with incompatible headers remain visible but are flagged with the first exact mismatch — for example a case difference or an extra non-empty header — instead of silently disappearing.</p>
+<p>When other workbooks are open, the Columns tab can also target their sheets. Sheets with exactly compatible row-1 headers are normally selectable, even when their sheet names differ. Sheets with incompatible headers remain visible but are flagged with the first exact mismatch — for example a case difference or an extra non-empty header — instead of silently disappearing. Target checkbox lists support the same drag-painting and Shift-click range gestures as the column list.</p>
 <p>Before any cross-workbook change is applied, XLTab blocks selected incompatible targets and shows a warning naming the first mismatch. You can cancel everything or dismiss the warning and apply only to the current sheet plus compatible targets. Target selections are remembered only for the app session and are never written to disk.</p>
 <div class="callout warning"><b>Hidden columns are not deleted.</b> Hiding changes visibility only — formulas, values, and references keep working. There is deliberately no “hide every column” button; hiding a whole sheet's columns leaves a blank grid and is almost never the intent.</div>
 <h2 id="read-only">Read-only safety</h2>

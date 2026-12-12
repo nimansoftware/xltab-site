@@ -45,12 +45,12 @@
   <div class="release-hero-copy">
     <p class="eyebrow">Release notes</p>
     <h1>What’s new in <span class="grad">XLTab.</span></h1>
-    <p class="lead">Customer-facing changes grouped by release series, so small patch updates do not fragment the story. Everything below reflects work that shipped in the Microsoft Store build — no roadmap items. Feature guides live in the <a href="docs.html">documentation</a>.</p>
+    <p class="lead">Customer-facing changes grouped by release series, so small patch updates do not fragment the story. Everything below describes product behavior — no roadmap items. Feature guides live in the <a href="docs.html">documentation</a>.</p>
   </div>
-  <a class="release-current-card" href="#v1-15" aria-label="Jump to the current 1.15 series release notes">
+  <a class="release-current-card" href="#v1-16" aria-label="Jump to the current 1.16 series release notes">
     <span>Current release</span>
-    <strong>1.15 series</strong>
-    <em>Current through 1.15.0</em>
+    <strong>1.16 series</strong>
+    <em>Current through 1.16.0</em>
     <span class="release-card-link">View latest changes →</span>
   </a>
 </header>
@@ -58,7 +58,8 @@
 <div class="release-layout">
   <aside class="release-nav" aria-label="Release series navigation">
     <span class="release-nav-title">Release series</span>
-    <a href="#v1-15" class="current" aria-current="true"><strong>1.15</strong><span>Current</span></a>
+    <a href="#v1-16" class="current" aria-current="true"><strong>1.16</strong><span>Current</span></a>
+    <a href="#v1-15"><strong>1.15</strong><span>December 2026</span></a>
     <a href="#v1-14"><strong>1.14</strong><span>December 2026</span></a>
     <a href="#v1-13"><strong>1.13</strong><span>December 2026</span></a>
     <a href="#v1-12"><strong>1.12</strong><span>December 2026</span></a>
@@ -76,12 +77,50 @@
     <a href="#v1-0"><strong>1.0</strong><span>November 2026</span></a>
   </aside>
   <div class="release-stream">
-    <article class="release-entry release-entry-current" id="v1-15">
+    <article class="release-entry release-entry-current" id="v1-16">
+      <header class="release-entry-head">
+        <div class="release-meta">
+          <span class="release-version">1.16 series</span>
+          <time datetime="2026-12">December 2026</time>
+          <span class="release-current-pill">Current through 1.16.0</span>
+        </div>
+        <h2>Small frictions removed, momentum preserved</h2>
+      </header>
+      <div class="release-entry-body">
+        <div class="release-group">
+          <h3>Latest in 1.16.0</h3>
+          <div class="release-feature-grid">
+            <div class="release-feature">
+              <h4>Swap diff sides without rebuilding the review</h4>
+              <p>Reversing a comparison no longer treats the workspace as a brand-new pair of files. Hidden columns, value filters, the active in-diff search, row-key choices, and pinned columns survive the swap, so changing direction does not mean reconstructing the evidence view.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Keep the evidence columns in view</h4>
+              <p>Pin exactly the columns you choose while reviewing a comparison — no implicit prefix freeze. Row-matching keys are visible as Auto or Manual chips and can be removed directly, making the alignment decision explicit instead of hidden in a menu.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Toggle checkbox ranges without repetitive clicking</h4>
+              <p>Start on a checkbox and drag to paint the same checked or unchecked setting across adjacent rows, or click one row and Shift-click another to apply that setting to the inclusive range. The gesture works in diff filter and column-choice lists, Navigator, and similar sheet-selection lists.</p>
+            </div>
+            <div class="release-feature">
+              <h4>Give the workbook back its height</h4>
+              <p>Collapse the ribbon app-wide when you need more rows on screen. The Ribbon control or Ctrl+F1 toggles it for the current session without changing workbook content, the formula bar, sheet controls, or your per-tab data.</p>
+            </div>
+          </div>
+          <ul class="release-points">
+            <li><b>Large scans admit what they are doing</b> — folder discovery now shows live entries, folders, spreadsheet-file counts, and current directory context while large roots are being discovered, instead of sitting silently on “discovering spreadsheet files.”</li>
+            <li><b>Evidence can be quoted without being edited</b> — copying cell values from read-only search-result workbooks works normally, without raising a false read-only warning; editing remains blocked.</li>
+            <li><b>Search history introduces itself politely</b> — when history is available but not yet discovered, a subtle badge and brief pulse point at the clock icon without stealing focus or opening history; reduced-motion users receive the badge without the pulse. Once you use the clock, XLTab treats the hint as discovered; it is enabled by default and can be turned off in Settings.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <article class="release-entry" id="v1-15">
       <header class="release-entry-head">
         <div class="release-meta">
           <span class="release-version">1.15 series</span>
           <time datetime="2026-12">December 2026</time>
-          <span class="release-current-pill">Current through 1.15.0</span>
         </div>
         <h2>Optional workspace restore, without surprise work</h2>
       </header>

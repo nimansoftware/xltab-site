@@ -28,7 +28,7 @@
   "description": "The sheet you need is forty columns to the right and three workbooks deep. XLTab's Navigator is how you stop scrolling and start arriving.",
   "image": "https://xltab.nimansoftware.com/assets/p/navigate-cover.webp",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "XLTab" },
   "publisher": { "@type": "Organization", "name": "XLTab" },
   "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/navigate-workbook.html"
@@ -128,6 +128,8 @@
         <li><b>Show all</b> — everything back, the export whole again, because focus should never be a one-way door.</li>
       </ul>
 
+      <p>When the columns you mean arrive in a run, the checkboxes themselves behave like the list they are. Start a drag directly on one checkbox and paint its new setting across the neighboring rows you pass over. Or click one row, hold Shift, and click another: the inclusive range takes the first row's resulting setting. The gesture belongs to the checkbox, not the whole row, so ordinary row clicking and nested controls keep their meaning. A forty-five-column export should not require forty-five identical clicks to become readable.</p>
+
       <p>Two things deserve saying, because they are the difference between power and danger. First: hiding is not deleting. The columns are invisible, not gone — every formula, every reference, every value keeps working exactly as before; you have changed what you <i>see</i>, never what the file <i>is</i>. (And yes, it is a real edit — the workbook is marked dirty, undo knows about it, the way honest tools behave.) Second: there is deliberately <i>no</i> button that hides every column. A blank grid is never what anyone meant, and tools that let you do catastrophic things in one click eventually make you do one.</p>
 
       <h2 id="across-workbooks">The reach across workbooks</h2>
@@ -154,6 +156,7 @@
           <li>The Columns tab lists every used column with letter, header, and hidden state: click to jump, eye-toggle single columns, search by letter or header name.</li>
           <li><b>Show selected</b> is show-<i>only</i>-these: checked columns stay, everything else hides — a wide export becomes your report in one deliberate step. Hiding is visibility, never deletion; the edit is real, dirty-tracked, and undoable.</li>
           <li>Bulk actions can reach across open workbooks: sheets with strictly identical row-one headers are selectable targets; incompatible sheets stay visible but blocked, flagged with the exact first mismatch — <i>Column 5: 'Customer' vs 'customer'</i> — and are never changed.</li>
+          <li>Checkbox lists support drag-painting and click-then-Shift-click range gestures, so contiguous columns or sheets can be chosen without repetitive clicking.</li>
           <li>Column selections are remembered per sheet for the session; nothing is written to disk. Read-only evidence tabs show structure without editing controls.</li>
         </ul>
       </aside>

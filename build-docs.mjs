@@ -213,6 +213,7 @@ function sitemap() {
     ['blog/navigate-workbook.html', '0.7'],
     ['blog/power-tools-craftsmanship.html', '0.7'],
     ['blog/power-tools-batch.html', '0.7'],
+    ['blog/nothing-to-redo.html', '0.7'],
     ['blog/why-xltab.html', '0.8'],
     ['release-notes.html', '0.6'],
     ...topics.map((topic) => [`docs/${topic.slug}.html`, '0.7']),

@@ -75,9 +75,11 @@
         <li><b>Independent root path</b> — paste a path, browse for a folder, use a recent root, or reuse the current workspace root.</li>
         <li><b>Useful search controls</b> — query text, values or formula fragments; optional case-sensitive and regex modes; file patterns such as <code>*.xlsx; reports/**</code>.</li>
         <li><b>Stays responsive</b> — progress, partial results and cancellation remain available across hundreds of files.</li>
+        <li><b>Honest discovery progress</b> — large roots show live entry, folder, spreadsheet-file, and current-directory progress while files are being discovered, so a long scan never looks like a frozen app.</li>
         <li><b>Grouped evidence</b> — collapsible folder hierarchy, per-file and per-sheet counts, cell references, formula markers and highlighted matched text.</li>
         <li><b>Preview before opening</b> — inline row context keeps the real header row visible and highlights the hit cell.</li>
         <li><b>Open only the answer</b> — clicking a hit opens a read-only evidence view at the exact sheet and cell, without hijacking a workbook you are editing. Open the editable workbook explicitly when you intend to change it.</li>
+        <li><b>Evidence you can quote</b> — copy cell values from read-only evidence normally, without a false read-only warning; editing remains blocked.</li>
         <li><b>Fast refinement</b> — unchanged files can be reused when narrowing a search, and results can be exported as an xlsx evidence file.</li>
       </ul>
     </div>
@@ -104,6 +106,7 @@
         <li>Per-sheet hit badges keep the compact result hierarchy scannable.</li>
         <li>Regex, case-sensitive and formula-text modes are available.</li>
         <li>Cross-workbook replace is available directly from the results panel, with visible progress and cancellation for large replacements.</li>
+        <li>A subtle discovery hint introduces the clock icon for recent searches without stealing focus or opening history; it can be turned off in Settings.</li>
         <li>Very broad searches still count every match while the detailed match list stays manageable, so the app remains responsive.</li>
       </ul>
     </div>
@@ -125,6 +128,8 @@
         <li>Choose workbooks open in background tabs for comparison — XLTab loads what it needs automatically without making you activate each tab first.</li>
         <li>Ignore noisy columns such as timestamps without editing either source workbook.</li>
         <li>Navigate directly to differing cells using F7-style next/previous controls, in-diff search, column focus, and an overview map.</li>
+        <li>Pin exactly the evidence columns you choose — no implicit prefix freeze — while automatic and manual row keys appear as removable chips.</li>
+        <li>Swap comparison sides without losing hidden columns, value filters, the active in-diff search, row-key choices, pinned columns, or scroll context.</li>
         <li>Use per-column visibility and value filters in the diff view; each compared sheet keeps its own scroll position, focus, filters, and visibility choices when you switch away and back.</li>
         <li>Use explicit cell/row copy actions only when you intentionally want to reconcile one live workbook into the other.</li>
       </ul>
@@ -218,8 +223,8 @@
     <div class="morecell"><b>Favorites bar</b><span>A persistent strip of your most-used actions — bold/italic/underline, sort, filter, freeze, save, power tools. Customizable via the ✎ dialog, reorderable by drag, remembered across sessions. <a href="docs/favorites.html">Guide →</a></span></div>
     <div class="morecell"><b>Colors &amp; borders</b><span>Fill and font palettes with a native custom-color picker and last-used memory; border quick-menus with position presets plus Thin/Medium/Thick and line-color options. <a href="docs/favorites.html">Guide →</a></span></div>
     <div class="morecell"><b>Navigator</b><span>Ctrl+G opens a jump dialog: go to <code>Sales!B25</code> or <code>C5:C10</code>, or browse sheets, Excel tables, and populated sections with a live filter. <a href="docs/navigate-workbook.html">Guide →</a></span></div>
-    <div class="morecell"><b>Column management</b><span>The Navigator Columns tab lists every column with its header and hidden badge — search, check several, then Hide selected, Show all, or Show selected. Cross-workbook targeting flags incompatible headers before anything changes. <a href="docs/navigate-workbook.html">Guide →</a></span></div>
-    <div class="morecell"><b>Workspace layout control</b><span>Drag sidebar resize handles, collapse panels to rails, use focus mode to maximize content, and auto-fit worksheet columns without blowing up wide outliers.</span></div>
+    <div class="morecell"><b>Column management</b><span>The Navigator Columns tab lists every column with its header and hidden badge — search, use drag or Shift-click range gestures, then Hide selected, Show all, or Show selected. Cross-workbook targeting flags incompatible headers before anything changes. <a href="docs/navigate-workbook.html">Guide →</a></span></div>
+    <div class="morecell"><b>Workspace layout control</b><span>Drag sidebar resize handles, collapse panels to rails, use focus mode, collapse the ribbon with Ctrl+F1 for more worksheet height, and auto-fit worksheet columns without blowing up wide outliers.</span></div>
   </div>
   <figure class="frame"><img src="assets/p/favorites-palette.webp" width="2800" height="1718" loading="lazy" decoding="async" alt="XLTab favorites bar with the fill-color palette open showing curated swatches and a custom color option" /></figure>
   <figure class="frame"><video class="loop-video" width="1280" height="800" autoplay muted loop playsinline preload="metadata" poster="assets/v/navigator-columns-poster.png" aria-label="XLTab Navigator columns loop: inspect wide-workbook columns, search them, select targets, and hide matching columns across compatible sheets">

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0b0f17" />
+<title>Nothing to redo — XLTab Blog</title>
+<meta name="description" content="A feature story about XLTab 1.16 usability: honest folder-scan progress, copyable read-only evidence, diff setup that survives a swap, pinned columns, explicit keys, checkbox range gestures, and a collapsible ribbon." />
+<link rel="canonical" href="https://xltab.nimansoftware.com/blog/nothing-to-redo.html" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<meta property="og:title" content="Nothing to redo" />
+<meta property="og:description" content="A scan that admits it is working. Evidence you can quote. A comparison that survives being turned around. XLTab 1.16 is about protecting momentum." />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="XLTab" />
+<meta property="og:url" content="https://xltab.nimansoftware.com/blog/nothing-to-redo.html" />
+<meta property="og:image" content="https://xltab.nimansoftware.com/assets/p/diff-cover.webp" />
+<meta property="article:published_time" content="2026-12-12" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<script>(function(){try{var t=localStorage.getItem("xltab-theme");if(!t&&window.matchMedia)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}})();</script>
+<link rel="stylesheet" href="../assets/site.css?v=20261202-3" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Nothing to redo",
+  "description": "A scan that admits it is working. Evidence you can quote. A comparison that survives being turned around. XLTab 1.16 is about protecting momentum.",
+  "image": "https://xltab.nimansoftware.com/assets/p/diff-cover.webp",
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "author": { "@type": "Organization", "name": "XLTab" },
+  "publisher": { "@type": "Organization", "name": "XLTab" },
+  "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/nothing-to-redo.html"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../icon.png" alt="" width="28" height="28" />XLTab</a>
+  <div class="nav-links" id="navlinks">
+    <a href="../index.html">Home</a>
+    <a href="../features.html">Features</a>
+    <a href="../docs.html">Documentation</a>
+    <a href="../blog.html" class="on" aria-current="page">Blog</a>
+    <a href="../release-notes.html">Release notes</a>
+    <a href="../index.html#faq">FAQ</a>
+    <a href="../privacy.html">Privacy</a>
+  </div>
+  <div class="nav-cta">
+    <a class="nav-dl" href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download</a>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+  </div>
+</div></nav>
+
+<main id="main" class="post-main">
+  <article class="post-article">
+    <nav class="post-breadcrumb" aria-label="Breadcrumb"><a href="../blog.html">Blog</a><span>/</span><b>Usability</b></nav>
+
+    <header class="post-hero">
+      <p class="eyebrow">Feature story · Usability</p>
+      <h1>Nothing to redo</h1>
+      <p class="post-dek">A scan that admits it is working. Evidence you can quote. A comparison that survives being turned around. XLTab 1.16 is about the small frictions that steal momentum — and what happens when they are gone.</p>
+      <div class="post-byline">
+        <span>XLTab</span>
+        <time datetime="2026-12-12">Dec 12, 2026</time>
+        <span>9 min read</span>
+      </div>
+    </header>
+
+    <figure class="post-cover frame">
+      <img src="../assets/p/diff-cover.webp" width="2300" height="1100" fetchpriority="high" decoding="async" alt="The XLTab workbook diff workspace with key-aligned invoice rows, synchronized panes, filters, search, and changed cells highlighted" />
+      <figcaption>The comparison is already aligned, filtered, and searched. The important part is what does not happen when you turn it around: nothing is thrown away.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <p class="post-lede">Tuesday, 9:12 in the morning. The review meeting is at ten. The folder is called <code>close-nov</code>, which is optimistic, because inside it are several hundred spreadsheets, half of them named some variation of <code>final</code>, and the question is the kind that sounds simple only when someone else has to answer it: <i>did the Meridian correction actually make it into the version we sent?</i></p>
+
+      <p>You know the shape of the next hour if the tool gets in your way. Search the folder. Open the right file. Compare it with the version that came back. Hide the noise. Filter the evidence. Realize the comparison is facing the wrong direction. Swap it. Then — because software has a sense of humor — reconstruct every filter, column choice, search, and scroll position you had already built.</p>
+
+      <p>That last part is not the work. It is the tax the tool charges for letting you do the work. XLTab 1.16 is about refusing that tax.</p>
+
+      <h2 id="the-silent-minutes">The silent minutes are an interface problem</h2>
+
+      <p>The first moment arrives before there is even a result. You choose <b>Search across files…</b>, point at the close folder, type <code>Meridian</code>, and start the scan. The folder is large. Not theatrically large — just real-life large: monthly exports, archive folders, a directory somebody created called <code>do-not-use</code> and then continued using.</p>
+
+      <p>For a while, the scan is not reading spreadsheet contents at all. It is discovering what exists. Hundreds of directory entries. Thousands, perhaps. In the old silent version of this moment, the dialog says it is discovering spreadsheet files and then appears to think about its choices. Nothing moves. Nothing counts. Nothing admits whether the application is working, stuck, or simply offended by your folder structure.</p>
+
+      <p>This is how users lose trust before a feature has even begun. Not because the scan takes time — serious work is allowed to take time — but because silence leaves you alone with the worst possible interpretation. A counter is not a cosmetic detail. It is evidence of life.</p>
+
+      <p>Now the discovery phase says what it knows: entries scanned, folders visited, spreadsheet files found, and the directory currently being walked. The numbers move before the first match exists. Sometimes the most important progress is not a result. It is the difference between <i>nothing is happening</i> and <i>this is exactly what is happening</i>.</p>
+
+      <blockquote>
+        <p>A spinner asks for faith. A counter gives evidence.</p>
+      </blockquote>
+
+      <h2 id="evidence-you-can-quote">Evidence is not a museum exhibit</h2>
+
+      <p>The first useful hit is in a CSV inside the archive folder. You open it. XLTab does what it has always done here: it opens a separate read-only evidence tab at the exact sheet and cell, rather than hijacking a workbook you may already be editing. <code>INV-2001</code>. <code>Meridian Supplies</code>. The row is there, the context is there, and the banner is honest: opened from disk, editing disabled.</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/workspace-search-evidence.png" width="2800" height="1718" loading="lazy" decoding="async" alt="An XLTab read-only search evidence tab opened at the exact Meridian Supplies cell, with search results still visible in the sidebar" />
+        <figcaption>Read-only evidence at the exact cell. The protection is real — but copying a value is reading, not editing.</figcaption>
+      </figure>
+
+      <p>Read-only is the correct boundary. Evidence should not mutate because you leaned on the wrong key. But then the next small moment arrives: you need the invoice number in your reply. You select the cell and press copy.</p>
+
+      <p>For a tool, this is a surprisingly philosophical act. Copying is not changing. It is reading with your clipboard. Yet over-cautious software often treats any clipboard gesture inside a protected workbook as an attempted edit, throws a warning, and forces you to transcribe seven characters by hand like a medieval scribe. The old dialog did not stop you from copying; it simply scolded you while you did it — the worst of both worlds.</p>
+
+      <p>Now the boundary is drawn where it always should have been. You can copy the value normally, without a false read-only warning. You still cannot edit the evidence. Protection remains protection. It just stops confusing quotation with mutation.</p>
+
+      <h2 id="the-direction-of-a-comparison">The comparison has a direction — your attention does not</h2>
+
+      <p>The evidence leads to the real question. You open October and November and press <b>Diff</b>. Rows align by invoice number. You hide the export timestamp column because it changes in every row and means nothing. You filter to changed rows. You search for Meridian. You pin the invoice column so identity stays visible while the rest of the sheet moves underneath. The review has a shape now — a shape you built deliberately.</p>
+
+      <p>Then you notice the direction is backwards for the question you were asked. You sent October out; November came back. Added and removed mean different things depending on which side is left and which is right. So you press swap.</p>
+
+      <p>In a lesser tool, this is the moment the floor disappears. The endpoints exchange places and the workspace congratulates itself on being flexible by treating the comparison as a brand-new pair of files. Hidden columns return. Filters vanish. The active search disappears. Keys reset. Pinned columns forget why they were pinned. You are back at the beginning, holding the same evidence and none of the context you built around it.</p>
+
+      <p>Nothing about the reversal requires that amnesia. Swapping left and right changes the direction of interpretation. It does not change which columns are noise, which rows you were inspecting, or where your attention was. XLTab now treats it that way. Swap the endpoints and the comparison reverses; the view you constructed survives. Hidden columns stay hidden. Filters stay filters. The active search, row-key choices, pinned columns, and scroll context remain yours.</p>
+
+      <p>Choose a genuinely different pair of files and the workspace starts clean, as it should. This is not memory as magic. It is memory with a correct boundary: same evidence, reversed direction — keep the view. Different evidence — do not contaminate it.</p>
+
+      <h2 id="columns-that-stay-put">Pinned means exactly what you pinned</h2>
+
+      <p>The pin itself matters more than it first sounds. Wide comparisons are a sideways walk through evidence. Invoice is at the left; the meaningful note is fifteen columns east. By the time you reach the note, the invoice number has scrolled away, and now you are remembering identifiers in your head — the one job the computer is explicitly better at than you.</p>
+
+      <p>Spreadsheet freeze panes usually think in prefixes: freeze through column D means A, B, C, and D. That is fine for a worksheet. It is wrong for a comparison. In a review, you may want exactly Invoice and nothing else. Perhaps Invoice and Status. Perhaps only the seventeenth column, because that is where the SKU lives. XLTab's diff pinning follows the narrower truth: pin the individual columns you choose. Pinning column D does not silently imprison A through C. Multiple pinned columns keep their original comparison order, and unpinned columns continue scrolling behind them.</p>
+
+      <p>The same philosophy shows up in row keys. Keys decide which row in one workbook is the same logical row in the other. They are too important to hide behind a vague status line. Automatic keys and manual keys now appear as what they are: labeled chips in the comparison status area. If the automatic key is wrong, remove it. If a manual key is no longer helping, remove it. The alignment is not a secret the tool keeps from you. It is part of the evidence.</p>
+
+      <h2 id="thirteen-checkboxes">Thirteen checkboxes are twelve too many</h2>
+
+      <p>Every serious review eventually becomes a checkbox problem. Hide these columns. Include these values. Select those sheets. Choose the compatible targets. Individually, each click is nothing. Repetition turns them into a small ceremony of avoidance: click, move, click, move, click, thirteen times, while the actual question waits.</p>
+
+      <p>Windows users already know the gestures that solve this, even if they have never named them. Drag across adjacent entries as if painting them. Or click the first, hold Shift, click the last. XLTab now speaks both. Start on a checkbox and drag downward: the first box's new setting becomes the paint, so a drag that begins by checking an unchecked box checks the boxes you pass over; a drag that begins by unchecking clears them. Click one row and Shift-click another: the inclusive range takes the first row's resulting setting.</p>
+
+      <p>The restraint matters as much as the gesture. Painting starts on the checkbox itself, so clicking row text still does what row text is supposed to do. Navigator can still jump to a column; row actions remain row actions. This is not a strange new mode invented for the sake of a release note. It is the desktop behavior your hand already expected, finally present in diff filter lists, column choice lists, Navigator, and similar sheet-selection surfaces.</p>
+
+      <h2 id="space-is-a-feature">Sometimes the best interface is less interface</h2>
+
+      <p>Then there is the simplest complaint in all of spreadsheet work: the rows you need are always just below the bottom of the screen.</p>
+
+      <p>The ribbon is useful. Nobody is marching against formatting, filtering, or freeze panes. But reading evidence is not the same activity as editing it. Sometimes the most valuable control is the one that removes vertical chrome and gives the worksheet back its height. XLTab's ribbon now collapses app-wide with the Ribbon control or <b>Ctrl+F1</b>. The formula bar, sheet controls, and workbook content remain; the ribbon steps aside until you ask for it again.</p>
+
+      <p>It lasts only for the current app session, because that is what it should be. No workbook is changed. No preference becomes a surprise for tomorrow. You are merely allowed to decide that, for the next ten minutes, seeing five more rows matters more than seeing every command.</p>
+
+      <h2 id="the-hint-that-knows-its-place">A hint that knows its place</h2>
+
+      <p>Discoverability has a failure mode nobody admits in screenshots: the helpful hint that interrupts the task it was meant to explain. Search history is genuinely useful — the last few keywords are often exactly the follow-up questions you need — but a history menu that opens while you type is not help. It is interference wearing a friendly hat.</p>
+
+      <figure class="post-inline-wide frame">
+        <img src="../assets/p/open-search-history.png" width="1230" height="680" loading="lazy" decoding="async" alt="The XLTab search field with the recent-search clock menu open beside grouped open-workbook results" />
+        <figcaption>The clock opens only when asked. The discovery hint points; it does not interrupt.</figcaption>
+      </figure>
+
+      <p>So the discovery hint behaves like a good colleague. When recent searches exist and the clock has not yet been discovered, a subtle badge and one short pulse mark it; reduced-motion users receive the quiet badge without the pulse. No focus moves. No menu opens. Enter still means search; Escape still means escape. Once you use the clock, XLTab treats the hint as discovered. If you do not want the hint at all, Settings turns it off. The feature is still there either way. The interface merely stopped assuming that unknown and unwanted are the same thing.</p>
+
+      <h2 id="the-smallness-is-the-point">The smallness is the point</h2>
+
+      <p>None of these changes is the kind of feature that dominates a launch video. A live counter during discovery. A clipboard that understands the difference between reading and writing. A comparison that remembers your filters when turned around. A pin that means exactly the column you pinned. A checkbox range gesture. A collapsible ribbon. A hint that does not interrupt.</p>
+
+      <p>Put them in a list and they look small. Put them in a morning and they are the difference between momentum and repair work. The scan does not make you wonder. The evidence does not make you transcribe. The comparison does not make you rebuild. The columns do not make you remember. The checkboxes do not make you repeat. The ribbon does not take rows it does not need. The hint does not steal the keyboard.</p>
+
+      <aside class="post-factbox" aria-label="XLTab 1.16 usability behavior in practice">
+        <h3>In practice</h3>
+        <ul>
+          <li>Large folder scans show live discovery counts — entries scanned, folders visited, spreadsheet files found, and current directory context — before content matches begin.</li>
+          <li>Read-only search evidence can be copied normally without a false editing warning; editing remains blocked.</li>
+          <li>Swapping diff endpoints preserves hidden columns, value filters, the active in-diff search, row-key choices, pinned columns, and scroll context.</li>
+          <li>Diff pinning applies to exactly the individual columns you choose — not an implicit prefix of columns.</li>
+          <li>Automatic and manual row keys appear as removable Auto/Manual chips in the comparison status area.</li>
+          <li>Checkbox lists in diff, Navigator, and similar selection surfaces support drag painting and click + Shift-click range toggles.</li>
+          <li>The ribbon can collapse app-wide for the session with the Ribbon control or Ctrl+F1.</li>
+          <li>The search-history hint uses a subtle badge and brief pulse when history is available but undiscovered, never moves focus or opens history by itself, respects reduced motion, and can be disabled in Settings.</li>
+        </ul>
+      </aside>
+
+      <p>That is what usability actually is when it is working. Not decoration. Not novelty. The steady removal of tiny moments in which the tool makes you do the same thing twice.</p>
+
+      <h2 id="back-to-tuesday">Back to Tuesday</h2>
+
+      <p>By 9:31 the scan has found the file. By 9:36 the evidence is open. By 9:44 the comparison has answered the real question: the correction is present, the amount matches, and the row that looked alarming is an ordering artifact rather than a deletion. At 9:47 you reverse the comparison to check the added/removed direction the way the auditor will read it. Nothing disappears. There is nothing to reconstruct, so there is nothing to complain about.</p>
+
+      <p>At 9:52 the reply is written. It includes the invoice number you copied, not retyped. It mentions the exact comparison evidence, not a vague assurance. You make the meeting with eight minutes to spare.</p>
+
+      <p>The folder is still large. The spreadsheets are still messy. The work is still yours. But for one morning, the tool never asks you to repeat yourself — and that turns out to be a feature you feel long after you stop noticing it.</p>
+
+      <div class="post-next" aria-label="Continue reading">
+        <div>
+          <span class="post-next-label">Continue</span>
+          <h2>Explore the workflow</h2>
+        </div>
+        <div class="post-next-links">
+          <a href="../release-notes.html#v1-16">Read the 1.16 release notes</a>
+          <a href="../docs/workbook-diff.html">Read the diff guide</a>
+          <a href="../docs/workspace-search.html">Read the search across files guide</a>
+          <a href="workbook-diff.html">Read the workbook diff story</a>
+          <a href="https://apps.microsoft.com/detail/9N1TDMMXJTDV">Download XLTab</a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 XLTab. All rights reserved.</span>
+  <span class="flinks"><a href="../index.html">Home</a> · <a href="../features.html">Features</a> · <a href="../docs.html">Documentation</a> · <a href="../blog.html">Blog</a> · <a href="../release-notes.html">Release notes</a> · <a href="../privacy.html">Privacy</a> · <a href="https://github.com/nimansoftware/xltab-site/issues">Support</a></span>
+</div></footer>
+<script src="../assets/site.js?v=20261130-1"></script>
+</body>
+</html>

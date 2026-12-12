@@ -28,7 +28,7 @@
   "description": "Why XLTab highlights the exact matching characters instead of the whole cell, and how a quiet Enter-first search field, an honest sidebar, and cancellable replace change working-set search.",
   "image": "https://xltab.nimansoftware.com/assets/p/open-search-results.png",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "XLTab" },
   "publisher": { "@type": "Organization", "name": "XLTab" },
   "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/search-open-workbooks.html"
@@ -94,9 +94,11 @@
 
       <p>Watch what happens when you type in the search box at the top of XLTab. Nothing. And that nothing is engineered.</p>
 
-      <p>Spreadsheet work is timing-sensitive. You might have a large workbook open, a batch of files still loading, a diff running in another tab. A search box that scans on every keystroke is a search box that taxes the machine exactly when you can least afford it — and worse, it makes your own typing stutter in front of you. So XLTab's field is deliberately quiet. What you type is yours alone until you press <b>Enter</b>. The application does not even <i>hear</i> the query before that — the field keeps its own state, isolated from everything the workbook shell is doing, so a heavy moment elsewhere in the app can never reach back and interfere with the sentence you are still writing.</p>
+      <p>Spreadsheet work is timing-sensitive. You might have a large workbook open, a batch of files still loading, a diff running in another tab. A search box that scans on every keystroke is a search box that taxes the machine exactly when you can least afford it — and worse, it makes your own typing stutter in front of you. So XLTab's field is deliberately quiet. What you type is yours alone until you press <b>Enter</b>. XLTab does not start searching before that, so a heavy moment elsewhere in the app can never reach back and interfere with the sentence you are still writing.</p>
 
       <p>There is a small clock icon at the edge of the field. It is easy to miss, and it is supposed to be. It never opens on its own — not when you focus the field, not while you type. But click it, and there is your memory: the last few things you searched for, most recent first. <code>Meridian</code>. <code>surcharge</code>. <code>INV-1042</code>. Arrow down, Enter, and the term is back in the field, ready to run again. The working week is repetitive — the same customer, the same invoice number, the same status code — and the clock is how the tool remembers the repetition without ever nagging you about it. Escape dismisses the list; Escape again clears the field. Everything is exactly where your fingers expect it, including the silence.</p>
+
+      <p>Because the clock is deliberately quiet, XLTab now makes its presence discoverable without making it noisy. When recent searches exist and you have not yet discovered the history control, a small badge appears on the clock and gives one brief pulse. It does not open the list, move focus, or interrupt typing; reduced-motion users receive the quiet badge without the pulse. Once you use the clock, the hint is marked as discovered and the interruption — such as it was — is over. Settings can turn the hint off. History itself remains available either way, which is the correct order of things: discovery aids should be optional; memory should not disappear with them.</p>
 
       <figure class="post-inline frame">
         <img src="../assets/p/open-search-history.png" width="1230" height="680" loading="lazy" decoding="async" alt="The XLTab search field with its clock-triggered list of recent search keywords" />
@@ -145,7 +147,7 @@
         <h3>In practice</h3>
         <ul>
           <li>The search field never scans while you type — it listens on Enter, clears on Escape, and stays responsive no matter what the workbooks are doing.</li>
-          <li>Recent keywords live behind a small clock trigger and appear only when asked, remembered separately per search context.</li>
+          <li>Recent keywords live behind a small clock trigger and appear only when asked, remembered separately per search context. An optional badge-and-pulse hint makes the control discoverable without opening it or stealing focus.</li>
           <li>Exact matching characters are highlighted — inside sidebar results and painted on the spreadsheet grid itself, even inside wrapped cells.</li>
           <li>Results stream into a resizable sidebar grouped by file and sheet; collapsing it preserves everything, and the match count stays visible in the rail.</li>
           <li>When hits span many workbooks, a result filter appears — narrowing groups by filename or path with an honest count, resetting with each new search.</li>

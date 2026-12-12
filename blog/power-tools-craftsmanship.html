@@ -28,7 +28,7 @@
   "description": "Trailing spaces, shouting caps, numbers stored as text — the mess arrives with the territory. XLTab's power tools fix it the way power should work: preview first, apply when it matches your intent.",
   "image": "https://xltab.nimansoftware.com/assets/p/tools-preview.png",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "XLTab" },
   "publisher": { "@type": "Organization", "name": "XLTab" },
   "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/power-tools-craftsmanship.html"
@@ -112,7 +112,7 @@
         <figcaption>The preview before the write: exact counts, three honest warnings, and a representative table — <i>CRM Export!A2</i> before and after — so you inspect the actual change, not a promise about it. 69 unchanged cells counted honestly, because sameness is not change.</figcaption>
       </figure>
 
-      <p>Three warnings, in plain language, before a single cell is written: formula cells are skipped unless you explicitly enable otherwise — and if you do, they are replaced by their cached values, never silently overwritten as text. Merged and rich-text cells are skipped conservatively. And the edits themselves run as undoable spreadsheet commands, batched by sheet — because even after all this care, undo is the final safety net, and the tool knows it.</p>
+      <p>Three warnings, in plain language, before a single cell is written: formula cells are skipped unless you explicitly enable otherwise — and if you do, they are replaced by their cached values, never silently overwritten as text. Merged and rich-text cells are skipped conservatively. And the edits themselves remain undoable, sheet by sheet — because even after all this care, undo is the final safety net, and the tool knows it.</p>
 
       <p>Then the representative preview: exact cells, before and after. <code>CRM Export!A2: " nancy whitfield"</code> — the leading space you could not see in the grid, visible at last in the diff-like listing — becoming <code>nancy whitfield</code>. And underneath, the count that proves the honesty: <i>69 unchanged</i>. Cells that were already clean are counted as unchanged, not lumped into a flattering total. The tool tells you what it will do, what it will not do, and what does not need doing — three different numbers, because they are three different truths.</p>
 

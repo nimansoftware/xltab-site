@@ -73,7 +73,7 @@ export const coreSections = [
 <p>The <b>Session</b> menu includes <b>Remember workspace on close</b>. It is off unless you enable it. When enabled, closing XLTab records one temporary workspace description; the next launch asks whether you want to restore it or dismiss it. Restoring reopens workbook tabs already saved on disk in their previous order, restores the folder workspace and filename filter, prepares search inputs, and recreates comparisons when both source workbooks can be reopened from their original files.</p>
 <p>Session restore is deliberately conservative. It does not save workbook contents, unsaved changes, or a permanent workspace library. Search settings are restored without starting a new scan, and files that no longer exist are reported individually while the rest of the workspace continues opening.</p>
 <h2 id="collapse-rails">Collapse and restore sidebars</h2>
-<p>Both workspace and search sidebars can collapse to slim rails. The seam strip preserves the current state: collapsing a search sidebar hides the panel but does not discard results. Use the same strip or rail again to restore the panel. Sidebar width can also be adjusted by dragging the resize handle, and focus mode maximizes the workbook or comparison content area when you need fewer panels on screen. These controls are keyboard-focusable and expose their action through accessible names and fast tooltips.</p>
+<p>Both workspace and search sidebars can collapse to slim rails. The seam strip preserves what you were doing: collapsing a search sidebar hides the panel but does not discard results. Use the same strip or rail again to restore the panel. Sidebar width can also be adjusted by dragging the resize handle, focus mode maximizes the workbook or comparison content area, and the Ribbon control or Ctrl+F1 collapses the ribbon across workbook tabs when you need more vertical space. Ribbon collapse lasts only for the current app session; it does not change workbook content. These controls are keyboard-focusable and expose their action through accessible names and fast tooltips.</p>
 <h2 id="good-workflow">Recommended working-set workflow</h2>
 <ol class="steps">
 <li>Open a folder that represents a project or audit area.</li>
@@ -140,7 +140,7 @@ export const coreSections = [
 <li>Choose a hit to activate its workbook and jump to the exact sheet and cell.</li>
 <li>Use the ✕ <b>Close search results</b> control in the results header when finished. Closing clears the active search and top search input immediately. The separate collapse strip only hides the panel and preserves results.</li>
 </ol>
-<p>The clock icon beside the field opens your recent keywords — only when clicked, never while you type. Recents are remembered separately per search context, so open-workbook searches and workspace folder searches keep their own histories.</p>
+<p>The clock icon beside the field opens your recent keywords — only when clicked, never while you type. When recent history exists and the clock has not yet been discovered, a subtle badge and brief pulse mark it without moving focus or opening the menu; reduced-motion users receive the badge without the pulse. After you use the clock, XLTab treats the hint as discovered, and Settings can turn the hint off. Recents are remembered separately per search context, so open-workbook searches and workspace folder searches keep their own histories.</p>
 <h2 id="options">Search options</h2>
 <table class="doc-table"><thead><tr><th>Option</th><th>Behavior</th></tr></thead><tbody>
 <tr><td><b>Aa</b> Match case</td><td>Uppercase and lowercase letters must match exactly.</td></tr>
@@ -175,7 +175,7 @@ export const coreSections = [
 <li>Type or choose a root path. You can search a folder or a supported spreadsheet file path.</li>
 <li>Enter text, a value, or a formula fragment. Regex and case options control matching.</li>
 <li>Optionally narrow file patterns before starting.</li>
-<li>Start the search and watch progress appear in the dialog.</li>
+<li>Start the search and watch progress appear in the dialog. While large roots are being discovered, XLTab shows live discovery counts — entries scanned, folders visited, spreadsheet files found, and current directory context — so the scan never looks silently frozen.</li>
 </ol>
 <h2 id="formats">Searchable formats</h2>
 <p>Search across files can scan <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> content. Legacy binary <code>.xls</code> scanning is useful for discovery even though dependable editing of that format is not claimed.</p>
@@ -195,7 +195,7 @@ export const coreSections = [
 </ul>
 <p>When a folder workspace is open, the same sidebar can hold either view: use the <b>Folder / Results</b> switch at the top of the panel to flip between the folder tree and search results without losing either one.</p>
 <h2 id="open-hit">Open a hit safely</h2>
-<p>Choosing a hit opens a separate read-only search evidence view at the exact sheet and cell. This avoids hijacking a workbook you already have open for editing. If the same file is already open independently, XLTab keeps the contexts explicit instead of silently replacing your editable tab. You can choose <b>Open editable workbook</b> when you intentionally want a normal editable tab.</p>
+<p>Choosing a hit opens a separate read-only search evidence view at the exact sheet and cell. This avoids hijacking a workbook you already have open for editing. If the same file is already open independently, XLTab keeps the contexts explicit instead of silently replacing your editable tab. You can copy cell values from the evidence view normally, without a false read-only warning; editing remains blocked. Choose <b>Open editable workbook</b> when you intentionally want a normal editable tab.</p>
 <h2 id="cache">Refine faster</h2>
 <p>Completed scans can reuse unchanged workbook contents for fast refinement. Narrowing or changing the query may avoid restarting the entire scan, while file changes and missing paths are surfaced rather than hidden.</p>
 <h2 id="export">Export evidence</h2>
@@ -212,7 +212,7 @@ export const coreSections = [
       {
         slug: 'workbook-diff', kind: 'Deep dive', minutes: '7 min read',
         title: 'Compare workbooks with Diff',
-        summary: 'Compare workbook versions in a dedicated diff workspace with key alignment, column visibility/value filters, in-diff search, persistent view state, and safe copy actions.',
+        summary: 'Compare workbook versions in a dedicated diff workspace with key alignment, column visibility/value filters, in-diff search, persistent view setup, and safe copy actions.',
         related: ['workspace-search', 'spreadsheet-editing', 'reference-troubleshooting'],
         body: `
 <p class="doc-intro">Workbook diff is for answering “what changed?” between two spreadsheet versions without manually scanning sheets side by side. It opens a dedicated comparison workspace with synchronized grids, sheet-level navigation, key-column alignment, difference filtering, and a detailed cell inspector.</p>
@@ -222,7 +222,7 @@ export const coreSections = [
 <li>Open the workbook or workbooks you want to compare.</li>
 <li>Choose <b>Diff</b> in the titlebar.</li>
 <li>If two or more workbook tabs are open, XLTab compares the active workbook with another open workbook. If fewer are open, XLTab prompts you to pick comparison files.</li>
-<li>Use the left/right workbook selectors in the diff toolbar to change either side, or the swap button to reverse direction. Workbooks open in background tabs are loaded automatically for comparison without forcing you to activate those tabs first.</li>
+<li>Use the left/right workbook selectors in the diff toolbar to change either side, or the swap button to reverse direction. Swapping endpoints preserves the current comparison setup — hidden columns, filters, the active search, key choices, pinned columns, and scroll context — instead of making you rebuild the review. Workbooks open in background tabs are loaded automatically for comparison without forcing you to activate those tabs first.</li>
 </ol>
 <p>The diff tab keeps the compared versions stable while you inspect them. Selecting a workbook that is open only in a background tab loads its comparison data in the background, with visible preparation status and without opening it in a full editor view just for read-only comparison. Workbooks still opening are prioritized where possible; failed or unavailable files are omitted or explained instead of silently clearing the comparison. Use <b>Refresh</b> to bring in the latest workbook contents after editing either side.</p>
 <h2 id="modes">Choose what “different” means</h2>
@@ -233,7 +233,7 @@ export const coreSections = [
 <tr><td><b>Unimportant</b></td><td>Include or hide differences classified as unimportant, such as ignored-column or tolerance-filtered differences.</td></tr>
 </tbody></table>
 <h2 id="keys">Use key columns deliberately</h2>
-<p>Key columns tell the diff engine how rows in one workbook correspond to rows in the other. This matters when rows are reordered. XLTab can choose automatic keys where the sheet shape supports them, or you can toggle key columns in the column headers. Use stable identifiers such as invoice number, employee ID, SKU, or project code. Without a reliable key, row insertion or ordering differences can look like content changes; use <b>Reset automatic keys</b> to return to the automatic choice.</p>
+<p>Key columns tell the comparison how rows in one workbook correspond to rows in the other. This matters when rows are reordered. XLTab can choose automatic keys where the sheet shape supports them, or you can toggle key columns in the column headers. Current keys appear as removable <b>Auto</b> or <b>Manual</b> chips in the comparison status area, so the alignment decision is visible and can be corrected directly. Use stable identifiers such as invoice number, employee ID, SKU, or project code. Without a reliable key, row insertion or ordering differences can look like content changes; use <b>Reset automatic keys</b> to return to the automatic choice.</p>
 <h2 id="ignore">Ignore noisy columns</h2>
 <p>Use the header-row mode control to decide how comparisons treat header rows: automatic detection, always the first row, or no header. The mode affects how rows align and how header cells are compared, so choose it to match the files you actually have — automatic fits most sheets, while headerless exports and multi-row banner headers benefit from an explicit choice.</p>
 <p>Use the ignore-column control in a column header for values you do not want to drive the comparison, such as timestamps, volatile calculations, or export metadata. Ignoring a column changes comparison classification; it does not edit the source workbook.</p>
@@ -247,10 +247,10 @@ export const coreSections = [
 </ul>
 <h2 id="view-state">Filter, focus, and resume inspection</h2>
 <ul class="check-list">
-<li>Column visibility controls hide noisy columns in the diff view without editing either source workbook.</li>
-<li>Per-column value filters narrow large comparisons, and the column headers remain available even when a filter hides every row.</li>
+<li>Column visibility controls hide noisy columns in the diff view without editing either source workbook. Pin only the evidence columns you need — pinning column D does not implicitly freeze A through C — and unpin them from their headers when the review moves on.</li>
+<li>Per-column value filters narrow large comparisons, and the column headers remain available even when a filter hides every row. In filter and column-choice checkbox lists, drag from a checkbox to paint adjacent rows or use click then Shift-click for an inclusive range.</li>
 <li>Column focus and in-diff search help isolate one field or locate exact values inside a large comparison. Search highlights matching cells, jumps to the first hit, shows the current position within all matches, and supports previous/next cycling.</li>
-<li>Each compared sheet remembers its own scroll position, focus, visibility, and filter choices when you switch sheets or app tabs and come back before quitting XLTab.</li>
+<li>Each compared sheet remembers its own scroll position, focus, visibility, pinned columns, key choices, and filter choices when you switch sheets or app tabs and come back before quitting XLTab. The same memory boundary applies when endpoints are swapped; changing to a genuinely different pair of files starts cleanly.</li>
 </ul>
 <h2 id="copy-actions">Copy cell or row values carefully</h2>
 <p>The inspector can copy a selected cell or the intersecting row cells left-to-right or right-to-left when the row/column mapping is unambiguous and the target workbook is live. Formatting is not copied. Row copy is deliberately unavailable for inserted or deleted rows where XLTab cannot write safely.</p>
@@ -350,7 +350,7 @@ export const coreSections = [
 <ul class="check-list">
 <li><b>Jump to a column</b> — click a row to activate that column on the sheet.</li>
 <li><b>Toggle one column</b> — the eye button hides or shows that column and keeps the dialog open for more changes.</li>
-<li><b>Select several</b> — checkboxes mark columns for a bulk action; filtered results stay selectable.</li>
+<li><b>Select several</b> — checkboxes mark columns for a bulk action; filtered results stay selectable. Drag downward from a checkbox to paint its new setting across adjacent rows, or click one checkbox and Shift-click another to apply that setting to the inclusive range.</li>
 <li><b>Search columns</b> — the field beside the actions matches column letters and header names.</li>
 <li>Names that fit display in full; an unusually long header scrolls horizontally within its own row.</li>
 </ul>
@@ -362,7 +362,7 @@ export const coreSections = [
 </tbody></table>
 <p>By default each action applies to the active sheet, closes the dialog, and returns you to the workbook — so a bulk change is a single deliberate step, not a mode you have to exit. Both selected-column actions enable whenever at least one column is checked; hiding an already-hidden column is a safe no-op.</p>
 <h2 id="cross-workbook">Cross-workbook targeting</h2>
-<p>When other workbooks are open, the Columns tab can also target their sheets. Sheets with exactly compatible row-1 headers are normally selectable, even when their sheet names differ. Sheets with incompatible headers remain visible but are flagged with the first exact mismatch — for example a case difference or an extra non-empty header — instead of silently disappearing.</p>
+<p>When other workbooks are open, the Columns tab can also target their sheets. Sheets with exactly compatible row-1 headers are normally selectable, even when their sheet names differ. Sheets with incompatible headers remain visible but are flagged with the first exact mismatch — for example a case difference or an extra non-empty header — instead of silently disappearing. Target checkbox lists support the same drag-painting and Shift-click range gestures as the column list.</p>
 <p>Before any cross-workbook change is applied, XLTab blocks selected incompatible targets and shows a warning naming the first mismatch. You can cancel everything or dismiss the warning and apply only to the current sheet plus compatible targets. Target selections are remembered only for the app session and are never written to disk.</p>
 <div class="callout warning"><b>Hidden columns are not deleted.</b> Hiding changes visibility only — formulas, values, and references keep working. There is deliberately no “hide every column” button; hiding a whole sheet's columns leaves a blank grid and is almost never the intent.</div>
 <h2 id="read-only">Read-only safety</h2>

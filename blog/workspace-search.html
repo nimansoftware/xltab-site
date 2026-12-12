@@ -28,7 +28,7 @@
   "description": "Why XLTab searches folders of spreadsheets before opening anything, and how progressive results, inline previews, and read-only evidence change the way spreadsheet questions get answered.",
   "image": "https://xltab.nimansoftware.com/assets/p/workspace-search-evidence.png",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "XLTab" },
   "publisher": { "@type": "Organization", "name": "XLTab" },
   "mainEntityOfPage": "https://xltab.nimansoftware.com/blog/workspace-search.html"
@@ -100,7 +100,9 @@
 
       <p>So instead of opening anything, you open the search. Tools, then <b>Search across files…</b>. Point it at the invoices folder — or the whole project root, because the scan does not care how deep the structure goes. Type <code>Meridian</code>. Press Search.</p>
 
-      <p>No workbook tabs open. Nothing renders. Nothing loads into a grid you have to look at. XLTab reads <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> files in worker threads, off the same interface you are still sitting in — because a search that freezes the window while you wait is a search you learn not to run.</p>
+      <p>No workbook tabs open. Nothing loads into a grid you have to look at. XLTab reads <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> files without taking over the window you are still sitting in — because a search that freezes the app while you wait is a search you learn not to run.</p>
+
+      <p>Even before the first answer arrives, the scan tells the truth about its own work. A large root no longer sits behind a silent <i>Discovering spreadsheet files</i> message while you wonder whether the application has frozen. The line keeps moving: entries scanned, folders visited, spreadsheet files found, and the directory currently being walked. It is not decoration. It is the difference between waiting with evidence and waiting on faith.</p>
 
       <p>Then the first answer arrives before the scan is even finished.</p>
 
@@ -130,6 +132,8 @@
 
       <p>Why? Because opening evidence is not the same act as opening a workbook for editing, and a tool that blurs the two will eventually hurt you. Imagine you already had <code>statement.csv</code> open with half-finished corrections in it. A search hit that silently reused — or worse, replaced — that tab would be a small betrayal every single time. So XLTab keeps the contexts separate. Evidence stays evidence. Your editable workbooks stay exactly as you left them. And when you decide, deliberately, that this file should become editable, the button is right there: <b>Open editable workbook</b>. A choice, not an accident.</p>
 
+      <p>Read-only does not mean useless. When the row in front of you is the answer, you can select cells and copy their values normally — into the audit note, the email, the ticket — without a false warning claiming that copying is editing. Editing remains blocked, exactly as promised. But evidence that cannot be quoted is evidence you have to retype, and retyping is where small transcription errors begin.</p>
+
       <h2 id="shapes-to-you">The panel shapes itself around the moment</h2>
 
       <p>While all of this is happening, the search panel itself is quietly accommodating the way the work actually ebbs and flows.</p>
@@ -144,7 +148,7 @@
 
       <p>This is the moment the small, unglamorous details earn their keep. You open the search again. The dialog remembers: the roots you searched are there under <b>Recent roots…</b>, and your earlier terms — <code>Meridian</code>, <code>credit note</code> — are waiting under <b>Recent keywords…</b>. The ritual of an audit is repetition: same folder, evolving questions. The tool meets you where the repetition actually is.</p>
 
-      <p>You pick the root, type the new query, run it — and this is the part you feel rather than see. Most of those files have not changed since the first scan. XLTab knows, because it remembers what it extracted and checks each file's modified time and size before re-reading a single cell. Unchanged workbooks are reused; only the ones that actually changed are scanned again. The second question costs a fraction of the first. And the cache never lies to you: edit a file outside XLTab, and the next search reads it fresh — because evidence built on a stale snapshot is not evidence at all.</p>
+      <p>You pick the root, type the new query, run it — and this is the part you feel rather than see. Most of those files have not changed since the first scan. XLTab recognizes that before re-reading them. Unchanged workbooks can reuse their earlier results; only the ones that actually changed are scanned again. The second question costs a fraction of the first. And the shortcut never lies to you: edit a file outside XLTab, and the next search reads it fresh — because evidence built on a stale answer is not evidence at all.</p>
 
       <h2 id="too-much-evidence">When the search succeeds too well</h2>
 
@@ -175,10 +179,11 @@
         <h3>In practice</h3>
         <ul>
           <li>Search scans xlsx, xlsm, xls, and csv files under any root — without opening a single workbook tab.</li>
+          <li>Discovery reports live progress — entries scanned, folders visited, spreadsheet files found, and the current directory — so large scans never look frozen.</li>
           <li>Results stream in as they are found, and a promising hit can be opened while the scan is still running.</li>
           <li>Inline previews pin the sheet's real header row and show the rows around each hit; several previews can be compared at once.</li>
           <li>Matching text is highlighted exactly — the characters themselves, never the whole cell as one block.</li>
-          <li>Clicking a hit opens a read-only search result at the exact sheet and cell — editable workbooks are never hijacked.</li>
+          <li>Clicking a hit opens a read-only search result at the exact sheet and cell — editable workbooks are never hijacked. Cell values can be copied normally from evidence; editing remains blocked.</li>
           <li>The results panel resizes, collapses to a rail with the match count visible, and preserves results until you deliberately clear them.</li>
           <li>Recent roots and keywords remember recurring searches; unchanged files are reused across scans instead of re-read.</li>
           <li>Every file group carries its folder path relative to the scan root — provenance is part of the evidence. When results span many files, a filter bar appears — narrowing groups by name <i>or that folder hierarchy</i> with an honest n/N count, clearing with Escape, and resetting with every new search.</li>
@@ -195,7 +200,7 @@
 
       <p>Most tools treat search as a feature that starts inside a file. But spreadsheet work does not start inside a file. It starts with a question about a folder — an archive, a project, a downloads directory, two years of invoices. The file is the middle of the story, not the beginning.</p>
 
-      <p>That is why the scan runs in worker threads instead of the interface you are sitting in. Why results stream instead of batching. Why previews exist at all — because a match without its row is a clue, not an answer. Why evidence opens read-only, why collapse preserves, why the cache validates itself against the disk every single time, and why a cancelled scan never pretends to be a finished one. Each of these is a small decision. Together they add up to the only decision that matters: <b>the question comes before the file, and the evidence never lies about how it was gathered.</b></p>
+      <p>That is why the scan keeps the window usable while it works. Why results stream instead of batching. Why previews exist at all — because a match without its row is a clue, not an answer. Why evidence opens read-only, why collapse preserves, why unchanged files are checked before they are reused, and why a cancelled scan never pretends to be a finished one. Each of these is a small decision. Together they add up to the only decision that matters: <b>the question comes before the file, and the evidence never lies about how it was gathered.</b></p>
 
       <p>It is also why Search across files sits where it does in the larger shape of XLTab. In the <a href="folder-workspace.html">Folder workspaces story</a>, the folder was the map. In the <a href="workbook-tabs.html">workbook tabs story</a>, the tabs were the working set on your desk. Search is the bridge between them: it is how the map becomes a working set. You search the folder, open the two or three files that matter, and now they are tabs — ready for editing, for <a href="../docs/search-open-workbooks.html">search across the open set</a>, for <a href="../docs/workbook-diff.html">diff</a> when the question changes from <i>where is it?</i> to <i>what changed?</i></p>
 

@@ -64,7 +64,7 @@
       <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Documentation","item":"https://xltab.nimansoftware.com/docs.html"},{"@type":"ListItem","position":2,"name":"Search and diff","item":"https://xltab.nimansoftware.com/docs.html#search-diff"},{"@type":"ListItem","position":3,"name":"Search across files and folders","item":"https://xltab.nimansoftware.com/docs/workspace-search.html"}]}</script>
       <nav class="doc-breadcrumb" aria-label="Breadcrumb"><a href="../docs.html">Documentation</a><span>/</span><a href="../docs.html#search-diff">Search and diff</a><span>/</span><b>Search across files and folders</b></nav>
       <header class="doc-topic-head">
-        <div class="doc-card-meta"><span class="doc-kind">Deep dive</span><span class="doc-minutes">9 min read</span><span class="doc-version">Applies to XLTab 1.15.0</span></div>
+        <div class="doc-card-meta"><span class="doc-kind">Deep dive</span><span class="doc-minutes">9 min read</span><span class="doc-version">Applies to XLTab 1.16.0</span></div>
         <h1>Search across files and folders</h1>
         <p class="lead">Scan xlsx, xlsm, xls, and csv files under any root path without opening tabs; see results as they are found, preview rows, open exact hits, and export evidence.</p>
       </header>
@@ -77,7 +77,7 @@
 <li>Type or choose a root path. You can search a folder or a supported spreadsheet file path.</li>
 <li>Enter text, a value, or a formula fragment. Regex and case options control matching.</li>
 <li>Optionally narrow file patterns before starting.</li>
-<li>Start the search and watch progress appear in the dialog.</li>
+<li>Start the search and watch progress appear in the dialog. While large roots are being discovered, XLTab shows live discovery counts — entries scanned, folders visited, spreadsheet files found, and current directory context — so the scan never looks silently frozen.</li>
 </ol>
 <h2 id="formats">Searchable formats</h2>
 <p>Search across files can scan <code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, and <code>.csv</code> content. Legacy binary <code>.xls</code> scanning is useful for discovery even though dependable editing of that format is not claimed.</p>
@@ -97,7 +97,7 @@
 </ul>
 <p>When a folder workspace is open, the same sidebar can hold either view: use the <b>Folder / Results</b> switch at the top of the panel to flip between the folder tree and search results without losing either one.</p>
 <h2 id="open-hit">Open a hit safely</h2>
-<p>Choosing a hit opens a separate read-only search evidence view at the exact sheet and cell. This avoids hijacking a workbook you already have open for editing. If the same file is already open independently, XLTab keeps the contexts explicit instead of silently replacing your editable tab. You can choose <b>Open editable workbook</b> when you intentionally want a normal editable tab.</p>
+<p>Choosing a hit opens a separate read-only search evidence view at the exact sheet and cell. This avoids hijacking a workbook you already have open for editing. If the same file is already open independently, XLTab keeps the contexts explicit instead of silently replacing your editable tab. You can copy cell values from the evidence view normally, without a false read-only warning; editing remains blocked. Choose <b>Open editable workbook</b> when you intentionally want a normal editable tab.</p>
 <h2 id="cache">Refine faster</h2>
 <p>Completed scans can reuse unchanged workbook contents for fast refinement. Narrowing or changing the query may avoid restarting the entire scan, while file changes and missing paths are surfaced rather than hidden.</p>
 <h2 id="export">Export evidence</h2>
